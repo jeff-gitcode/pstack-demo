@@ -148,14 +148,14 @@ Documentation-only commits are excluded by the workflow path filters; code-beari
 | `uv run python scripts/probe_target.py` | `32/32 checks passed` |
 | `RESULTS_DIR=results/final bash scripts/run_evals.sh` | `exit 0; 171 passed, 2 deselected`; suite `11/11`; Markdown 63 files passed; exact marker |
 | Regression compare | faulted exit `1` (11 regressions); reverted exit `0` |
-| Retained sample evidence | 16 files, 286,211 bytes under `results/sample/`; `assets/user-journey.gif` 3,806,670 bytes |
+| Retained sample evidence | 16 files, 291,051 bytes under `results/sample/`; `assets/user-journey.gif` 3,806,670 bytes |
 
 ### Level B — UI, Playwright, Allure
 
 | Check | Observed result |
 |---|---|
 | Dashboard backend | `tests/test_ui.py` + `tests/test_config.py`: health, catalog, plan, PASS/BLOCK verify, regression, ports pass |
-| Playwright E2E | `JOURNEY_ALLURE_DIR=results/allure-results npm run e2e` → `4 passed (11.2s)`; 6 journey screenshots; 4 traces |
+| Playwright E2E | `JOURNEY_ALLURE_DIR=results/allure-results npm run e2e` → `4 passed (13.9s)`; 6 journey screenshots; 4 traces |
 | Allure generation | directory `results/allure-report/`; single-file `results/allure-single.html` 2,632,425 bytes |
 | Allure browser verification | single-file `file://` VERIFIED; HTTP directory VERIFIED; Trace Viewer VERIFIED; `4 passed`, `10 screenshots`, `4 traces (trace.trace confirmed)` |
 | Verification screenshots | `single-file.png` 26 KB, `directory-http.png` 67 KB, `trace-viewer.png` 189 KB |
@@ -186,8 +186,8 @@ Documentation-only commits are excluded by the workflow path filters; code-beari
 
 | Check | Observed result |
 |---|---|
-| CodeGraph | `codegraph index .` → 59 files, 670 nodes, 1,552 edges; `Index is up to date`; MCP config installed/unchanged for Claude/Codex/opencode |
-| GitNexus | Linux-native fix; `gitnexus analyze . --index-only` → 110 covered files, 909 nodes, 1,598 edges, 33 clusters, 46 flows; `SAMPLE_GITNEXUS_STATUS` |
+| CodeGraph | `codegraph index .` → 60 files, 674 nodes, 1,561 edges; `Index is up to date`; MCP config installed/unchanged for Claude/Codex/opencode |
+| GitNexus | Linux-native fix; `gitnexus analyze . --index-only` → 133 covered files, 1,136 nodes, 1,834 edges, 33 clusters, 46 flows; `SAMPLE_GITNEXUS_STATUS` |
 | GitNexus impact | `gitnexus impact run_target --direction upstream` → impactedCount 3, risk LOW, epistemic exact |
 | GitNexus wiki | `10 Markdown pages + HTML viewer generated (200.4s)`; retained at `docs/wiki/` |
 | GitNexus/CodeGraph MCP | Config written for Claude Code, Codex, opencode; CLI verified; interactive agent MCP client session `MCP_CLIENT_STATUS` |

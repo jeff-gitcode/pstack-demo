@@ -23,14 +23,14 @@ Observed locally on 2026-12-31 with Python 3.14.4, Node 24.22.3, Java 21, ffmpeg
 | Markdown validation | `uv run python scripts/validate_markdown.py` | 63 files passed | VERIFIED |
 | Faulted/reverted compare | `compare_runs.py` baseline vs faulted/reverted | faulted exit `1` (11 regressions); reverted exit `0` | VERIFIED |
 | Dashboard backend | `uv run pytest -q tests/test_ui.py tests/test_config.py` | health, catalog, plan, verify, regression, ports pass | VERIFIED |
-| Playwright E2E | `JOURNEY_ALLURE_DIR=results/allure-results npm run e2e` | `4 passed (11.2s)`; 6 screenshots; 4 traces | VERIFIED |
+| Playwright E2E | `JOURNEY_ALLURE_DIR=results/allure-results npm run e2e` | `4 passed (13.9s)`; 6 screenshots; 4 traces | VERIFIED |
 | Allure reports | `npm run allure && npm run verify:allure` | single-file `2,632,425 bytes` + directory verified; Trace Viewer opened | VERIFIED |
 | Video/GIF | `scripts/journey_video.py`; `verify_video.py`; `--post-only` | 90.84s H.264/AAC; 12 captions; `16/16`; GIF 3.8 MB | VERIFIED |
 | Live model | `probe_live_model.py`; `run_live_workflow.py`; `pytest -m live` | probe `7/7`; workflow passed; live tests `2 passed` | VERIFIED |
 | Promptfoo | `npm run promptfoo` | 5/5 passed, 0 failed/errors; 354 completion tokens | VERIFIED |
 | MCP server | `probe_mcp.py`; `pytest tests/test_mcp_server.py` | probe `10/10`; unit tests `5 passed` | VERIFIED |
-| CodeGraph | `codegraph index .`; `codegraph status .` | 59 files, 670 nodes, 1,552 edges; MCP configured | VERIFIED |
-| GitNexus | `gitnexus analyze . --index-only`; `status`; `impact` | 110 files, 909 nodes, 1,598 edges; impact run verified | VERIFIED |
+| CodeGraph | `codegraph index .`; `codegraph status .` | 60 files, 674 nodes, 1,561 edges; MCP configured | VERIFIED |
+| GitNexus | `gitnexus analyze . --index-only`; `status`; `impact` | 133 covered files, 1,136 nodes, 1,834 edges; impact run verified | VERIFIED |
 | GitNexus wiki | `gitnexus wiki` via local Ollama | `10 Markdown pages + HTML viewer generated (200.4s)` | `VERIFIED` |
 | Hosted CI | `.github/workflows/ci.yml` (`offline` + `e2e-allure`) | `verification pending publication` | `PENDING PUBLICATION` |
 | Hosted live/media/live-model/Promptfoo/wiki | Local-only layers | Not run on GitHub Actions | NOT VERIFIED |
@@ -177,7 +177,7 @@ Each test runs in a fresh browser context with Playwright trace `on`; Allure res
 ## Evidence retention and limits
 
 - Generated `results/final/`, `results/regression-demo/`, `results/allure-*`, `results/e2e-*`, `results/journey-video/`, `results/live/`, `results/promptfoo/`, `results/mcp/`, `node_modules/`, `.gitnexus/`, and `.codegraph-wsl/` are ignored.
-- Committed small evidence: `results/sample/` (16 files, ~286 KB) plus `assets/user-journey.gif` (3.8 MB).
+- Committed small evidence: `results/sample/` (16 files, ~284 KB) plus `assets/user-journey.gif` (3.8 MB).
 - The verifier validates structured evidence attestations; it does not re-execute cited commands or authenticate artifacts.
 - Live model output is advisory; Promptfoo checks structure, not semantic model quality; video/GIF were verified with ffprobe/ffmpeg/sampled-frame checks, not manual viewing of every frame.
 - Article detail cards are images and were not OCRed.

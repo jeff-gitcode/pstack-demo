@@ -2,22 +2,22 @@
   "results": 4,
   "passed": 4,
   "screenshots": [
-    "18669ece-1e92-44ba-a81f-823fff62dc0f-attachment.png",
-    "28b1f134-808b-4934-899f-093f22f0dca1-attachment.png",
-    "28dba1be-5f02-43e8-a525-91c4931a1707-attachment.png",
-    "3c48b6ff-9a29-468b-b1dd-6b41db3da3f3-attachment.png",
-    "503036dc-60ea-4b99-9d71-dd99a5be0334-attachment.png",
-    "8c526942-6dab-4c86-8edf-1e824f72855f-attachment.png",
-    "9b57155e-90df-47b7-98c8-ea874c6b11d6-attachment.png",
-    "a3becc60-8596-4c0e-bb28-196f8833045a-attachment.png",
-    "ef72749e-d703-48fd-a35c-7baa28a123c3-attachment.png",
-    "f60c86ba-3825-41c9-915f-cc2727cbc2c2-attachment.png"
+    "3339e4c4-a36e-4c6e-8069-6668b59388d3-attachment.png",
+    "49db5446-4de4-4816-9f06-83ba8d5c1ae2-attachment.png",
+    "4b72acf1-8c15-4cd6-ac8b-b86e287e8055-attachment.png",
+    "52d5b2b3-5261-4140-8fac-c2805fbbf203-attachment.png",
+    "7e6f6ae7-7f72-47cd-b6d3-dc9a54e1a8bc-attachment.png",
+    "8bf5095d-9640-4fd0-ac62-6f3d3acb9de1-attachment.png",
+    "c5447b15-3f39-4eaa-a375-53e2bd4e23b2-attachment.png",
+    "ce864a45-3968-49dd-89e3-e4697c7c245b-attachment.png",
+    "d88c113a-54cb-4289-916b-231dc705b542-attachment.png",
+    "e16e721d-cd7b-4a38-bd8c-b0e4ef98c8a3-attachment.png"
   ],
   "traces": [
-    "0b92c7d7-0a21-482f-af89-6eadab143e1e-attachment.zip",
-    "3332bbf7-3126-4c28-8b2f-7c86a3486bc0-attachment.zip",
-    "3d1966ac-f24a-4cca-80ae-cbdde4d614d7-attachment.zip",
-    "d72711b9-5bac-48a2-a61a-3912c5e62bc0-attachment.zip"
+    "18f2ce12-8d49-4700-aafc-3c31b65b536b-attachment.zip",
+    "33e12e73-6691-4460-ac4d-387f874ddfe6-attachment.zip",
+    "6411269e-d304-403e-a4b3-c5d382839d10-attachment.zip",
+    "bf3ea0f4-4489-4c6a-9fa5-0bd65d811549-attachment.zip"
   ],
   "singleFile": {
     "path": "/mnt/d/dev/pstack-demo/results/allure-single.html",
@@ -27,7 +27,7 @@
   "directoryReport": {
     "path": "/mnt/d/dev/pstack-demo/results/allure-report",
     "verified": true,
-    "httpPort": 45363
+    "httpPort": 34119
   },
   "traceArchivesValidated": 4,
   "traceViewerOpened": true,

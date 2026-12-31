@@ -27,7 +27,7 @@ npm run verify:allure
 
 ## Observed result
 
-- E2E: `4 passed (11.2s)`; 6 explicit journey screenshots + 4 Playwright traces; 10 screenshot attachments in Allure results.
+- E2E: `4 passed (13.9s)`; 6 explicit journey screenshots + 4 Playwright traces; 10 screenshot attachments in Allure results.
 - Allure directory report: generated; standalone single file `2,632,425 bytes`.
 - Browser verification: single-file `VERIFIED`, HTTP report `VERIFIED`, Trace Viewer `VERIFIED`; results `4 passed`, traces `4` with `trace.trace` confirmed; verification screenshots saved.
 

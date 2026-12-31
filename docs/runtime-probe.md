@@ -29,7 +29,7 @@ Observed on 2026-12-31 in the local WSL2 environment.
 | Offline tests | `uv run pytest -q` | `171 passed, 2 deselected` | `0` |
 | Target probe | `uv run python scripts/probe_target.py` | `target probe: 32/32 checks passed` | `0` |
 | Dashboard health/backend | `uv run pytest -q tests/test_ui.py tests/test_config.py` | all health/catalog/plan/verify/example/regression/port tests pass | `0` |
-| E2E | `JOURNEY_ALLURE_DIR=results/allure-results npm run e2e` | `4 passed (11.2s)`; 6 screenshots, 4 trace archives | `0` |
+| E2E | `JOURNEY_ALLURE_DIR=results/allure-results npm run e2e` | `4 passed (13.9s)`; 6 screenshots, 4 trace archives | `0` |
 | Allure generate | `npm run allure` | directory + single file `2,632,425 bytes` | `0` |
 | Allure verify | `npm run verify:allure` | single-file + HTTP reports + Trace Viewer verified; 4 results passed, 10 screenshots, 4 traces | `0` |
 | Video record | `uv run python scripts/journey_video.py` | 90.84s MP4, 12 captions, GIF 3,806,670 bytes | `0` |
@@ -41,8 +41,8 @@ Observed on 2026-12-31 in the local WSL2 environment.
 | Promptfoo | `npm run promptfoo` | 5 passed, 0 failed/errors; 29s; 354 completion tokens | `0` |
 | MCP probe | `uv run python scripts/probe_mcp.py` | `10/10 checks passed` | `0` |
 | MCP unit tests | `uv run pytest -q tests/test_mcp_server.py` | `5 passed` | `0` |
-| CodeGraph scan | `codegraph index .`; `codegraph status .` | 59 files, 670 nodes, 1,552 edges; up to date | `0` |
-| GitNexus analyze | `gitnexus analyze . --index-only` | 110 covered files, 909 nodes, 1,598 edges, 33 clusters, 46 flows | `0` |
+| CodeGraph scan | `codegraph index .`; `codegraph status .` | 60 files, 674 nodes, 1,561 edges; up to date | `0` |
+| GitNexus analyze | `gitnexus analyze . --index-only` | 133 covered files, 1,136 nodes, 1,834 edges, 33 clusters, 46 flows | `0` |
 | GitNexus impact | `gitnexus impact run_target --direction upstream` | impactedCount 3, risk LOW, epistemic exact | `0` |
 | Ollama residency | `ollama ps` while loaded | qwen2.5:7b 5.4 GB, 28%/72% CPU/GPU, context 4096 | `0` |
 

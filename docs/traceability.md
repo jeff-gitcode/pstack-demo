@@ -24,7 +24,7 @@ Final status: Level A requirements are **VERIFIED**; selected Level B and option
 | NFR-12 Local live model | `src/pstack_poc/live.py`, probe/workflow, `evals/test_live.py` | probe 7/7; workflow pass; 2 live tests pass; gates preserved | `docs/live-model-probe.md` |
 | NFR-13 Promptfoo local eval | `evals/promptfoo/`, `scripts/run_promptfoo_eval.mjs` | 5/5 passed, 0 failed/errors; local provider only | `docs/promptfoo-eval.md` |
 | NFR-14 MCP | `src/pstack_poc/mcp_server.py`, probe + tests | 10/10 probe; 5 unit tests | `docs/local-agent-and-mcp.md` |
-| NFR-15 Code intelligence | CodeGraph + GitNexus | CodeGraph 59/670/1552; GitNexus 110/909/1598; wiki status in final snapshot | `docs/local-agent-and-mcp.md`, `docs/system-architecture.md` |
+| NFR-15 Code intelligence | CodeGraph + GitNexus | CodeGraph 60/674/1561; GitNexus 133/1136/1834; wiki status in final snapshot | `docs/local-agent-and-mcp.md`, `docs/system-architecture.md` |
 | NFR-16 Markdown quality | `scripts/validate_markdown.py` | 63 files passed | `docs/evidence.md` |
 | NFR-17 Evidence retention | `results/sample/`, `assets/user-journey.gif` | small evidence + GIF retained; generated outputs ignored | `docs/evidence.md` |
 | Regression contract | baseline/faulted/reverted | faulted exit 1 (11 regressions), reverted exit 0 | `docs/gate-report.md` |

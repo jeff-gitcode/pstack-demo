@@ -23,8 +23,8 @@ Observed: probe `10/10 checks passed` (initialize, tools/list, catalog, plan, PA
 
 ## CodeGraph and GitNexus enablement
 
-- **CodeGraph 1.6.4:** MCP configuration installed/confirmed for Claude Code, Codex CLI, and opencode. Index command `codegraph index .` → **59 files, 670 nodes, 1,552 edges**, `Index is up to date`. `.codegraph-wsl/` is ignored.
-- **GitNexus 1.6.12:** Linux-native install linked first on PATH; MCP setup configured for Claude Code, Codex, and opencode. `gitnexus analyze . --index-only` → **110 covered files, 909 nodes, 1,598 edges, 33 clusters, 46 flows**, up to date. GitNexus `impact run_target --direction upstream` returned `impactedCount: 3`, risk `LOW`, epistemic `exact`.
+- **CodeGraph 1.6.4:** MCP configuration installed/confirmed for Claude Code, Codex CLI, and opencode. Index command `codegraph index .` → **60 files, 674 nodes, 1,561 edges**, `Index is up to date`. `.codegraph-wsl/` is ignored.
+- **GitNexus 1.6.12:** Linux-native install linked first on PATH; MCP setup configured for Claude Code, Codex, and opencode. `gitnexus analyze . --index-only` → **133 covered files, 1,136 nodes, 1,834 edges, 33 clusters, 46 flows**, up to date. GitNexus `impact run_target --direction upstream` returned `impactedCount: 3`, risk `LOW`, epistemic `exact`.
 - **Root-cause fix:** earlier GitNexus failures came from a Windows-installed package executed under WSL (`lbugjs.node: invalid ELF header`). Linux-native GitNexus is now first on PATH at `~/.local/bin/gitnexus`.
 
 ## Limits

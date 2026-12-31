@@ -40,7 +40,7 @@
 - [x] Live probe 7/7; workflow passed 15.47s; marker-live tests 2 passed; gates preserved.
 - [x] Promptfoo 5/5 local-provider cases; 0 failures/errors; 354 tokens.
 - [x] MCP probe 10/10; unit tests 5 passed.
-- [x] CodeGraph index 59/670/1552; GitNexus index 110/909/1598.
+- [x] CodeGraph index 60/674/1561; GitNexus index 133/1136/1834.
 - [x] GitNexus wiki status: `10 Markdown pages + HTML viewer generated (200.4s)`.
 
 ## Gate, hosted CI, docs

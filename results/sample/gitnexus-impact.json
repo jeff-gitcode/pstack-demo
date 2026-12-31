@@ -96,14 +96,14 @@
         "confidence": 0.85,
         "processes": [
           {
-            "id": "proc_8_main",
-            "label": "Main → To_dict",
+            "id": "proc_7_main",
+            "label": "Main → _tool_result",
             "processType": "intra_community",
             "step": 3
           },
           {
-            "id": "proc_7_main",
-            "label": "Main → _tool_result",
+            "id": "proc_8_main",
+            "label": "Main → To_dict",
             "processType": "intra_community",
             "step": 3
           }

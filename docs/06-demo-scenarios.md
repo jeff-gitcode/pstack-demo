@@ -31,4 +31,4 @@
 - **Live model:** local `qwen2.5:7b` plan-review + evidence audit, deterministic gates preserved.
 - **Promptfoo:** 5/5 local-provider plan-review cases.
 - **MCP:** initialize/tools/list/catalog/plan/verify through stdio JSON-RPC.
-- **Code intelligence:** CodeGraph 59/670/1552; GitNexus 110/909/1598 + wiki.
+- **Code intelligence:** CodeGraph 60/674/1561; GitNexus 133/1136/1834 + wiki.

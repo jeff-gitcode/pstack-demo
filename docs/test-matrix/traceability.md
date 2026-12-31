@@ -60,7 +60,7 @@
 | Live probe/workflow | `probe_live_model.py`, `run_live_workflow.py`, `pytest -m live` | `results/sample/live-probe.json`, `live-workflow-record.json` | VERIFIED |
 | Promptfoo | `npm run promptfoo` | `results/promptfoo/eval.json`, `results/sample/promptfoo-summary.json` | VERIFIED |
 | MCP | `probe_mcp.py`, `tests/test_mcp_server.py` | `results/sample/mcp-probe.json`, 5 unit tests | VERIFIED |
-| CodeGraph | `codegraph index/status/explore` | `results/sample/codegraph-status.txt`; 59/670/1552 | VERIFIED |
-| GitNexus | `analyze --index-only`, `impact` | `results/sample/gitnexus-status.txt`, `gitnexus-impact.json`; 110/909/1598 | VERIFIED |
+| CodeGraph | `codegraph index/status/explore` | `results/sample/codegraph-status.txt`; 60/674/1561 | VERIFIED |
+| GitNexus | `analyze --index-only`, `impact` | `results/sample/gitnexus-status.txt`, `gitnexus-impact.json`; 133/1136/1834 | VERIFIED |
 | GitNexus wiki | `gitnexus wiki` with local Ollama | `docs/wiki/`, `10 Markdown pages + HTML viewer generated (200.4s)` | `VERIFIED` |
 | Hosted CI | `ci.yml` offline + e2e-allure | `verification pending publication` | `PENDING PUBLICATION` |

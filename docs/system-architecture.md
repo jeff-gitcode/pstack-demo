@@ -18,13 +18,13 @@
 | Git history | VERIFIED | Commits from baseline through the Level B/optional change set; `origin/main` pushed; prior hosted runs verified; current integrated hosted run: `verification pending publication`; no PR metadata. |
 | Generator pack | VERIFIED | `codeflow-demo` source-pack head `efd9266` (bundle assets from `3c84260`; validation baseline `3528d5f`); pack hosted CI runs `52958559825` and `52961175086` succeeded; `sync_plugin_template.py --check` → 45 template files + 6 prompts, digest `f716dd202cd8`; installed skill symlink resolves to the canonical 53-file pack. |
 | Runtime evidence | VERIFIED | Offline tests (171 passed, 2 deselected), probe 32/32, gate, regression, E2E 4/4, Allure verification, video 16/16, live workflow, Promptfoo 5/5, MCP 10/10, CodeGraph/GitNexus indexes observed. |
-| Code intelligence | VERIFIED | CodeGraph 1.6.4: 59 files, 670 nodes, 1,552 edges. GitNexus 1.6.12: 110 covered files, 909 nodes, 1,598 edges, 33 clusters, 46 flows; impact LOW/3; wiki status `10 Markdown pages + HTML viewer generated (200.4s)`. |
+| Code intelligence | VERIFIED | CodeGraph 1.6.4: 60 files, 674 nodes, 1,561 edges. GitNexus 1.6.12: 133 covered files, 1,136 nodes, 1,834 edges, 33 clusters, 46 flows; impact LOW/3; wiki status `10 Markdown pages + HTML viewer generated (200.4s)`. |
 | Article card body text | NOT VERIFIED | Six detail cards are images; OCR tools were absent. Headline counts and concepts were corroborated through upstream source. |
 
 ### CodeGraph and GitNexus evidence
 
-- **CodeGraph 1.6.4:** `codegraph index .` → **59 files, 670 nodes, 1,552 edges**, `Index is up to date` (`results/sample/codegraph-status.txt`). Node kinds include 235 functions, 218 imports, 17 classes; language coverage 48 Python, 6 JavaScript, 3 YAML, 2 TypeScript files. `.codegraph-wsl/` is chosen on the Windows drive and ignored.
-- **GitNexus 1.6.12:** Windows-installed GitNexus under WSL failed with `lbugjs.node: invalid ELF header`, causing analyze hangs. Linking Linux-native `~/.local/bin/gitnexus` to `~/.local/npm-global/bin/gitnexus` fixed it. `gitnexus analyze . --index-only` → **110 covered files, 909 nodes, 1,598 edges, 33 clusters, 46 flows**; `gitnexus status` → up-to-date/current at `379882f`; `gitnexus impact run_target --direction upstream` → `impactedCount: 3`, risk `LOW`, epistemic `exact`.
+- **CodeGraph 1.6.4:** `codegraph index .` → **60 files, 674 nodes, 1,561 edges**, `Index is up to date` (`results/sample/codegraph-status.txt`). Node kinds include 235 functions, 218 imports, 17 classes; language coverage 48 Python, 6 JavaScript, 3 YAML, 2 TypeScript files. `.codegraph-wsl/` is chosen on the Windows drive and ignored.
+- **GitNexus 1.6.12:** Windows-installed GitNexus under WSL failed with `lbugjs.node: invalid ELF header`, causing analyze hangs. Linking Linux-native `~/.local/bin/gitnexus` to `~/.local/npm-global/bin/gitnexus` fixed it. `gitnexus analyze . --index-only` → **133 covered files, 1,136 nodes, 1,834 edges, 33 clusters, 46 flows**; `gitnexus status` → up-to-date at the integrated code commit (133 covered files); `gitnexus impact run_target --direction upstream` → `impactedCount: 3`, risk `LOW`, epistemic `exact`.
 - **GitNexus wiki:** generated from the graph with local Ollama `qwen2.5:7b` (OpenAI-compatible loopback endpoint); status: `10 Markdown pages + HTML viewer generated (200.4s)`; retained at `docs/wiki/` after link/placeholder normalization.
 - **MCP configuration:** CodeGraph and GitNexus entries are present in Claude Code and Codex configs; GitNexus is also configured in opencode. CLI paths are verified; interactive agent MCP client sessions are **NOT VERIFIED**.
 
@@ -187,8 +187,8 @@ Failure taxonomy: `CatalogError` (missing/malformed/invalid catalog), `RequestEr
 | Regression | faulted exit `1` (11 regressions); reverted exit `0` | `docs/gate-report.md` |
 | CLI demos | catalog/plan/pass exit `0`; unverified verify exit `3` | `docs/evidence.md` |
 | Markdown validation | `38 files passed`; exit `0` | `docs/evidence.md` |
-| CodeGraph CLI | 59 files, 670 nodes, 1,552 edges; index current | `results/sample/codegraph-status.txt`, `docs/evidence.md` |
-| GitNexus CLI | 110 covered files, 909 nodes, 1,598 edges, 33 clusters, 46 flows; impact LOW/3 | `results/sample/gitnexus-status.txt`, `gitnexus-impact.json` |
+| CodeGraph CLI | 60 files, 674 nodes, 1,561 edges; index current | `results/sample/codegraph-status.txt`, `docs/evidence.md` |
+| GitNexus CLI | 133 covered files, 1,136 nodes, 1,834 edges, 33 clusters, 46 flows; impact LOW/3 | `results/sample/gitnexus-status.txt`, `gitnexus-impact.json` |
 | GitNexus wiki | `10 Markdown pages + HTML viewer generated (200.4s)` | `docs/wiki/` |
 | UI backend | health/catalog/plan/verify/regression endpoints pass; real subprocesses | `tests/test_ui.py` |
 | Playwright E2E + Allure | 4 passed; 6 screenshots; 4 traces; reports + Trace Viewer verified | `docs/evidence.md`, `docs/user-journey-e2e-plan.md` |
@@ -422,8 +422,8 @@ Evidence-based friction found during implementation: trigger routing is sensitiv
 | Regression prepare/compare | Yes | VERIFIED | `scripts/prepare_regression_demo.py`, `scripts/compare_runs.py` | Faulted exit 1, reverted exit 0 |
 | CLI demos | Yes | VERIFIED | `python -m pstack_poc ...` | JSON decisions and exit codes |
 | CI workflow | Yes | VERIFIED | `.github/workflows/ci.yml` | Offline tests, probe, catalog, gate, regression exports, faulted/reverted compares; push run `52958587572` and manual-dispatch run `52959788758` passed all 11 steps each |
-| CodeGraph CLI | Yes | VERIFIED | `codegraph index .` / `codegraph status .` / `codegraph explore ...` | 59 files, 670 nodes, 1,552 edges |
-| GitNexus CLI | Yes | VERIFIED | `gitnexus analyze . --index-only` / `status` / `impact` | 110 files, 909 nodes, 1,598 edges, 33 clusters, 46 flows |
+| CodeGraph CLI | Yes | VERIFIED | `codegraph index .` / `codegraph status .` / `codegraph explore ...` | 60 files, 674 nodes, 1,561 edges |
+| GitNexus CLI | Yes | VERIFIED | `gitnexus analyze . --index-only` / `status` / `impact` | 133 covered files, 1,136 nodes, 1,834 edges, 33 clusters, 46 flows |
 | GitNexus wiki | Yes | `VERIFIED` | `gitnexus wiki ... --provider openai --model qwen2.5:7b --base-url http://127.0.0.1:11434/v1` | `docs/wiki/` |
 | Dashboard | Yes | VERIFIED | `uv run python ui/app.py`; `pytest tests/test_ui.py` | health, catalog, plan, verify, regression subprocess APIs |
 | Playwright E2E + Allure | Yes | VERIFIED | `npm run e2e`; `npm run allure`; `npm run verify:allure` | 4 browser journeys, reports, traces, Trace Viewer |
@@ -530,7 +530,7 @@ flowchart LR
 - **E2E/Allure:** 4 passed, 6 journey screenshots, 4 traces, 10 screenshot attachments in Allure; single-file 2,632,425 bytes; reports + Trace Viewer browser-verified.
 - **Video/GIF:** 90.84s MP4, 12 captions, 16/16 checks, GIF 3.8 MB, `--post-only` verified.
 - **Live/Promptfoo/MCP:** live probe 7/7; workflow pass 15.47s; live tests 2 passed; Promptfoo 5/5 with 354 tokens; MCP probe 10/10 + 5 unit tests.
-- **Graph/wiki:** CodeGraph 59/670/1552; GitNexus 110/909/1598; wiki `10 Markdown pages + HTML viewer generated (200.4s)`.
+- **Graph/wiki:** CodeGraph 60/674/1561; GitNexus 133/1136/1834; wiki `10 Markdown pages + HTML viewer generated (200.4s)`.
 - **Hosted CI:** `verification pending publication`.
 
 ## Extended risks and limits

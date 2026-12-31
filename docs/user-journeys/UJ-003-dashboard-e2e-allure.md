@@ -9,7 +9,7 @@
 
 | Step | Exact command / action | Expected result | Observed |
 |---|---|---|---|
-| 1 | `JOURNEY_ALLURE_DIR=results/allure-results npm run e2e` | 4 browser journeys pass against real subprocesses | `4 passed (11.2s)` |
+| 1 | `JOURNEY_ALLURE_DIR=results/allure-results npm run e2e` | 4 browser journeys pass against real subprocesses | `4 passed (13.9s)` |
 | 2 | `npm run allure` | Allure directory + single-file report generated | `results/allure-report/`; `results/allure-single.html` 2,632,425 bytes |
 | 3 | `npm run verify:allure` | Reports open via `file://` and HTTP; trace archive opens in Trace Viewer | Single-file VERIFIED; HTTP VERIFIED; Trace Viewer VERIFIED; 4 traces confirmed |
 

@@ -19,15 +19,15 @@ Observed from the integrated Level B + optional-layer working tree on 2026-12-31
 | Layer | Command | Observed outcome | Status |
 |---|---|---|---|
 | Dashboard API | `uv run pytest -q tests/test_ui.py tests/test_config.py` | health/catalog/plan/verify/regression endpoints pass | VERIFIED |
-| Playwright E2E | `JOURNEY_ALLURE_DIR=results/allure-results npm run e2e` | `4 passed (11.2s)`; 6 screenshots; 4 traces | PASS |
+| Playwright E2E | `JOURNEY_ALLURE_DIR=results/allure-results npm run e2e` | `4 passed (13.9s)`; 6 screenshots; 4 traces | PASS |
 | Allure reports | `npm run allure && npm run verify:allure` | directory + single-file `2,632,425 bytes`; `file://` + HTTP verified; Trace Viewer opened; 4 passed/4 traces | PASS |
 | Video/GIF | `uv run python scripts/journey_video.py && uv run python scripts/verify_video.py` | 90.84s video; 12 captions; `16/16`; GIF 3.8 MB; `--post-only` pass | PASS |
 | Live probe/workflow | `scripts/probe_live_model.py`; `scripts/run_live_workflow.py` | probe `7/7`; workflow passed 15.47s; gates still BLOCK/PASS correctly | PASS |
 | Marker-live tests | `uv run pytest -m live evals/test_live.py -q` | `2 passed in 23.92s` | PASS |
 | Promptfoo | `npm run promptfoo` | 5/5 passed, 0 failed/errors; 29s; 354 completion tokens | PASS |
 | MCP server | `uv run python scripts/probe_mcp.py`; `pytest tests/test_mcp_server.py` | probe `10/10`; unit tests `5 passed` | PASS |
-| CodeGraph | `codegraph status .`; `codegraph explore ...` | 59 files, 670 nodes, 1,552 edges; index current | PASS |
-| GitNexus | `gitnexus status`; `gitnexus impact run_target --direction upstream` | 110 files, 909 nodes, 1,598 edges; impact LOW/3 | PASS |
+| CodeGraph | `codegraph status .`; `codegraph explore ...` | 60 files, 674 nodes, 1,561 edges; index current | PASS |
+| GitNexus | `gitnexus status`; `gitnexus impact run_target --direction upstream` | 133 covered files, 1,136 nodes, 1,834 edges; impact LOW/3 | PASS |
 | GitNexus wiki | `gitnexus wiki ... --provider openai --model qwen2.5:7b --base-url http://127.0.0.1:11434/v1` | `10 Markdown pages + HTML viewer generated (200.4s)` | `VERIFIED` |
 | Hosted CI — integrated tree | `.github/workflows/ci.yml` (`offline` + `e2e-allure`) | `verification pending publication` | `PENDING PUBLICATION` |
 
