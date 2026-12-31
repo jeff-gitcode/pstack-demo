@@ -198,7 +198,7 @@ Failure taxonomy: `CatalogError` (missing/malformed/invalid catalog), `RequestEr
 - `d8fe8d4` — `AGENTS.md` and `CLAUDE.md`.
 - `5732a3f` — Step 0 requirements, build contract, plan/specs.
 - `16f86d5` — catalog, implementation, scenarios, tests, probe, gate, regression, CI skeleton.
-- `origin` is `https://github.com/jeff-gitcode/pstack-demo.git`; `main` was pushed at code-bearing commit `326aa14`. Hosted CI run `52958587572` succeeded with all 11 steps. Later documentation-only commits trigger separate runs; no PRs exist.
+- `origin` is `https://github.com/jeff-gitcode/pstack-demo.git`; `main` was pushed at code-bearing commit `326aa14`. Hosted CI run `52958587572` succeeded with all 11 steps. Documentation-only commits are excluded by workflow path filters; use `workflow_dispatch` for a docs-only run. No PRs exist.
 
 ## Technical debt, risks, unknowns, and NOT VERIFIED items
 
@@ -210,7 +210,7 @@ Failure taxonomy: `CatalogError` (missing/malformed/invalid catalog), `RequestEr
 | Condensed catalog, not full skills | Provenance derivation field; no upstream skill text copied | POC demonstrates orchestration contracts; full skill prose is upstream's responsibility. |
 | Article cards not OCRed | Access record above | Headline facts corroborated by upstream; detailed card wording **NOT VERIFIED**. |
 | GitNexus analysis unavailable | `gitnexus analyze` timed out twice (`exit 124`); status `Repository not indexed` | GitNexus impact/detect-changes/wiki claims are **NOT VERIFIED**; CodeGraph covers verified call-chain/impact evidence. |
-| Hosted CI on later docs-only commits | Hosted run `52958587572` verified on code-bearing `326aa14` | Each subsequent push runs CI again; record the latest observed run after the docs commit. |
+| Hosted CI on docs-only commits | Hosted run `52958587572` verified on code-bearing `326aa14` | Docs-only pushes are excluded by path filters; use `workflow_dispatch` if CI must run on a docs commit. |
 | UI/E2E/video/live layer | Out of Level A scope | **NOT APPLICABLE** for this build. |
 
 ## Required-evidence checklist
@@ -433,7 +433,7 @@ Installed tool availability observed: Python 3.14.4, uv 0.11.7, pytest 9.2.0, Gi
 ## Prioritized gaps and verification recommendations
 
 1. **Attestation trust:** add artifact hashing or command re-execution only if a future approved scope requires it; keep current deterministic gate unchanged.
-2. **Hosted CI maintenance:** keep code-bearing pushes green on GitHub Actions; docs-only commits run their own follow-up workflow.
+2. **Hosted CI maintenance:** keep code-bearing pushes green on GitHub Actions; docs-only pushes are skipped by path filters, so use `workflow_dispatch` when a docs commit needs a run.
 3. **GitNexus evidence:** diagnose the CLI timeout or run it in an environment where analysis completes before relying on impact/detect-changes/wiki outputs; currently **NOT VERIFIED**.
 4. **Article card OCR:** optional; obtain OCR or manual transcription if card-level wording becomes a requirements source.
 5. **Lexical routing coverage:** expand the route-probe set with real user phrasings and add tie/precision metrics if the catalog grows.

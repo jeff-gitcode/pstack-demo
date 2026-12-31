@@ -99,7 +99,7 @@ Default tolerance is `0.05`, matching the template reference. Scenario scores ar
 - **UI, browser E2E, Allure, screenshots:** not selected by Level A scope.
 - **Walkthrough video/GIF:** not selected.
 - **Live model runtime:** not selected; no local/cloud model is invoked.
-- **Hosted CI:** verified by run `52958587572` on code-bearing commit `326aa14`; later documentation-only commits trigger separate runs. GitNexus analysis, CodeGraph MCP, and card OCR remain `NOT VERIFIED`.
+- **Hosted CI:** verified by run `52958587572` on code-bearing commit `326aa14`; documentation-only commits are excluded by workflow path filters, while code-bearing pushes trigger CI and `workflow_dispatch` can run it on demand. GitNexus analysis, CodeGraph MCP, and card OCR remain `NOT VERIFIED`.
 
 ## Evidence retention policy
 

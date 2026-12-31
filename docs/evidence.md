@@ -120,11 +120,11 @@ Executed after committing the documentation and Markdown validator, with `git st
 | Plugin validation | `claude plugin validate .claude-plugin/marketplace.json`; `claude plugin validate plugins/jeff-codeflow-poc-template` | Both validation commands exited `0` (`Validation passed`) |
 | Source pack sync | `uv run python scripts/sync_plugin_template.py --check` | `bundled assets are in sync (45 template files + 6 prompts; digest f716dd202cd8)`; exit `0` |
 
-Hosted CI on later documentation-only commits is separate from the code-bearing run above; the final handoff reports the last observed run. Generated results remain ignored; the committed `results/sample/` snapshot predates the hosted run.
+Documentation-only commits are excluded by the workflow path filters; code-bearing pushes trigger CI automatically, and `workflow_dispatch` can run it on demand. Generated results remain ignored; the committed `results/sample/` snapshot predates the hosted run.
 
 ## Not verified / not applicable
 
-- Hosted CI for later documentation-only commits: each push triggers a new run; the verified hosted result recorded above is for code-bearing commit `326aa14`.
+- Documentation-only CI: path filters intentionally exclude docs-only pushes; `workflow_dispatch` can verify a docs commit manually. The verified automatic hosted result above is for code-bearing commit `326aa14`.
 - GitNexus analysis/impact/detect-changes/wiki/MCP: **NOT VERIFIED** (`gitnexus analyze` timed out twice without producing an index; `gitnexus status` reports `Repository not indexed`).
 - CodeGraph MCP integration: **NOT VERIFIED**; only the CodeGraph CLI index/explore path was exercised.
 - Generator source-pack long-term freshness on other machines: **NOT VERIFIED** beyond the local symlink, manifest/check, and hosted pack CI observed here.

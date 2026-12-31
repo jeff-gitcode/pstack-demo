@@ -8,4 +8,4 @@
 - Generated `results/final/` and `results/regression-demo/` outputs stay local; commit only small inspectable evidence under `results/sample/`.
 - CodeGraph index (`codegraph status .` / `codegraph sync .`) lives under ignored `.codegraph-wsl/`; run it for call-path changes. GitNexus analysis is currently `NOT VERIFIED` because `gitnexus analyze` timed out without an index.
 - Source pack provenance is recorded in `docs/build-contract.md`; the installed skill links to the canonical `codeflow-demo` pack (six prompts, manifest digest recorded).
-- CI workflow must keep explicit offline-test, probe, gate, and regression steps; hosted CI is verified for code-bearing commit `326aa14` in run `52958587572`, while later docs-only commits trigger separate runs.
+- CI workflow must keep explicit offline-test, probe, gate, and regression steps; hosted CI is verified for code-bearing commit `326aa14` in run `52958587572`. Documentation-only commits are excluded by workflow path filters; code-bearing pushes trigger CI, and `workflow_dispatch` can run it on demand.
