@@ -7,7 +7,7 @@
 | Target probe | Yes | `scripts/probe_target.py` | `32/32 checks passed` | VERIFIED |
 | One-command gate | Yes | `scripts/run_evals.sh` | exit `0`; exact marker; suite `11/11` | VERIFIED |
 | Regression compare | Yes | `scripts/prepare_regression_demo.py`, `scripts/compare_runs.py` | faulted exit `1` (11 regressions); reverted exit `0` | VERIFIED |
-| Markdown validation | Yes | `scripts/validate_markdown.py`, gate step | 63 files passed | VERIFIED |
+| Markdown validation | Yes | `scripts/validate_markdown.py`, gate step | 64 files passed | VERIFIED |
 | UI dashboard | Yes | `ui/app.py`, `ui/index.html` | health, catalog, plan, verify, regression endpoints tested offline + browser | VERIFIED |
 | Playwright E2E | Yes | `tests/e2e/dashboard.spec.ts`, `playwright.e2e.config.ts` | `4 passed (13.9s)`; 6 screenshots, 4 traces | VERIFIED |
 | Allure reports | Yes | `scripts/generate_allure_report.mjs`, `scripts/verify_allure_report.mjs` | directory + single-file (2,632,425 bytes) browser-verified; Trace Viewer opened | VERIFIED |

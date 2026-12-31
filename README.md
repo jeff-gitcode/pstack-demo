@@ -20,7 +20,7 @@ Observed locally on 2026-12-31 with Python 3.14.4, Node 24.22.3, Java 21, ffmpeg
 | Offline tests | `uv run pytest -q` | `171 passed, 2 deselected` | VERIFIED |
 | Catalog/route/guard probe | `uv run python scripts/probe_target.py` | `target probe: 32/32 checks passed` | VERIFIED |
 | One-command gate | `RESULTS_DIR=results/final bash scripts/run_evals.sh` | exit `0`; suite `11/11`; exact marker | VERIFIED |
-| Markdown validation | `uv run python scripts/validate_markdown.py` | 63 files passed | VERIFIED |
+| Markdown validation | `uv run python scripts/validate_markdown.py` | 64 files passed | VERIFIED |
 | Faulted/reverted compare | `compare_runs.py` baseline vs faulted/reverted | faulted exit `1` (11 regressions); reverted exit `0` | VERIFIED |
 | Dashboard backend | `uv run pytest -q tests/test_ui.py tests/test_config.py` | health, catalog, plan, verify, regression, ports pass | VERIFIED |
 | Playwright E2E | `JOURNEY_ALLURE_DIR=results/allure-results npm run e2e` | `4 passed (13.9s)`; 6 screenshots; 4 traces | VERIFIED |
@@ -192,6 +192,7 @@ Each test runs in a fresh browser context with Playwright trace `on`; Allure res
 
 ## Documentation index
 
+- **Usage playbook:** [`plan.md`](plan.md) — how to use pstack with this POC for projects, features, bug fixes, refactors, performance, investigation, and reviews
 - **Contracts:** [`docs/input-requirements.md`](docs/input-requirements.md), [`docs/build-contract.md`](docs/build-contract.md), [`docs/traceability.md`](docs/traceability.md), [`docs/poc-plan.md`](docs/poc-plan.md)
 - **Specifications:** [`docs/current-state-spec.md`](docs/current-state-spec.md), [`docs/target-state-spec.md`](docs/target-state-spec.md), [`docs/implementation-prompt.md`](docs/implementation-prompt.md)
 - **Architecture:** [`docs/system-architecture.md`](docs/system-architecture.md), [`docs/framework-notes.md`](docs/framework-notes.md), [`docs/runtime-probe.md`](docs/runtime-probe.md)

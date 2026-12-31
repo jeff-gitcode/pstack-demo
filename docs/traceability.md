@@ -25,7 +25,7 @@ Final status: Level A requirements are **VERIFIED**; selected Level B and option
 | NFR-13 Promptfoo local eval | `evals/promptfoo/`, `scripts/run_promptfoo_eval.mjs` | 5/5 passed, 0 failed/errors; local provider only | `docs/promptfoo-eval.md` |
 | NFR-14 MCP | `src/pstack_poc/mcp_server.py`, probe + tests | 10/10 probe; 5 unit tests | `docs/local-agent-and-mcp.md` |
 | NFR-15 Code intelligence | CodeGraph + GitNexus | CodeGraph 60/674/1561; GitNexus 133/1136/1834; wiki status in final snapshot | `docs/local-agent-and-mcp.md`, `docs/system-architecture.md` |
-| NFR-16 Markdown quality | `scripts/validate_markdown.py` | 63 files passed | `docs/evidence.md` |
+| NFR-16 Markdown quality | `scripts/validate_markdown.py` | 64 files passed | `docs/evidence.md` |
 | NFR-17 Evidence retention | `results/sample/`, `assets/user-journey.gif` | small evidence + GIF retained; generated outputs ignored | `docs/evidence.md` |
 | Regression contract | baseline/faulted/reverted | faulted exit 1 (11 regressions), reverted exit 0 | `docs/gate-report.md` |
 | Hosted CI | `.github/workflows/ci.yml` offline + e2e-allure | `run 52971062758 on code-bearing cc89e12: success (offline + e2e-allure)` | `docs/evidence.md` |

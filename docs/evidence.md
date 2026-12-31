@@ -146,7 +146,7 @@ Documentation-only commits are excluded by the workflow path filters; code-beari
 |---|---|
 | `uv run pytest -q` | `171 passed, 2 deselected` |
 | `uv run python scripts/probe_target.py` | `32/32 checks passed` |
-| `RESULTS_DIR=results/final bash scripts/run_evals.sh` | `exit 0; 171 passed, 2 deselected`; suite `11/11`; Markdown 63 files passed; exact marker |
+| `RESULTS_DIR=results/final bash scripts/run_evals.sh` | `exit 0; 171 passed, 2 deselected`; suite `11/11`; Markdown 64 files passed; exact marker |
 | Regression compare | faulted exit `1` (11 regressions); reverted exit `0` |
 | Retained sample evidence | 16 files, 291,051 bytes under `results/sample/`; `assets/user-journey.gif` 3,806,670 bytes |
 

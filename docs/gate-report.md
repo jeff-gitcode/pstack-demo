@@ -9,7 +9,7 @@ Observed from the integrated Level B + optional-layer working tree on 2026-12-31
 | Offline tests | `uv run pytest -q` exits `0` | `171 passed, 2 deselected` | PASS |
 | Target probe | Catalog, 22 routes, guards | `32/32 checks passed` | PASS |
 | Scenario suite | All 11 deterministic scenarios pass | `11/11 passed` | PASS |
-| Markdown validation | Links, tables, fences, placeholders valid | 63 files passed | PASS |
+| Markdown validation | Links, tables, fences, placeholders valid | 64 files passed | PASS |
 | One-command gate | exit `0`; exact final marker | exit `0`; `== all demo gates passed ==` | PASS |
 | Faulted regression | Compare exits `1` | 11 pass-to-fail regressions; exit `1` | PASS |
 | Reverted regression | Compare exits `0` | `OK: no regression (tolerance=0.05)` | PASS |

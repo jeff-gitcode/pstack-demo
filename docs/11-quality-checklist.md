@@ -47,7 +47,7 @@
 
 - [x] Default gate exits `0`; suite 11/11; exact marker.
 - [x] Faulted compare exit `1`; reverted exit `0`.
-- [x] Markdown validation 63 files passed.
+- [x] Markdown validation 64 files passed.
 - [x] Hosted CI: `run 52971062758 on code-bearing cc89e12: success (offline + e2e-allure)`.
 - [x] README, runbook, journeys, acceptance criteria, test matrix, training 01–11, prompts, wiki, evidence/gate/verification.
 - [x] Final tree rerun and clean commit reported.
