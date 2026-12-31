@@ -1,0 +1,33 @@
+# Gate Report
+
+Observed on 2026-12-31 from the local tree after implementation.
+
+| Gate | Criteria | Observed outcome | Status |
+|---|---|---|---|
+| Offline tests | `uv run pytest -q` exits `0` | `152 passed in 1.40s`; exit `0` | PASS |
+| Target probe | Catalog, 22 routes, guards, PASS/BLOCK, human gate, read-only checks pass | `32/32 checks passed`; exit `0` | PASS |
+| Scenario suite | All 11 scenarios pass | `11/11 passed`; export `results/final/run_export.json` | PASS |
+| Markdown validation | Relative links, tables, fences, placeholders validate | `markdown validation: 37 files passed`; exit `0` | PASS |
+| One-command gate | exit `0`; final line exactly `== all demo gates passed ==` | exit `0`; exact final line observed | PASS |
+| Faulted regression | Compare exits `1` on regression | `11 scenario(s) regressed`; all `pass_to_fail`; exit `1` | PASS |
+| Reverted regression | Compare exits `0` with no regression | `OK: no regression (tolerance=0.05)`; exit `0` | PASS |
+| CLI catalog/plan/pass | Exit `0` and correct decisions | `CATALOG`, `PLAN`, `PASS`; exits `0` | PASS |
+| CLI blocked verification | Exit `3`; names gap | `BLOCK`, `missing_evidence`; exit `3` | PASS |
+| Fault-specific negative controls | Runner catches `drop_human_gate` (S4/S9/S10) and `accept_unverified` (S7/S8/S9) | Asserted and passing in `tests/test_runner.py` | PASS |
+| Config guards | Unsupported mode, missing catalog, malformed/missing request fail clearly | Tests pass; CLI returns exit `1` | PASS |
+| Hosted CI | Only if executed | Workflow authored; no hosted run observed | NOT VERIFIED |
+| Optional UI/E2E/report/video/live layers | Only if in scope | Level A gate only; omitted with rationale in `docs/build-contract.md` | NOT APPLICABLE |
+
+## Exact gate command
+
+```bash
+RESULTS_DIR=results/final bash scripts/run_evals.sh
+```
+
+Final observed line:
+
+```text
+== all demo gates passed ==
+```
+
+Detailed command output and artifact sizes are recorded in [`docs/evidence.md`](evidence.md). Layer-by-layer scope is in [`docs/verification.md`](verification.md).

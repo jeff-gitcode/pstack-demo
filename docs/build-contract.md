@@ -42,7 +42,7 @@
 | CLI | `src/pstack_poc/cli.py`, `src/pstack_poc/__main__.py` |
 | Scenarios/adapter/checks | `evals/scenarios.py`, `evals/adapter.py`, `evals/checks.py`, `evals/runner.py` |
 | Offline/suite tests | `tests/`, `evals/test_smoke.py`, `evals/test_e2e.py` |
-| Probes/gate/regression | `scripts/probe_target.py`, `scripts/run_evals.sh`, `scripts/run_suite.py`, `scripts/prepare_regression_demo.py`, `scripts/compare_runs.py` |
+| Probes/gate/regression | `scripts/probe_target.py`, `scripts/run_evals.sh`, `scripts/run_suite.py`, `scripts/prepare_regression_demo.py`, `scripts/compare_runs.py`, `scripts/validate_markdown.py` |
 | Synthetic data | `data/pstack_catalog.json`, `data/route_probes.json`, `data/examples/` |
 
 ## Canonical command manifest
@@ -55,6 +55,7 @@
 | `uv run python scripts/prepare_regression_demo.py` | Build regression exports | Writes `baseline.json`, `faulted.json`, `reverted.json` under `results/regression-demo/` |
 | `uv run python scripts/compare_runs.py <baseline> <candidate>` | Regression compare | Exit `0` with no regression; exit `1` on pass-to-fail, missing scenario, or score drop beyond `--tolerance` (default `0.05`) |
 | `uv run python scripts/run_suite.py --export <path>` | Deterministic suite export | Exit `0` only when all scenarios pass; writes run record |
+| `uv run python scripts/validate_markdown.py` | Markdown quality validation | Exit `0` only when relative links, tables, code fences, and placeholders validate |
 | `uv run python -m pstack_poc catalog` | Catalog integrity/provenance | Exit `0` when counts and references validate; otherwise exit `1` |
 | `uv run python -m pstack_poc plan --request data/examples/feature_plan.json` | Plan demo | Prints plan; exit `0` |
 | `uv run python -m pstack_poc verify --request data/examples/verified_completion.json` | Verification demo | Prints `PASS`; exit `0` |
