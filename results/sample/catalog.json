@@ -1,0 +1,43 @@
+{
+  "answer": "CATALOG: 24 principles, 22 playbooks, 60 skills, 2 subagents; valid.",
+  "decision": "CATALOG",
+  "data": {
+    "valid": true,
+    "catalog": {
+      "counts": {
+        "principles": 24,
+        "playbooks": 22,
+        "skills": 60,
+        "subagents": 2
+      },
+      "declared_counts_match": true,
+      "provenance": {
+        "article_url": "https://mp.weixin.qq.com/s/wTnBP4J319d_IcePF8A0Wg",
+        "article_title": "24 条原则、22 套流程 pstack 入门指南",
+        "article_author": "薛定谔爱编程",
+        "retrieved_on": "2026-12-31",
+        "upstream_url": "https://github.com/backnotprop/pstack",
+        "upstream_commit": "dc8edf6e5e0dcff3bfd5ab6e4390916df0ad0c44",
+        "derivation": "Condensed catalog: names and count from the pinned upstream tree; routing triggers, checkpoints, selected skills/principles, and human-gate flags are POC metadata authored for deterministic planning."
+      },
+      "source_path": "/mnt/d/dev/pstack-demo/data/pstack_catalog.json",
+      "human_gate_playbooks": [
+        "autopilot-full",
+        "autopilot-stack",
+        "shipping",
+        "worktree-cleanup"
+      ]
+    },
+    "execution": {
+      "mode": "deterministic",
+      "external_calls": false
+    }
+  },
+  "tools_called": [
+    "load_catalog"
+  ],
+  "retrieval_context": null,
+  "context": null,
+  "plan": null,
+  "run_id": null
+}

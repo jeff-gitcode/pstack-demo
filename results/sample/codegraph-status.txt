@@ -1,0 +1,27 @@
+
+CodeGraph Status
+
+Project: /mnt/d/dev/pstack-demo
+
+Index Statistics:
+  Files:     37
+  Nodes:     381
+  Edges:     955
+  DB Size:   1.17 MB
+  Backend:   node:sqlite — built-in (full WAL)
+  Journal:   wal
+
+Nodes by Kind:
+  function        160
+  import          127
+  variable        38
+  file            36
+  class           14
+  method          6
+
+Files by Language:
+  python          36  (35 with symbols)
+  yaml            1
+
+✓ Index is up to date
+

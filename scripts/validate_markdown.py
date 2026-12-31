@@ -9,16 +9,28 @@ from pathlib import Path
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
-SKIP_DIRS = {".git", ".venv", ".pytest_cache", "results", "__pycache__", "node_modules"}
+SKIP_DIRS = {".git", ".venv", ".pytest_cache", "results", "__pycache__", "node_modules", ".gitnexus", ".codegraph", ".codegraph-wsl"}
+GENERATED_SKILL_PREFIXES = {
+    (".claude", "skills"),
+    (".agents", "skills"),
+    (".opencode", "skills"),
+    (".copilot", "skills"),
+}
 LINK_RE = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
 PLACEHOLDER_RE = re.compile(r"\{\{|\}\}|\bTODO\b|\bTBD\b")
 FENCE_RE = re.compile(r"^\s*(```|~~~)")
 
 
+def _is_excluded(relative: Path) -> bool:
+    if any(part in SKIP_DIRS for part in relative.parts):
+        return True
+    return len(relative.parts) >= 2 and tuple(relative.parts[:2]) in GENERATED_SKILL_PREFIXES
+
+
 def markdown_files() -> list[Path]:
     files: list[Path] = []
     for path in ROOT.rglob("*.md"):
-        if any(part in SKIP_DIRS for part in path.relative_to(ROOT).parts):
+        if _is_excluded(path.relative_to(ROOT)):
             continue
         files.append(path)
     return sorted(files)

@@ -1,6 +1,6 @@
 # Evidence — Observed Local Results
 
-All results below were observed on 2026-12-31 in `/mnt/d/dev/pstack-demo` on WSL2 Linux with Python 3.14.4, uv 0.11.7, and pytest 9.2.0. Generated `results/` files are local-only and gitignored. The tables first record the implementation-complete snapshot; the section **Clean-tree rerun at commit 8779f54** records the subsequent rerun after documentation was committed. Counts and exits matched; durations vary by run.
+All results below were observed on 2026-12-31 in `/mnt/d/dev/pstack-demo` on WSL2 Linux with Python 3.14.4, uv 0.11.7, pytest 9.2.0, CodeGraph 1.6.4, and GitNexus 1.6.12. The early tables record implementation and clean-tree snapshots; **Contract backfill snapshot** records the later prompt/CI/evidence/code-intelligence pass. Generated `results/final/` and `results/regression-demo/` outputs are local-only; 7 small files under `results/sample/` are committed. Counts and exits matched across reruns; durations vary by run.
 
 ## Environment and dependency setup
 
@@ -53,6 +53,19 @@ The 152 tests include config, catalog integrity/tampering, all 22 routes, planne
 | `results/regression-demo/faulted.json` | 15,518 bytes | Faulted run (`wrong_outcome`) |
 | `results/regression-demo/reverted.json` | 43,285 bytes | Reverted run |
 
+## Committed sample evidence (`results/sample/`)
+
+| Artifact | Size | Purpose |
+|---|---|---|
+| `results/sample/catalog.json` | 1,385 bytes | Observed CLI catalog result |
+| `results/sample/feature-plan.json` | 5,126 bytes | Observed feature plan result |
+| `results/sample/verify-pass.json` | 2,080 bytes | Observed PASS result |
+| `results/sample/verify-block.json` | 2,259 bytes | Observed BLOCK result |
+| `results/sample/run_export.json` | 43,285 bytes | Observed 11/11 gate suite export |
+| `results/sample/codegraph-status.txt` | 456 bytes | CodeGraph index status (37 files, 381 nodes, 955 edges) |
+| `results/sample/gitnexus-status.txt` | 74 bytes | GitNexus `Repository not indexed` status |
+| **Total** | **54,665 bytes** | 7 committed files; generated `results/final/` and `results/regression-demo/` stay ignored |
+
 ## Source and access evidence
 
 | Item | Observed evidence |
@@ -60,6 +73,7 @@ The 152 tests include config, catalog integrity/tampering, all 22 routes, planne
 | Article access | Default `curl` returned WeChat environment-verification page; mobile WeChat UA returned HTTP 200 with title `24 条原则、22 套流程 pstack 入门指南`, author `薛定谔爱编程`, summary metadata, and six-card list. |
 | Article card text | Six cards are images; `tesseract` and Python OCR packages were not installed, so card OCR was not executed. **NOT VERIFIED.** |
 | Upstream catalog | clone at `dc8edf6e5e0dcff3bfd5ab6e4390916df0ad0c44`; `find`/`wc` observed 24 `principle-*` dirs, 22 playbook files, 60 skill dirs, 2 agent files. |
+| Generator pack sync | `uv run python scripts/sync_plugin_template.py --check` in `codeflow-demo` at commit `3c84260`: `45 template files + 6 prompts; digest f716dd202cd8`; installed skill symlink diff empty, 53 files, 6 prompts. |
 | Catalog derivation | `data/pstack_catalog.json` contains 24 principles, 22 playbooks, 60 skills, 2 subagents and cites article + upstream commit. |
 
 ## Clean-tree rerun at commit 8779f54
@@ -79,9 +93,29 @@ Executed after committing the documentation and Markdown validator, with `git st
 | Reverted compare | `uv run python scripts/compare_runs.py results/regression-demo/baseline.json results/regression-demo/reverted.json` | `OK: no regression (tolerance=0.05)` | `0` |
 | Repository cleanliness | `git status --short`; `git rev-parse --short HEAD`; `git remote` | 0 status lines; HEAD `8779f54`; 0 remotes | n/a |
 
+## Contract backfill snapshot (source pack commit 3c84260)
+
+| Check | Command | Observed result | Exit |
+|---|---|---|---|
+| Standalone tests | `uv run pytest -q` | `152 passed in 1.46s` | `0` |
+| Target probe | `uv run python scripts/probe_target.py` | `target probe: 32/32 checks passed` | `0` |
+| One-command gate | `RESULTS_DIR=results/final bash scripts/run_evals.sh` | `152 passed in 1.38s`; probe `32/32`; suite `11/11`; Markdown `38 files passed`; final line `== all demo gates passed ==`; wall time `5.771 s` | `0` |
+| CLI catalog/plan/pass | `python -m pstack_poc catalog` / `plan` / `verify verified_completion.json` | Decisions `CATALOG`, `PLAN`, `PASS` | `0` each |
+| CLI blocked verify | `python -m pstack_poc verify --request data/examples/unverified_completion.json` | `BLOCK` | `3` |
+| Regression exports | `uv run python scripts/prepare_regression_demo.py` | baseline `11/11`, faulted `0/11`, reverted `11/11` | `0` |
+| Faulted compare | `uv run python scripts/compare_runs.py results/regression-demo/baseline.json results/regression-demo/faulted.json` | `REGRESSION: 11 scenario(s) regressed (tolerance=0.05)` | `1` |
+| Reverted compare | `uv run python scripts/compare_runs.py results/regression-demo/baseline.json results/regression-demo/reverted.json` | `OK: no regression (tolerance=0.05)` | `0` |
+| CodeGraph init/status | `codegraph init --local-only -y .`; `codegraph sync .`; `codegraph status .` | Initial 37 files / 379 nodes / 951 edges; after sync 37 files / 381 nodes / 955 edges; `Index is up to date` | `0` |
+| CodeGraph explore | `codegraph explore "run_target build_plan verify_completion route_playbook" -p .` | Flow `run_target → verify_completion → build_plan → route_playbook`; 17 symbols across 4 files; caller/test blast radius returned | `0` |
+| GitNexus analyze | `gitnexus analyze .`; bounded retry `--index-only --skip-skills --no-stats --workers 2 --verbose` | No index; first attempt exceeded 120s; bounded attempt exited `124` at 140s | timeout |
+| GitNexus status | `gitnexus status` | `Repository not indexed` | `0` |
+
 ## Not verified / not applicable
 
-- Hosted CI execution: **NOT VERIFIED** (workflow skeleton exists at `.github/workflows/ci.yml`; no hosted run was triggered or observed).
+- Hosted CI execution: **NOT VERIFIED** (workflow now includes offline tests, target probe, catalog check, gate, regression exports, and faulted/reverted compares; no hosted run was triggered or observed).
+- GitNexus analysis/impact/detect-changes/wiki/MCP: **NOT VERIFIED** (`gitnexus analyze` timed out twice without producing an index; `gitnexus status` reports `Repository not indexed`).
+- CodeGraph MCP integration: **NOT VERIFIED**; only the CodeGraph CLI index/explore path was exercised.
+- Generator source-pack long-term freshness on other machines: **NOT VERIFIED** beyond the local symlink and manifest/check observed here.
 - Git remote/push: **NOT VERIFIED / NONE** (no remote configured; no push performed).
 - UI, browser E2E, Allure, screenshots, video, GIF: **NOT APPLICABLE** (Level A gate only).
 - Live model / evaluator judges / calibration: **NOT APPLICABLE** (deterministic target).

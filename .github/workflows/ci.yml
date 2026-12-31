@@ -27,3 +27,15 @@ jobs:
         run: uv run python scripts/probe_target.py
       - name: Catalog check
         run: uv run python -m pstack_poc catalog
+      - name: One-command gate
+        run: RESULTS_DIR=results/final bash scripts/run_evals.sh
+      - name: Regression exports
+        run: uv run python scripts/prepare_regression_demo.py
+      - name: Regression compare (faulted must exit 1)
+        run: |
+          if uv run python scripts/compare_runs.py results/regression-demo/baseline.json results/regression-demo/faulted.json; then
+            echo "Expected regression on faulted run" >&2
+            exit 1
+          fi
+      - name: Regression compare (reverted must exit 0)
+        run: uv run python scripts/compare_runs.py results/regression-demo/baseline.json results/regression-demo/reverted.json

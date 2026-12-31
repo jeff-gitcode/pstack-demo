@@ -17,14 +17,16 @@ Observed from the final local tree on WSL2 with Python 3.14.4 and uv 0.11.7. Hos
 | Offline tests + scenarios | `uv run pytest -q` | `152 passed`; exit `0` | VERIFIED |
 | Catalog/route/guard probe | `uv run python scripts/probe_target.py` | `target probe: 32/32 checks passed`; exit `0` | VERIFIED |
 | One-command gate | `RESULTS_DIR=results/final bash scripts/run_evals.sh` | exit `0`; final line `== all demo gates passed ==`; suite `11/11` | VERIFIED |
-| Markdown validation | `uv run python scripts/validate_markdown.py` | `markdown validation: 37 files passed`; exit `0` | VERIFIED |
+| Markdown validation | `uv run python scripts/validate_markdown.py` | `markdown validation: 38 files passed`; exit `0` | VERIFIED |
+| CodeGraph index | `codegraph status .` | `37 files`, `381 nodes`, `955 edges`; `Index is up to date`; exit `0` | VERIFIED |
+| GitNexus analysis | `gitnexus analyze .` | Bounded attempts timed out (`exit 124`); status `Repository not indexed` | NOT VERIFIED |
 | Faulted regression compare | `uv run python scripts/compare_runs.py results/regression-demo/baseline.json results/regression-demo/faulted.json` | `REGRESSION: 11 scenario(s) regressed`; exit `1` | VERIFIED |
 | Reverted regression compare | `uv run python scripts/compare_runs.py results/regression-demo/baseline.json results/regression-demo/reverted.json` | `OK: no regression (tolerance=0.05)`; exit `0` | VERIFIED |
 | CLI verification pass/block | `verify --request data/examples/verified_completion.json` / `unverified_completion.json` | `PASS` exit `0` / `BLOCK` exit `3` | VERIFIED |
 | Hosted CI | `.github/workflows/ci.yml` | Skeleton authored; no hosted run observed | NOT VERIFIED |
 | UI/E2E/Allure/video/GIF/live model | Not selected (Level A gate only) | Not implemented | NOT APPLICABLE |
 
-Exact commands, durations, and artifact paths are in [`docs/evidence.md`](docs/evidence.md).
+Generator provenance: source pack commit `3c84260`, bundled manifest digest `f716dd202cd8537f29a3a17fdcefebc2b212cc0a82c1b1b7680f62506c9dcb77`; the installed skill is symlinked to the canonical pack (53 files, six prompts). Exact commands, durations, and artifact paths are in [`docs/evidence.md`](docs/evidence.md).
 
 ## Prerequisites
 
@@ -146,13 +148,14 @@ Defaults and overrides are tested in `tests/test_config.py`, `tests/test_cli.py`
 | `tests/` | Offline unit/integration tests |
 | `scripts/` | Probe, gate, suite export, regression preparation/compare |
 | `docs/` | Requirements, plan, specs, architecture, evidence, journeys, training, traceability |
-| `prompts/` | Reusable architecture and adoption prompts |
-| `results/` | Generated gate/regression outputs (gitignored except `.gitkeep`) |
+| `prompts/` | Adopted Level A prompts: architecture, training docs, and POC adoption |
+| `results/` | Generated gate/regression outputs plus committed small evidence under `results/sample/` |
 
 ## Evidence retention and limits
 
 - Commit small inspectable assets: source, data, tests, scripts, docs, prompts, CI skeleton.
-- Generated run exports live under `results/` and are **not committed**.
+- Generated `results/final/` and `results/regression-demo/` outputs are not committed; small inspectable evidence is committed under `results/sample/` (7 files, 54,665 bytes).
+- CodeGraph `1.6.4` produced a local call graph (37 files, 381 nodes, 955 edges; index under ignored `.codegraph-wsl/`); GitNexus `1.6.12` analysis timed out before creating an index and is recorded as **NOT VERIFIED**.
 - The verifier does **not** re-run commands or open artifacts; it validates structured attestations.
 - The linked WeChat article's six detailed cards are images; OCR was not run. Headline counts and concepts were confirmed through visible page metadata and the pinned upstream tree.
 - UI, browser E2E, Allure, screenshots, video/GIF, model judges, and hosted CI verification are out of scope and marked **NOT VERIFIED** or **NOT APPLICABLE** in [`docs/verification.md`](docs/verification.md).
@@ -162,8 +165,8 @@ Defaults and overrides are tested in `tests/test_config.py`, `tests/test_cli.py`
 1. Read [`docs/build-contract.md`](docs/build-contract.md) and [`docs/system-architecture.md`](docs/system-architecture.md).
 2. Replace the catalog and routing metadata in `data/pstack_catalog.json` with your own workflow catalog.
 3. Update the scenario contract and tests, keeping the exact `PASS`/`BLOCK` evidence invariants.
-4. Use [`prompts/adopt-this-poc.md`](prompts/adopt-this-poc.md) as the copy-paste adoption prompt and [`prompts/generate-system-architecture.md`](prompts/generate-system-architecture.md) to refresh architecture documentation.
-5. Keep the deterministic gate model-free unless a separately approved live layer adds calibrated checks.
+4. Use [`prompts/adopt-this-poc.md`](prompts/adopt-this-poc.md) as the copy-paste adoption prompt, [`prompts/generate-docs.md`](prompts/generate-docs.md) to refresh training docs, and [`prompts/generate-system-architecture.md`](prompts/generate-system-architecture.md) to refresh architecture documentation.
+5. Keep the deterministic gate model-free unless a separately approved live layer adds calibrated checks. The bundled skill ships six prompts; this Level A POC adopts only the three Level A-relevant prompts and does not copy optional E2E/video prompts.
 
 ## Documentation index
 
@@ -173,4 +176,4 @@ Defaults and overrides are tested in `tests/test_config.py`, `tests/test_cli.py`
 - **Evidence:** [`docs/evidence.md`](docs/evidence.md), [`docs/gate-report.md`](docs/gate-report.md), [`docs/verification.md`](docs/verification.md), [`docs/lessons-learned.md`](docs/lessons-learned.md), [`docs/experience.md`](docs/experience.md)
 - **Journeys:** [`docs/user-journeys/`](docs/user-journeys/), [`docs/acceptance-criteria/`](docs/acceptance-criteria/), [`docs/test-matrix/traceability.md`](docs/test-matrix/traceability.md)
 - **Training:** [`docs/01-overview.md`](docs/01-overview.md) through [`docs/11-quality-checklist.md`](docs/11-quality-checklist.md)
-- **Prompts:** [`prompts/adopt-this-poc.md`](prompts/adopt-this-poc.md), [`prompts/generate-system-architecture.md`](prompts/generate-system-architecture.md)
+- **Prompts:** [`prompts/adopt-this-poc.md`](prompts/adopt-this-poc.md), [`prompts/generate-docs.md`](prompts/generate-docs.md), [`prompts/generate-system-architecture.md`](prompts/generate-system-architecture.md)

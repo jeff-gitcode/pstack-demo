@@ -6,6 +6,7 @@
 - **Evidence scope:** Level A gate only.
 - **Stack decision:** Python `>=3.12` (`3.14` verified locally), standard library runtime, `uv` + `uv.lock`, `pytest` for offline tests.
 - **Policy:** Local-only, deterministic, zero runtime dependencies, synthetic fixtures, no secrets or real PII.
+- **Generator pack provenance:** `codeflow-demo` source pack commit `3c84260`; installed skill symlinked to the canonical pack; bundled manifest `bundle_digest` `f716dd202cd8537f29a3a17fdcefebc2b212cc0a82c1b1b7680f62506c9dcb77` (45 template files + 6 prompts).
 
 ## Decision record
 
@@ -22,8 +23,10 @@
 | UI/E2E/report | Out of scope | Level A gate only; no UI requested |
 | Video/GIF | Out of scope | Level A gate only; not requested |
 | Live model/evaluators | Out of scope | Deterministic POC; not applicable |
-| CI | `.github/workflows/ci.yml` offline + probe skeleton | Hosted execution is `NOT VERIFIED` until observed |
-| Evidence retention | Small docs under `docs/`; generated `results/*` ignored except `.gitkeep` | Keeps repository inspectable and small |
+| CI | `.github/workflows/ci.yml` with explicit offline tests, target probe, catalog check, one-command gate, regression exports, faulted/reverted compares | Workflow text/local commands validated; hosted execution is `NOT VERIFIED` until observed |
+| Evidence retention | Commit 7 small files under `results/sample/` (54,665 bytes); generated `results/final/` and `results/regression-demo/` remain ignored | Keeps repository inspectable and small without committing regenerated outputs |
+| Code intelligence | CodeGraph CLI `1.6.4` index/explore; GitNexus CLI `1.6.12` analyze attempted | CodeGraph verified (37 files, 381 nodes, 955 edges); GitNexus analyze timed out with no index, marked `NOT VERIFIED` |
+| Reusable prompts | Adopt 3 Level A prompts: `adopt-this-poc.md`, `generate-docs.md`, `generate-system-architecture.md` | Bundled skill ships 6 prompts; optional E2E/video prompts are not copied because those layers are out of scope |
 
 ## Repository and layer mapping
 
@@ -44,6 +47,8 @@
 | Offline/suite tests | `tests/`, `evals/test_smoke.py`, `evals/test_e2e.py` |
 | Probes/gate/regression | `scripts/probe_target.py`, `scripts/run_evals.sh`, `scripts/run_suite.py`, `scripts/prepare_regression_demo.py`, `scripts/compare_runs.py`, `scripts/validate_markdown.py` |
 | Synthetic data | `data/pstack_catalog.json`, `data/route_probes.json`, `data/examples/` |
+| Reusable prompts | `prompts/adopt-this-poc.md`, `prompts/generate-docs.md`, `prompts/generate-system-architecture.md` |
+| Retained sample evidence | `results/sample/` (7 files; generated outputs remain ignored) |
 
 ## Canonical command manifest
 
@@ -56,6 +61,7 @@
 | `uv run python scripts/compare_runs.py <baseline> <candidate>` | Regression compare | Exit `0` with no regression; exit `1` on pass-to-fail, missing scenario, or score drop beyond `--tolerance` (default `0.05`) |
 | `uv run python scripts/run_suite.py --export <path>` | Deterministic suite export | Exit `0` only when all scenarios pass; writes run record |
 | `uv run python scripts/validate_markdown.py` | Markdown quality validation | Exit `0` only when relative links, tables, code fences, and placeholders validate |
+| `codegraph status .` / `codegraph explore "<query>" -p .` | Local call-graph evidence | Exit `0` on a current local index; stats and query flow recorded in `docs/system-architecture.md`; generated index ignored |
 | `uv run python -m pstack_poc catalog` | Catalog integrity/provenance | Exit `0` when counts and references validate; otherwise exit `1` |
 | `uv run python -m pstack_poc plan --request data/examples/feature_plan.json` | Plan demo | Prints plan; exit `0` |
 | `uv run python -m pstack_poc verify --request data/examples/verified_completion.json` | Verification demo | Prints `PASS`; exit `0` |
@@ -93,11 +99,12 @@ Default tolerance is `0.05`, matching the template reference. Scenario scores ar
 - **UI, browser E2E, Allure, screenshots:** not selected by Level A scope.
 - **Walkthrough video/GIF:** not selected.
 - **Live model runtime:** not selected; no local/cloud model is invoked.
-- **Hosted CI pass:** workflow skeleton only; `NOT VERIFIED`.
+- **Hosted CI pass:** workflow includes gate and regression steps, but no hosted run was observed; `NOT VERIFIED`.
 
 ## Evidence retention policy
 
-- Commit small inspectable artifacts: source, fixtures, tests, docs, scripts, CI workflow.
-- `results/*` is generated and gitignored except `results/.gitkeep`; gate outputs and regression exports stay local.
+- Commit small inspectable artifacts: source, fixtures, tests, docs, scripts, CI workflow, and `results/sample/`.
+- `results/sample/` retains 7 observed files (54,665 bytes): `catalog.json`, `feature-plan.json`, `verify-pass.json`, `verify-block.json`, `run_export.json`, `codegraph-status.txt`, `gitnexus-status.txt`.
+- `results/final/` and `results/regression-demo/` are generated and gitignored; code-intelligence trees (`.codegraph/`, `.codegraph-wsl/`, `.gitnexus/`) and tool-vendored skill docs are ignored/excluded from authored-Markdown validation.
 - Record exact observed commands, complete test count, duration, exit code, and artifact paths in `docs/evidence.md` and `docs/gate-report.md`.
 - Never commit downloaded article HTML or upstream clones; cite URL, access result, and pinned commit only.

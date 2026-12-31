@@ -8,7 +8,11 @@
 | Target probe | Yes | `scripts/probe_target.py` | `32/32 checks passed`; exit `0` | VERIFIED |
 | One-command gate | Yes | `scripts/run_evals.sh` | exit `0`; exact final marker; 11/11 | VERIFIED |
 | Regression compare | Yes | `scripts/prepare_regression_demo.py`, `scripts/compare_runs.py` | faulted exit `1` (11 regressions); reverted exit `0` | VERIFIED |
-| Markdown validation | Yes | `scripts/validate_markdown.py`, gate step | `37 files passed`; exit `0` | VERIFIED |
+| Markdown validation | Yes | `scripts/validate_markdown.py`, gate step | `38 files passed`; exit `0` | VERIFIED |
+| Evidence retention | Yes | `results/sample/`, `.gitignore` | 7 committed files, 54,665 bytes; generated outputs ignored | VERIFIED |
+| CI workflow step parity | Authored | `.github/workflows/ci.yml` | Explicit tests, probe, catalog, gate, regression exports, faulted/reverted compares | AUTHORED |
+| Code intelligence — CodeGraph | Yes | `codegraph 1.6.4` CLI | `37 files`, `381 nodes`, `955 edges`; call flow and blast radius observed | VERIFIED |
+| Code intelligence — GitNexus | Attempted | `gitnexus 1.6.12` CLI | `analyze` timed out at 120s and bounded 140s retry (`exit 124`); `Repository not indexed` | NOT VERIFIED |
 | Config enforcement | Yes | `config.py`, `tests/test_config.py`, `tests/test_cli.py` | defaults, overrides, unsupported mode, missing catalog tested | VERIFIED |
 | Data boundary/catalog tamper | Yes | `catalog.py`, `tests/test_catalog.py` | count/reference/duplicate/provenance/malformed file tests pass | VERIFIED |
 | Fault negative controls | Yes | `faults.py`, `tests/test_runner.py`, `evals/test_e2e.py` | all three faults caught by intended scenarios/checks | VERIFIED |
@@ -17,7 +21,7 @@
 | UI/browser E2E/Allure | No | Level A gate only | Omitted per build contract | NOT APPLICABLE |
 | Video/GIF | No | Level A gate only | Omitted per build contract | NOT APPLICABLE |
 | Live model layer | No | Local deterministic only | Omitted per build contract | NOT APPLICABLE |
-| Hosted CI | Skeleton only | `.github/workflows/ci.yml` | No hosted run observed | NOT VERIFIED |
+| Hosted CI | Workflow authored | `.github/workflows/ci.yml` | No hosted run observed | NOT VERIFIED |
 | Remote push | None | No remote configured | No push performed | NOT VERIFIED |
 | Article six-card OCR | Not executed | No OCR tooling installed | Card text not extracted | NOT VERIFIED |
 | Evidence authenticity | Out of scope | Structured attestation only | Commands/artifacts are not re-run/opened | DESIGN LIMIT |
@@ -27,7 +31,9 @@
 - Data fixtures are synthetic JSON files under `data/`; no tokens, credentials, private URLs, or real personal data are stored.
 - Local absolute paths are described in docs only where needed for method; no sensitive values exist in repository files.
 - Downloaded article HTML and the upstream clone lived under `/tmp` and are not committed.
+- Committed sample evidence contains only synthetic outputs and tool status text; no secrets or real PII.
+- Generated code-intelligence trees (`.codegraph-wsl/`, `.gitnexus/`) are ignored; tool-vendored skill docs are excluded from authored-Markdown validation.
 
 ## Summary
 
-All in-scope Level A layers are **VERIFIED** locally. Hosted CI, remote publication, and article card OCR are **NOT VERIFIED**. UI/E2E/video/live-model layers are **NOT APPLICABLE** to the selected scope.
+All in-scope Level A layers are **VERIFIED** locally, including committed sample evidence and CodeGraph CLI evidence. Hosted CI, remote publication, GitNexus analysis, and article card OCR are **NOT VERIFIED**. UI/E2E/video/live-model layers are **NOT APPLICABLE** to the selected scope.

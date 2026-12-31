@@ -1,6 +1,6 @@
 # Requirements Traceability
 
-Final local verification status: all in-scope requirements are **VERIFIED**; hosted CI, remote push, and article card OCR are **NOT VERIFIED**; UI/E2E/video/live-model layers are **NOT APPLICABLE**.
+Final local verification status: all in-scope requirements are **VERIFIED**; hosted CI, remote push, GitNexus analysis, and article card OCR are **NOT VERIFIED**; UI/E2E/video/live-model layers are **NOT APPLICABLE**.
 
 | Requirement | Scenario(s) | Tests / probe / gate | Observed evidence |
 |---|---|---|---|
@@ -22,9 +22,12 @@ Final local verification status: all in-scope requirements are **VERIFIED**; hos
 | NFR-03 Synthetic data only | Fixture review; secret scan | `docs/verification.md` |
 | NFR-04 Config truth | `tests/test_config.py`, `tests/test_cli.py`, `tests/test_app.py` | `docs/evidence.md` |
 | NFR-05 Honest evidence | Final rerun; `NOT VERIFIED` labels for hosted CI/remote/OCR | `docs/verification.md`, `docs/evidence.md` |
-| NFR-06 Documentation quality | `scripts/validate_markdown.py`, gate step | `37 files passed`; exit `0` |
+| NFR-06 Documentation quality | `scripts/validate_markdown.py`, gate step | `38 files passed`; exit `0` |
+| NFR-07 Evidence retention | `git ls-files results/sample`, `.gitignore`, `docs/evidence.md` | 7 files, 54,665 bytes committed; generated outputs ignored |
+| NFR-08 CI step parity | `.github/workflows/ci.yml` workflow read; local command validation | Explicit tests, probe, catalog, gate, regression exports, faulted/reverted compares; hosted **NOT VERIFIED** |
+| NFR-09 Code intelligence | `codegraph init/status/sync/explore`; `gitnexus analyze` bounded attempts | CodeGraph 37/381/955 verified; GitNexus analyze timed out, no index (**NOT VERIFIED**) |
 | Regression contract | baseline/faulted/reverted exports; compare exits `1`/`0` | `docs/gate-report.md` |
-| CI offline + probe skeleton | `.github/workflows/ci.yml`; hosted run not observed | `docs/verification.md` — **NOT VERIFIED** |
+| CI offline + probe + gate + regression workflow | `.github/workflows/ci.yml`; hosted run not observed | `docs/verification.md` — hosted **NOT VERIFIED** |
 
 ## User journeys
 

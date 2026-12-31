@@ -1,0 +1,138 @@
+{
+  "answer": "PLAN: use the Feature playbook with 5 principles, 5 skills, and 2 evidence requirements.",
+  "decision": "PLAN",
+  "data": {
+    "action": "plan",
+    "goal": "Implement CSV export for the report list with new behavior and tests",
+    "done_criteria": [
+      "CSV export matches the documented columns",
+      "report list still loads"
+    ],
+    "constraints": [
+      "local-only",
+      "no cloud credentials"
+    ],
+    "playbook": {
+      "id": "feature",
+      "title": "Feature",
+      "purpose": "new or changed behavior, built from a named data shape.",
+      "checkpoints": [
+        "Trace the affected subsystem and name the data shape.",
+        "Design the shape before implementation.",
+        "Build in verifiable units and prove the behavior on the real surface."
+      ],
+      "matched_triggers": [
+        "new behavior",
+        "implement"
+      ],
+      "selection": "trigger_match"
+    },
+    "principles": [
+      {
+        "id": "foundational-thinking",
+        "name": "Foundational Thinking",
+        "apply_when": "Apply before writing logic: choosing core types and data structures, sequencing scaffold-vs-feature work, asking what concurrent actors share. Get the data structures right so downstream code becomes obvious."
+      },
+      {
+        "id": "boundary-discipline",
+        "name": "Boundary Discipline",
+        "apply_when": "Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions."
+      },
+      {
+        "id": "type-system-discipline",
+        "name": "Type System Discipline",
+        "apply_when": "Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states unrepresentable, brand semantic primitives, parse external data at boundaries, exhaust variants, derive from authoritative schemas."
+      },
+      {
+        "id": "prove-it-works",
+        "name": "Prove It Works",
+        "apply_when": "Apply after completing a task, before declaring done. Verify against the real artifact (run the feature, read the actual value, inspect the diff), not a proxy, self-report, or 'it compiles.'"
+      },
+      {
+        "id": "test-behavior-not-implementation",
+        "name": "Test Behavior, Not Implementation",
+        "apply_when": "Apply when you write, change, or keep a test. Assert what the code's users can observe, so that the test fails when that behavior breaks and keeps passing when only the internals change."
+      }
+    ],
+    "skills": [
+      "architect",
+      "tdd",
+      "unslop",
+      "no-comments",
+      "show-me-your-work"
+    ],
+    "subagent": {
+      "id": "poteto-agent",
+      "name": "Poteto subagent",
+      "role": "Delegate for code-writing and helper tasks; reads the pstack mode and principles before work."
+    },
+    "human_gate": {
+      "required": false,
+      "reason": null
+    },
+    "steps": [
+      {
+        "order": 1,
+        "name": "Restate goal, done criteria, and constraints",
+        "detail": "Keep the user's goal and every checkable done criterion explicit."
+      },
+      {
+        "order": 2,
+        "name": "Run the Feature playbook",
+        "detail": "Checkpoints: Trace the affected subsystem and name the data shape.; Design the shape before implementation.; Build in verifiable units and prove the behavior on the real surface."
+      },
+      {
+        "order": 3,
+        "name": "Collect evidence for every done criterion",
+        "detail": "For each criterion record the observed command, integer exit code, and artifact reference."
+      },
+      {
+        "order": 4,
+        "name": "Run the completion gate",
+        "detail": "Submit completion evidence to `pstack_poc verify`; do not self-declare done."
+      }
+    ],
+    "verification_contract": {
+      "policy": "PASS requires every done criterion to have at least one complete evidence entry (non-empty command, integer exit_code == 0, non-empty artifact), no failing or malformed evidence for that criterion, and approval for any required human gate.",
+      "criteria": [
+        {
+          "criterion": "CSV export matches the documented columns",
+          "required_evidence": [
+            "command",
+            "exit_code",
+            "artifact"
+          ],
+          "exit_code_must_equal": 0
+        },
+        {
+          "criterion": "report list still loads",
+          "required_evidence": [
+            "command",
+            "exit_code",
+            "artifact"
+          ],
+          "exit_code_must_equal": 0
+        }
+      ]
+    },
+    "side_effects": [],
+    "execution": {
+      "mode": "deterministic",
+      "external_calls": false
+    }
+  },
+  "tools_called": [
+    "load_catalog",
+    "route_playbook",
+    "build_plan"
+  ],
+  "retrieval_context": null,
+  "context": null,
+  "plan": [
+    "Restate goal, done criteria, and constraints",
+    "Run the Feature playbook",
+    "Collect evidence for every done criterion",
+    "Run the completion gate"
+  ],
+  "run_id": null
+}

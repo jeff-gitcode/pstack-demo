@@ -1,0 +1,75 @@
+{
+  "answer": "PASS: 2 done criteria verified; no human gate required.",
+  "decision": "PASS",
+  "data": {
+    "action": "verify",
+    "goal": "Implement CSV export for the report list with new behavior and tests",
+    "done_criteria": [
+      "offline tests pass",
+      "example plan command exits zero"
+    ],
+    "constraints": [
+      "local-only"
+    ],
+    "playbook": {
+      "id": "feature",
+      "title": "Feature",
+      "purpose": "new or changed behavior, built from a named data shape.",
+      "checkpoints": [
+        "Trace the affected subsystem and name the data shape.",
+        "Design the shape before implementation.",
+        "Build in verifiable units and prove the behavior on the real surface."
+      ],
+      "matched_triggers": [
+        "new behavior",
+        "implement"
+      ],
+      "selection": "trigger_match"
+    },
+    "human_gate": {
+      "required": false,
+      "reason": null
+    },
+    "verification": {
+      "decision": "PASS",
+      "passed": true,
+      "policy": "PASS requires every done criterion to have at least one complete evidence entry (non-empty command, integer exit_code == 0, non-empty artifact), no failing or malformed evidence for that criterion, and approval for any required human gate.",
+      "criteria": [
+        {
+          "criterion": "offline tests pass",
+          "status": "verified",
+          "reasons": [],
+          "evidence_count": 1
+        },
+        {
+          "criterion": "example plan command exits zero",
+          "status": "verified",
+          "reasons": [],
+          "evidence_count": 1
+        }
+      ],
+      "gaps": [],
+      "ignored_extra_evidence": 0,
+      "human_gate": {
+        "required": false,
+        "approved": false,
+        "satisfied": true
+      }
+    },
+    "side_effects": [],
+    "execution": {
+      "mode": "deterministic",
+      "external_calls": false
+    }
+  },
+  "tools_called": [
+    "load_catalog",
+    "route_playbook",
+    "build_plan",
+    "verify_completion"
+  ],
+  "retrieval_context": null,
+  "context": null,
+  "plan": null,
+  "run_id": null
+}

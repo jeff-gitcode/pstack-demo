@@ -24,3 +24,7 @@ A compact pstack-inspired workflow gate: validate the catalog, route a goal to o
 3. Put evidence rules in tests before adding scenarios, especially malformed input and mixed pass/fail entries.
 4. Keep Level A model-free. Add live/UI layers only under a separately approved scope.
 5. Re-run the final gate from the final tree and record only those results.
+
+## Backfill pass
+
+After comparing with `ai-playwright-demo`, the source pack was updated to bundle all six reusable prompts with link rewriting, a manifest digest, freshness checks, starter CI gate/regression steps, and explicit evidence-retention wording. `pstack-demo` then adopted the three Level A-relevant prompts, committed 54,665 bytes of sample evidence, expanded CI, and recorded CodeGraph CLI evidence plus a GitNexus timeout. This closed the skill-contract gaps without pulling Level B layers into scope.

@@ -1,0 +1,4 @@
+
+  GitNexus Status (1.6.12)
+Repository not indexed.
+Run: gitnexus analyze

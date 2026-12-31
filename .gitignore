@@ -11,3 +11,9 @@ build/
 *.egg-info/
 results/*
 !results/.gitkeep
+!results/sample/
+!results/sample/**
+# Generated code-intelligence indexes (never commit)
+.codegraph/
+.codegraph-wsl/
+.gitnexus/

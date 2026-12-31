@@ -7,7 +7,11 @@ Observed on 2026-12-31 from the local tree after implementation.
 | Offline tests | `uv run pytest -q` exits `0` | `152 passed in 1.40s`; exit `0` | PASS |
 | Target probe | Catalog, 22 routes, guards, PASS/BLOCK, human gate, read-only checks pass | `32/32 checks passed`; exit `0` | PASS |
 | Scenario suite | All 11 scenarios pass | `11/11 passed`; export `results/final/run_export.json` | PASS |
-| Markdown validation | Relative links, tables, fences, placeholders validate | `markdown validation: 37 files passed`; exit `0` | PASS |
+| Markdown validation | Relative links, tables, fences, placeholders validate | `markdown validation: 38 files passed`; exit `0` | PASS |
+| Evidence retention | Small inspectable evidence committed | `results/sample/`: 7 files, 54,665 bytes; generated outputs ignored | PASS |
+| CI workflow step parity | Explicit offline tests, probe, gate, regression steps | Authored in `.github/workflows/ci.yml`; hosted run not observed | LOCAL PASS / HOSTED NOT VERIFIED |
+| CodeGraph evidence | Local index current and explore query returns call flow | 37 files, 381 nodes, 955 edges; `run_target → verify_completion → build_plan → route_playbook` | PASS |
+| GitNexus evidence | Index/impact evidence when CLI available | analyze timed out (`exit 124`), `Repository not indexed` | NOT VERIFIED |
 | One-command gate | exit `0`; final line exactly `== all demo gates passed ==` | exit `0`; exact final line observed | PASS |
 | Faulted regression | Compare exits `1` on regression | `11 scenario(s) regressed`; all `pass_to_fail`; exit `1` | PASS |
 | Reverted regression | Compare exits `0` with no regression | `OK: no regression (tolerance=0.05)`; exit `0` | PASS |
@@ -31,5 +35,7 @@ Final observed line:
 ```
 
 Clean-tree rerun at commit `8779f54` observed the same decisions and exits: `152 passed in 4.00s`, probe `32/32`, suite `11/11`, Markdown `37 files passed`, gate exit `0`, exact final marker, faulted compare exit `1`, reverted compare exit `0`.
+
+Contract backfill snapshot (source pack commit `3c84260`): `uv run pytest -q` → `152 passed in 1.46s`; probe `32/32`; gate `152 passed in 1.38s`, suite `11/11`, Markdown `38 files passed`, exit `0`, exact marker, wall time `5.771 s`; faulted compare exit `1` (11 regressions), reverted exit `0`. CodeGraph and sample-evidence outcomes are in `docs/evidence.md`.
 
 Detailed command output, durations, and artifact sizes are recorded in [`docs/evidence.md`](evidence.md). Layer-by-layer scope is in [`docs/verification.md`](verification.md).

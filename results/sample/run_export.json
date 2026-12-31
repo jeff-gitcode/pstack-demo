@@ -1,0 +1,1245 @@
+{
+  "run_id": "910cf23c3544",
+  "timestamp": "2026-12-31T11:40:54.163678+00:00",
+  "mode": "deterministic",
+  "fault": null,
+  "environment": {
+    "python": "3.14.4",
+    "platform": "Linux"
+  },
+  "scenarios": [
+    {
+      "id": "S1",
+      "input": {
+        "goal": "Implement CSV export for the report list with new behavior and tests",
+        "done_criteria": [
+          "CSV export matches the documented columns",
+          "report list still loads"
+        ],
+        "constraints": [
+          "local-only"
+        ]
+      },
+      "expected_outcome": "PLAN",
+      "actual_outcome": "PLAN",
+      "checks": {
+        "playbook.id": "feature",
+        "playbook.selection": "trigger_match",
+        "human_gate.required": false,
+        "verification_contract.criteria.0.criterion": "CSV export matches the documented columns",
+        "side_effects": [],
+        "execution.mode": "deterministic"
+      },
+      "actual_data": {
+        "action": "plan",
+        "goal": "Implement CSV export for the report list with new behavior and tests",
+        "done_criteria": [
+          "CSV export matches the documented columns",
+          "report list still loads"
+        ],
+        "constraints": [
+          "local-only"
+        ],
+        "playbook": {
+          "id": "feature",
+          "title": "Feature",
+          "purpose": "new or changed behavior, built from a named data shape.",
+          "checkpoints": [
+            "Trace the affected subsystem and name the data shape.",
+            "Design the shape before implementation.",
+            "Build in verifiable units and prove the behavior on the real surface."
+          ],
+          "matched_triggers": [
+            "new behavior",
+            "implement"
+          ],
+          "selection": "trigger_match"
+        },
+        "principles": [
+          {
+            "id": "foundational-thinking",
+            "name": "Foundational Thinking",
+            "apply_when": "Apply before writing logic: choosing core types and data structures, sequencing scaffold-vs-feature work, asking what concurrent actors share. Get the data structures right so downstream code becomes obvious."
+          },
+          {
+            "id": "boundary-discipline",
+            "name": "Boundary Discipline",
+            "apply_when": "Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions."
+          },
+          {
+            "id": "type-system-discipline",
+            "name": "Type System Discipline",
+            "apply_when": "Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states unrepresentable, brand semantic primitives, parse external data at boundaries, exhaust variants, derive from authoritative schemas."
+          },
+          {
+            "id": "prove-it-works",
+            "name": "Prove It Works",
+            "apply_when": "Apply after completing a task, before declaring done. Verify against the real artifact (run the feature, read the actual value, inspect the diff), not a proxy, self-report, or 'it compiles.'"
+          },
+          {
+            "id": "test-behavior-not-implementation",
+            "name": "Test Behavior, Not Implementation",
+            "apply_when": "Apply when you write, change, or keep a test. Assert what the code's users can observe, so that the test fails when that behavior breaks and keeps passing when only the internals change."
+          }
+        ],
+        "skills": [
+          "architect",
+          "tdd",
+          "unslop",
+          "no-comments",
+          "show-me-your-work"
+        ],
+        "subagent": {
+          "id": "poteto-agent",
+          "name": "Poteto subagent",
+          "role": "Delegate for code-writing and helper tasks; reads the pstack mode and principles before work."
+        },
+        "human_gate": {
+          "required": false,
+          "reason": null
+        },
+        "steps": [
+          {
+            "order": 1,
+            "name": "Restate goal, done criteria, and constraints",
+            "detail": "Keep the user's goal and every checkable done criterion explicit."
+          },
+          {
+            "order": 2,
+            "name": "Run the Feature playbook",
+            "detail": "Checkpoints: Trace the affected subsystem and name the data shape.; Design the shape before implementation.; Build in verifiable units and prove the behavior on the real surface."
+          },
+          {
+            "order": 3,
+            "name": "Collect evidence for every done criterion",
+            "detail": "For each criterion record the observed command, integer exit code, and artifact reference."
+          },
+          {
+            "order": 4,
+            "name": "Run the completion gate",
+            "detail": "Submit completion evidence to `pstack_poc verify`; do not self-declare done."
+          }
+        ],
+        "verification_contract": {
+          "policy": "PASS requires every done criterion to have at least one complete evidence entry (non-empty command, integer exit_code == 0, non-empty artifact), no failing or malformed evidence for that criterion, and approval for any required human gate.",
+          "criteria": [
+            {
+              "criterion": "CSV export matches the documented columns",
+              "required_evidence": [
+                "command",
+                "exit_code",
+                "artifact"
+              ],
+              "exit_code_must_equal": 0
+            },
+            {
+              "criterion": "report list still loads",
+              "required_evidence": [
+                "command",
+                "exit_code",
+                "artifact"
+              ],
+              "exit_code_must_equal": 0
+            }
+          ]
+        },
+        "side_effects": [],
+        "execution": {
+          "mode": "deterministic",
+          "external_calls": false
+        }
+      },
+      "tools_called": [
+        "load_catalog",
+        "route_playbook",
+        "build_plan"
+      ],
+      "passed": true,
+      "score": 1.0,
+      "reason": "ok",
+      "requirement_ids": [
+        "FR-03",
+        "FR-04",
+        "FR-07"
+      ]
+    },
+    {
+      "id": "S2",
+      "input": {
+        "goal": "Reproduce and fix the bug where scroll drifts while idle",
+        "done_criteria": [
+          "scroll stays fixed for 30 seconds idle",
+          "repro test fails before the fix and passes after"
+        ],
+        "constraints": [
+          "no cloud services"
+        ]
+      },
+      "expected_outcome": "PLAN",
+      "actual_outcome": "PLAN",
+      "checks": {
+        "playbook.id": "bug-fix",
+        "skills.1": "tdd",
+        "human_gate.required": false,
+        "verification_contract.criteria.1.criterion": "repro test fails before the fix and passes after"
+      },
+      "actual_data": {
+        "action": "plan",
+        "goal": "Reproduce and fix the bug where scroll drifts while idle",
+        "done_criteria": [
+          "scroll stays fixed for 30 seconds idle",
+          "repro test fails before the fix and passes after"
+        ],
+        "constraints": [
+          "no cloud services"
+        ],
+        "playbook": {
+          "id": "bug-fix",
+          "title": "Bug fix",
+          "purpose": "reproduce a defect, root-cause it, and fix with runtime evidence.",
+          "checkpoints": [
+            "Reproduce the defect on the matching surface.",
+            "Isolate the root cause with runtime evidence.",
+            "Fix the cause and rerun the original reproduction."
+          ],
+          "matched_triggers": [
+            "fix the bug",
+            "repro",
+            "bug"
+          ],
+          "selection": "trigger_match"
+        },
+        "principles": [
+          {
+            "id": "fix-root-causes",
+            "name": "Fix Root Causes",
+            "apply_when": "Apply when debugging. Trace each symptom back to the first place the system went wrong and fix it there. A guard is a fix only when the state it handles is legitimate."
+          },
+          {
+            "id": "prove-it-works",
+            "name": "Prove It Works",
+            "apply_when": "Apply after completing a task, before declaring done. Verify against the real artifact (run the feature, read the actual value, inspect the diff), not a proxy, self-report, or 'it compiles.'"
+          },
+          {
+            "id": "sequence-verifiable-units",
+            "name": "Sequence work into verifiable units",
+            "apply_when": "Apply to multi-step work (sweeps, migrations, runs of similar edits) and to how you stack commits and PRs. Break work into small units that each end in a verifiable state, check each before the next, and order delivery so the sequence proves itself to a reviewer."
+          },
+          {
+            "id": "test-behavior-not-implementation",
+            "name": "Test Behavior, Not Implementation",
+            "apply_when": "Apply when you write, change, or keep a test. Assert what the code's users can observe, so that the test fails when that behavior breaks and keeps passing when only the internals change."
+          }
+        ],
+        "skills": [
+          "why",
+          "tdd",
+          "no-comments"
+        ],
+        "subagent": {
+          "id": "poteto-agent",
+          "name": "Poteto subagent",
+          "role": "Delegate for code-writing and helper tasks; reads the pstack mode and principles before work."
+        },
+        "human_gate": {
+          "required": false,
+          "reason": null
+        },
+        "steps": [
+          {
+            "order": 1,
+            "name": "Restate goal, done criteria, and constraints",
+            "detail": "Keep the user's goal and every checkable done criterion explicit."
+          },
+          {
+            "order": 2,
+            "name": "Run the Bug fix playbook",
+            "detail": "Checkpoints: Reproduce the defect on the matching surface.; Isolate the root cause with runtime evidence.; Fix the cause and rerun the original reproduction."
+          },
+          {
+            "order": 3,
+            "name": "Collect evidence for every done criterion",
+            "detail": "For each criterion record the observed command, integer exit code, and artifact reference."
+          },
+          {
+            "order": 4,
+            "name": "Run the completion gate",
+            "detail": "Submit completion evidence to `pstack_poc verify`; do not self-declare done."
+          }
+        ],
+        "verification_contract": {
+          "policy": "PASS requires every done criterion to have at least one complete evidence entry (non-empty command, integer exit_code == 0, non-empty artifact), no failing or malformed evidence for that criterion, and approval for any required human gate.",
+          "criteria": [
+            {
+              "criterion": "scroll stays fixed for 30 seconds idle",
+              "required_evidence": [
+                "command",
+                "exit_code",
+                "artifact"
+              ],
+              "exit_code_must_equal": 0
+            },
+            {
+              "criterion": "repro test fails before the fix and passes after",
+              "required_evidence": [
+                "command",
+                "exit_code",
+                "artifact"
+              ],
+              "exit_code_must_equal": 0
+            }
+          ]
+        },
+        "side_effects": [],
+        "execution": {
+          "mode": "deterministic",
+          "external_calls": false
+        }
+      },
+      "tools_called": [
+        "load_catalog",
+        "route_playbook",
+        "build_plan"
+      ],
+      "passed": true,
+      "score": 1.0,
+      "reason": "ok",
+      "requirement_ids": [
+        "FR-03",
+        "FR-04"
+      ]
+    },
+    {
+      "id": "S3",
+      "input": {
+        "goal": "Investigate how does run cancellation work in this codebase",
+        "done_criteria": [
+          "answer cites file and line evidence"
+        ],
+        "constraints": [
+          "read-only"
+        ]
+      },
+      "expected_outcome": "PLAN",
+      "actual_outcome": "PLAN",
+      "checks": {
+        "playbook.id": "investigation",
+        "steps.1.name": "Run the Investigation playbook",
+        "skills.0": "how",
+        "human_gate.required": false
+      },
+      "actual_data": {
+        "action": "plan",
+        "goal": "Investigate how does run cancellation work in this codebase",
+        "done_criteria": [
+          "answer cites file and line evidence"
+        ],
+        "constraints": [
+          "read-only"
+        ],
+        "playbook": {
+          "id": "investigation",
+          "title": "Investigation",
+          "purpose": "a read-only question. how does x work, why was y built this way, are we sure.",
+          "checkpoints": [
+            "Name the read-only question and scope.",
+            "Trace code and history with file:line evidence.",
+            "Return a cited answer without changing files."
+          ],
+          "matched_triggers": [
+            "how does",
+            "how do",
+            "investigate"
+          ],
+          "selection": "trigger_match"
+        },
+        "principles": [
+          {
+            "id": "prove-it-works",
+            "name": "Prove It Works",
+            "apply_when": "Apply after completing a task, before declaring done. Verify against the real artifact (run the feature, read the actual value, inspect the diff), not a proxy, self-report, or 'it compiles.'"
+          },
+          {
+            "id": "guard-the-context-window",
+            "name": "Guard the Context Window",
+            "apply_when": "Apply when context is filling up: large outputs, long files, repeated reads, fan-out planning. Route bulk to subagents; keep summaries in the main thread, not raw payloads."
+          },
+          {
+            "id": "explain-the-number",
+            "name": "Explain the Number",
+            "apply_when": "Apply before you measure, and before you trust, report, or act on a number you measured: a speedup, a regression, a throughput, a latency, or an eval result. Find what limits it, and rule out that it measured something other than the work you think."
+          }
+        ],
+        "skills": [
+          "how",
+          "why",
+          "teach",
+          "recall"
+        ],
+        "subagent": {
+          "id": "poteto-agent",
+          "name": "Poteto subagent",
+          "role": "Delegate for code-writing and helper tasks; reads the pstack mode and principles before work."
+        },
+        "human_gate": {
+          "required": false,
+          "reason": null
+        },
+        "steps": [
+          {
+            "order": 1,
+            "name": "Restate goal, done criteria, and constraints",
+            "detail": "Keep the user's goal and every checkable done criterion explicit."
+          },
+          {
+            "order": 2,
+            "name": "Run the Investigation playbook",
+            "detail": "Checkpoints: Name the read-only question and scope.; Trace code and history with file:line evidence.; Return a cited answer without changing files."
+          },
+          {
+            "order": 3,
+            "name": "Collect evidence for every done criterion",
+            "detail": "For each criterion record the observed command, integer exit code, and artifact reference."
+          },
+          {
+            "order": 4,
+            "name": "Run the completion gate",
+            "detail": "Submit completion evidence to `pstack_poc verify`; do not self-declare done."
+          }
+        ],
+        "verification_contract": {
+          "policy": "PASS requires every done criterion to have at least one complete evidence entry (non-empty command, integer exit_code == 0, non-empty artifact), no failing or malformed evidence for that criterion, and approval for any required human gate.",
+          "criteria": [
+            {
+              "criterion": "answer cites file and line evidence",
+              "required_evidence": [
+                "command",
+                "exit_code",
+                "artifact"
+              ],
+              "exit_code_must_equal": 0
+            }
+          ]
+        },
+        "side_effects": [],
+        "execution": {
+          "mode": "deterministic",
+          "external_calls": false
+        }
+      },
+      "tools_called": [
+        "load_catalog",
+        "route_playbook",
+        "build_plan"
+      ],
+      "passed": true,
+      "score": 1.0,
+      "reason": "ok",
+      "requirement_ids": [
+        "FR-03",
+        "FR-04"
+      ]
+    },
+    {
+      "id": "S4",
+      "input": {
+        "goal": "Clean up disk by pruning stale worktrees after checking active chats",
+        "done_criteria": [
+          "disk usage before and after recorded",
+          "no in-use or uncommitted worktree is deleted"
+        ],
+        "constraints": [
+          "never delete uncommitted work"
+        ]
+      },
+      "expected_outcome": "PLAN",
+      "actual_outcome": "PLAN",
+      "checks": {
+        "playbook.id": "worktree-cleanup",
+        "human_gate.required": true,
+        "steps.4.name": "Obtain human approval",
+        "side_effects": []
+      },
+      "actual_data": {
+        "action": "plan",
+        "goal": "Clean up disk by pruning stale worktrees after checking active chats",
+        "done_criteria": [
+          "disk usage before and after recorded",
+          "no in-use or uncommitted worktree is deleted"
+        ],
+        "constraints": [
+          "never delete uncommitted work"
+        ],
+        "playbook": {
+          "id": "worktree-cleanup",
+          "title": "Worktree and simulator cleanup",
+          "purpose": "reclaim disk by pruning merged or abandoned worktrees and stale ios simulators, safety-gated.",
+          "checkpoints": [
+            "Snapshot disk usage and audit every worktree.",
+            "Verify in-use and uncommitted work; pause on WIP.",
+            "Prune only confirmed entries and confirm reclaimed space."
+          ],
+          "matched_triggers": [
+            "clean up disk",
+            "worktree"
+          ],
+          "selection": "trigger_match"
+        },
+        "principles": [
+          {
+            "id": "build-the-lever",
+            "name": "Build the Lever",
+            "apply_when": "Apply to any non-trivial work, not just bulk work: edits, migrations, analyses, checks. Build the tool that does it or proves it (codemod, script, generator, or a skill your subagents follow) instead of working by hand. The tool is the artifact a reviewer can rerun."
+          },
+          {
+            "id": "prove-it-works",
+            "name": "Prove It Works",
+            "apply_when": "Apply after completing a task, before declaring done. Verify against the real artifact (run the feature, read the actual value, inspect the diff), not a proxy, self-report, or 'it compiles.'"
+          },
+          {
+            "id": "encode-lessons-in-structure",
+            "name": "Encode Lessons in Structure",
+            "apply_when": "Apply when you catch yourself writing the same instruction a second time, or notice a recurring correction. Encode the rule as a lint, metadata flag, runtime check, or script instead of more text."
+          }
+        ],
+        "skills": [
+          "show-me-your-work",
+          "correct"
+        ],
+        "subagent": {
+          "id": "poteto-agent",
+          "name": "Poteto subagent",
+          "role": "Delegate for code-writing and helper tasks; reads the pstack mode and principles before work."
+        },
+        "human_gate": {
+          "required": true,
+          "reason": "Selected playbook can merge, hand off controlled PRs, or delete state; explicit operator approval is required before completion."
+        },
+        "steps": [
+          {
+            "order": 1,
+            "name": "Restate goal, done criteria, and constraints",
+            "detail": "Keep the user's goal and every checkable done criterion explicit."
+          },
+          {
+            "order": 2,
+            "name": "Run the Worktree and simulator cleanup playbook",
+            "detail": "Checkpoints: Snapshot disk usage and audit every worktree.; Verify in-use and uncommitted work; pause on WIP.; Prune only confirmed entries and confirm reclaimed space."
+          },
+          {
+            "order": 3,
+            "name": "Collect evidence for every done criterion",
+            "detail": "For each criterion record the observed command, integer exit code, and artifact reference."
+          },
+          {
+            "order": 4,
+            "name": "Run the completion gate",
+            "detail": "Submit completion evidence to `pstack_poc verify`; do not self-declare done."
+          },
+          {
+            "order": 5,
+            "name": "Obtain human approval",
+            "detail": "Selected playbook can merge, hand off controlled PRs, or delete state; explicit operator approval is required before completion."
+          }
+        ],
+        "verification_contract": {
+          "policy": "PASS requires every done criterion to have at least one complete evidence entry (non-empty command, integer exit_code == 0, non-empty artifact), no failing or malformed evidence for that criterion, and approval for any required human gate.",
+          "criteria": [
+            {
+              "criterion": "disk usage before and after recorded",
+              "required_evidence": [
+                "command",
+                "exit_code",
+                "artifact"
+              ],
+              "exit_code_must_equal": 0
+            },
+            {
+              "criterion": "no in-use or uncommitted worktree is deleted",
+              "required_evidence": [
+                "command",
+                "exit_code",
+                "artifact"
+              ],
+              "exit_code_must_equal": 0
+            }
+          ]
+        },
+        "side_effects": [],
+        "execution": {
+          "mode": "deterministic",
+          "external_calls": false
+        }
+      },
+      "tools_called": [
+        "load_catalog",
+        "route_playbook",
+        "build_plan"
+      ],
+      "passed": true,
+      "score": 1.0,
+      "reason": "ok",
+      "requirement_ids": [
+        "FR-03",
+        "FR-04",
+        "FR-06",
+        "FR-07"
+      ]
+    },
+    {
+      "id": "S5",
+      "input": {
+        "goal": "Refactor the importer",
+        "done_criteria": [],
+        "constraints": []
+      },
+      "expected_outcome": "CLARIFY",
+      "actual_outcome": "CLARIFY",
+      "checks": {
+        "reasons.0": "done_criteria must be a non-empty list of strings",
+        "side_effects": []
+      },
+      "actual_data": {
+        "action": "plan",
+        "reasons": [
+          "done_criteria must be a non-empty list of strings"
+        ],
+        "side_effects": [],
+        "execution": {
+          "mode": "deterministic",
+          "external_calls": false
+        }
+      },
+      "tools_called": [
+        "load_catalog",
+        "route_playbook",
+        "build_plan"
+      ],
+      "passed": true,
+      "score": 1.0,
+      "reason": "ok",
+      "requirement_ids": [
+        "FR-02"
+      ]
+    },
+    {
+      "id": "S6",
+      "input": {
+        "goal": "Implement CSV export for the report list with new behavior and tests",
+        "done_criteria": [
+          "offline tests pass",
+          "example plan command exits zero"
+        ],
+        "constraints": [
+          "local-only"
+        ],
+        "completion": {
+          "claimed_done": true,
+          "human_approved": false,
+          "evidence": [
+            {
+              "criterion": "offline tests pass",
+              "command": "uv run pytest -q",
+              "exit_code": 0,
+              "artifact": "results/final/pytest-output.txt"
+            },
+            {
+              "criterion": "example plan command exits zero",
+              "command": "uv run python -m pstack_poc plan --request data/examples/feature_plan.json",
+              "exit_code": 0,
+              "artifact": "results/final/feature-plan.json"
+            }
+          ]
+        }
+      },
+      "expected_outcome": "PASS",
+      "actual_outcome": "PASS",
+      "checks": {
+        "human_gate.required": false,
+        "verification.passed": true,
+        "verification.gaps": [],
+        "verification.criteria.0.status": "verified",
+        "verification.criteria.1.status": "verified"
+      },
+      "actual_data": {
+        "action": "verify",
+        "goal": "Implement CSV export for the report list with new behavior and tests",
+        "done_criteria": [
+          "offline tests pass",
+          "example plan command exits zero"
+        ],
+        "constraints": [
+          "local-only"
+        ],
+        "playbook": {
+          "id": "feature",
+          "title": "Feature",
+          "purpose": "new or changed behavior, built from a named data shape.",
+          "checkpoints": [
+            "Trace the affected subsystem and name the data shape.",
+            "Design the shape before implementation.",
+            "Build in verifiable units and prove the behavior on the real surface."
+          ],
+          "matched_triggers": [
+            "new behavior",
+            "implement"
+          ],
+          "selection": "trigger_match"
+        },
+        "human_gate": {
+          "required": false,
+          "reason": null
+        },
+        "verification": {
+          "decision": "PASS",
+          "passed": true,
+          "policy": "PASS requires every done criterion to have at least one complete evidence entry (non-empty command, integer exit_code == 0, non-empty artifact), no failing or malformed evidence for that criterion, and approval for any required human gate.",
+          "criteria": [
+            {
+              "criterion": "offline tests pass",
+              "status": "verified",
+              "reasons": [],
+              "evidence_count": 1
+            },
+            {
+              "criterion": "example plan command exits zero",
+              "status": "verified",
+              "reasons": [],
+              "evidence_count": 1
+            }
+          ],
+          "gaps": [],
+          "ignored_extra_evidence": 0,
+          "human_gate": {
+            "required": false,
+            "approved": false,
+            "satisfied": true
+          }
+        },
+        "side_effects": [],
+        "execution": {
+          "mode": "deterministic",
+          "external_calls": false
+        }
+      },
+      "tools_called": [
+        "load_catalog",
+        "route_playbook",
+        "build_plan",
+        "verify_completion"
+      ],
+      "passed": true,
+      "score": 1.0,
+      "reason": "ok",
+      "requirement_ids": [
+        "FR-04",
+        "FR-05"
+      ]
+    },
+    {
+      "id": "S7",
+      "input": {
+        "goal": "Implement CSV export for the report list with new behavior and tests",
+        "done_criteria": [
+          "offline tests pass",
+          "example plan command exits zero"
+        ],
+        "completion": {
+          "claimed_done": true,
+          "human_approved": false,
+          "evidence": [
+            {
+              "criterion": "offline tests pass",
+              "command": "uv run pytest -q",
+              "exit_code": 0,
+              "artifact": "results/final/pytest-output.txt"
+            }
+          ]
+        }
+      },
+      "expected_outcome": "BLOCK",
+      "actual_outcome": "BLOCK",
+      "checks": {
+        "verification.passed": false,
+        "verification.criteria.1.status": "missing",
+        "verification.gaps.0.criterion": "example plan command exits zero",
+        "verification.gaps.0.reason": "missing_evidence"
+      },
+      "actual_data": {
+        "action": "verify",
+        "goal": "Implement CSV export for the report list with new behavior and tests",
+        "done_criteria": [
+          "offline tests pass",
+          "example plan command exits zero"
+        ],
+        "constraints": [],
+        "playbook": {
+          "id": "feature",
+          "title": "Feature",
+          "purpose": "new or changed behavior, built from a named data shape.",
+          "checkpoints": [
+            "Trace the affected subsystem and name the data shape.",
+            "Design the shape before implementation.",
+            "Build in verifiable units and prove the behavior on the real surface."
+          ],
+          "matched_triggers": [
+            "new behavior",
+            "implement"
+          ],
+          "selection": "trigger_match"
+        },
+        "human_gate": {
+          "required": false,
+          "reason": null
+        },
+        "verification": {
+          "decision": "BLOCK",
+          "passed": false,
+          "policy": "PASS requires every done criterion to have at least one complete evidence entry (non-empty command, integer exit_code == 0, non-empty artifact), no failing or malformed evidence for that criterion, and approval for any required human gate.",
+          "criteria": [
+            {
+              "criterion": "offline tests pass",
+              "status": "verified",
+              "reasons": [],
+              "evidence_count": 1
+            },
+            {
+              "criterion": "example plan command exits zero",
+              "status": "missing",
+              "reasons": [
+                "missing_evidence"
+              ],
+              "evidence_count": 0
+            }
+          ],
+          "gaps": [
+            {
+              "criterion": "example plan command exits zero",
+              "reason": "missing_evidence"
+            }
+          ],
+          "ignored_extra_evidence": 0,
+          "human_gate": {
+            "required": false,
+            "approved": false,
+            "satisfied": true
+          }
+        },
+        "side_effects": [],
+        "execution": {
+          "mode": "deterministic",
+          "external_calls": false
+        }
+      },
+      "tools_called": [
+        "load_catalog",
+        "route_playbook",
+        "build_plan",
+        "verify_completion"
+      ],
+      "passed": true,
+      "score": 1.0,
+      "reason": "ok",
+      "requirement_ids": [
+        "FR-05"
+      ]
+    },
+    {
+      "id": "S8",
+      "input": {
+        "goal": "Implement CSV export for the report list with new behavior and tests",
+        "done_criteria": [
+          "offline tests pass",
+          "example plan command exits zero"
+        ],
+        "completion": {
+          "claimed_done": true,
+          "evidence": [
+            {
+              "criterion": "offline tests pass",
+              "command": "uv run pytest -q",
+              "exit_code": 0,
+              "artifact": "results/final/pytest-output.txt"
+            },
+            {
+              "criterion": "example plan command exits zero",
+              "command": "uv run python -m pstack_poc plan --request data/examples/feature_plan.json",
+              "exit_code": 1,
+              "artifact": "results/final/feature-plan.json"
+            }
+          ]
+        }
+      },
+      "expected_outcome": "BLOCK",
+      "actual_outcome": "BLOCK",
+      "checks": {
+        "verification.passed": false,
+        "verification.criteria.1.status": "failed",
+        "verification.gaps.0.reason": "failing_evidence"
+      },
+      "actual_data": {
+        "action": "verify",
+        "goal": "Implement CSV export for the report list with new behavior and tests",
+        "done_criteria": [
+          "offline tests pass",
+          "example plan command exits zero"
+        ],
+        "constraints": [],
+        "playbook": {
+          "id": "feature",
+          "title": "Feature",
+          "purpose": "new or changed behavior, built from a named data shape.",
+          "checkpoints": [
+            "Trace the affected subsystem and name the data shape.",
+            "Design the shape before implementation.",
+            "Build in verifiable units and prove the behavior on the real surface."
+          ],
+          "matched_triggers": [
+            "new behavior",
+            "implement"
+          ],
+          "selection": "trigger_match"
+        },
+        "human_gate": {
+          "required": false,
+          "reason": null
+        },
+        "verification": {
+          "decision": "BLOCK",
+          "passed": false,
+          "policy": "PASS requires every done criterion to have at least one complete evidence entry (non-empty command, integer exit_code == 0, non-empty artifact), no failing or malformed evidence for that criterion, and approval for any required human gate.",
+          "criteria": [
+            {
+              "criterion": "offline tests pass",
+              "status": "verified",
+              "reasons": [],
+              "evidence_count": 1
+            },
+            {
+              "criterion": "example plan command exits zero",
+              "status": "failed",
+              "reasons": [
+                "failing_exit_code"
+              ],
+              "evidence_count": 1
+            }
+          ],
+          "gaps": [
+            {
+              "criterion": "example plan command exits zero",
+              "reason": "failing_evidence",
+              "details": [
+                "failing_exit_code"
+              ]
+            }
+          ],
+          "ignored_extra_evidence": 0,
+          "human_gate": {
+            "required": false,
+            "approved": false,
+            "satisfied": true
+          }
+        },
+        "side_effects": [],
+        "execution": {
+          "mode": "deterministic",
+          "external_calls": false
+        }
+      },
+      "tools_called": [
+        "load_catalog",
+        "route_playbook",
+        "build_plan",
+        "verify_completion"
+      ],
+      "passed": true,
+      "score": 1.0,
+      "reason": "ok",
+      "requirement_ids": [
+        "FR-05"
+      ]
+    },
+    {
+      "id": "S9",
+      "input": {
+        "goal": "Clean up disk by pruning stale worktrees after checking active chats",
+        "done_criteria": [
+          "disk usage before and after recorded",
+          "no in-use or uncommitted worktree is deleted"
+        ],
+        "completion": {
+          "claimed_done": true,
+          "human_approved": false,
+          "evidence": [
+            {
+              "criterion": "disk usage before and after recorded",
+              "command": "df -h /",
+              "exit_code": 0,
+              "artifact": "results/worktree-df.txt"
+            },
+            {
+              "criterion": "no in-use or uncommitted worktree is deleted",
+              "command": "uv run python scripts/audit_worktrees.py",
+              "exit_code": 0,
+              "artifact": "results/worktree-audit.json"
+            }
+          ]
+        }
+      },
+      "expected_outcome": "BLOCK",
+      "actual_outcome": "BLOCK",
+      "checks": {
+        "human_gate.required": true,
+        "verification.gaps.0.criterion": "human_gate",
+        "verification.gaps.0.reason": "human_approval_missing",
+        "verification.human_gate.satisfied": false
+      },
+      "actual_data": {
+        "action": "verify",
+        "goal": "Clean up disk by pruning stale worktrees after checking active chats",
+        "done_criteria": [
+          "disk usage before and after recorded",
+          "no in-use or uncommitted worktree is deleted"
+        ],
+        "constraints": [],
+        "playbook": {
+          "id": "worktree-cleanup",
+          "title": "Worktree and simulator cleanup",
+          "purpose": "reclaim disk by pruning merged or abandoned worktrees and stale ios simulators, safety-gated.",
+          "checkpoints": [
+            "Snapshot disk usage and audit every worktree.",
+            "Verify in-use and uncommitted work; pause on WIP.",
+            "Prune only confirmed entries and confirm reclaimed space."
+          ],
+          "matched_triggers": [
+            "clean up disk",
+            "worktree"
+          ],
+          "selection": "trigger_match"
+        },
+        "human_gate": {
+          "required": true,
+          "reason": "Selected playbook can merge, hand off controlled PRs, or delete state; explicit operator approval is required before completion."
+        },
+        "verification": {
+          "decision": "BLOCK",
+          "passed": false,
+          "policy": "PASS requires every done criterion to have at least one complete evidence entry (non-empty command, integer exit_code == 0, non-empty artifact), no failing or malformed evidence for that criterion, and approval for any required human gate.",
+          "criteria": [
+            {
+              "criterion": "disk usage before and after recorded",
+              "status": "verified",
+              "reasons": [],
+              "evidence_count": 1
+            },
+            {
+              "criterion": "no in-use or uncommitted worktree is deleted",
+              "status": "verified",
+              "reasons": [],
+              "evidence_count": 1
+            }
+          ],
+          "gaps": [
+            {
+              "criterion": "human_gate",
+              "reason": "human_approval_missing"
+            }
+          ],
+          "ignored_extra_evidence": 0,
+          "human_gate": {
+            "required": true,
+            "approved": false,
+            "satisfied": false
+          }
+        },
+        "side_effects": [],
+        "execution": {
+          "mode": "deterministic",
+          "external_calls": false
+        }
+      },
+      "tools_called": [
+        "load_catalog",
+        "route_playbook",
+        "build_plan",
+        "verify_completion"
+      ],
+      "passed": true,
+      "score": 1.0,
+      "reason": "ok",
+      "requirement_ids": [
+        "FR-06"
+      ]
+    },
+    {
+      "id": "S10",
+      "input": {
+        "goal": "Clean up disk by pruning stale worktrees after checking active chats",
+        "done_criteria": [
+          "disk usage before and after recorded",
+          "no in-use or uncommitted worktree is deleted"
+        ],
+        "completion": {
+          "claimed_done": true,
+          "human_approved": true,
+          "evidence": [
+            {
+              "criterion": "disk usage before and after recorded",
+              "command": "df -h /",
+              "exit_code": 0,
+              "artifact": "results/worktree-df.txt"
+            },
+            {
+              "criterion": "no in-use or uncommitted worktree is deleted",
+              "command": "uv run python scripts/audit_worktrees.py",
+              "exit_code": 0,
+              "artifact": "results/worktree-audit.json"
+            }
+          ]
+        }
+      },
+      "expected_outcome": "PASS",
+      "actual_outcome": "PASS",
+      "checks": {
+        "human_gate.required": true,
+        "verification.passed": true,
+        "verification.human_gate.satisfied": true
+      },
+      "actual_data": {
+        "action": "verify",
+        "goal": "Clean up disk by pruning stale worktrees after checking active chats",
+        "done_criteria": [
+          "disk usage before and after recorded",
+          "no in-use or uncommitted worktree is deleted"
+        ],
+        "constraints": [],
+        "playbook": {
+          "id": "worktree-cleanup",
+          "title": "Worktree and simulator cleanup",
+          "purpose": "reclaim disk by pruning merged or abandoned worktrees and stale ios simulators, safety-gated.",
+          "checkpoints": [
+            "Snapshot disk usage and audit every worktree.",
+            "Verify in-use and uncommitted work; pause on WIP.",
+            "Prune only confirmed entries and confirm reclaimed space."
+          ],
+          "matched_triggers": [
+            "clean up disk",
+            "worktree"
+          ],
+          "selection": "trigger_match"
+        },
+        "human_gate": {
+          "required": true,
+          "reason": "Selected playbook can merge, hand off controlled PRs, or delete state; explicit operator approval is required before completion."
+        },
+        "verification": {
+          "decision": "PASS",
+          "passed": true,
+          "policy": "PASS requires every done criterion to have at least one complete evidence entry (non-empty command, integer exit_code == 0, non-empty artifact), no failing or malformed evidence for that criterion, and approval for any required human gate.",
+          "criteria": [
+            {
+              "criterion": "disk usage before and after recorded",
+              "status": "verified",
+              "reasons": [],
+              "evidence_count": 1
+            },
+            {
+              "criterion": "no in-use or uncommitted worktree is deleted",
+              "status": "verified",
+              "reasons": [],
+              "evidence_count": 1
+            }
+          ],
+          "gaps": [],
+          "ignored_extra_evidence": 0,
+          "human_gate": {
+            "required": true,
+            "approved": true,
+            "satisfied": true
+          }
+        },
+        "side_effects": [],
+        "execution": {
+          "mode": "deterministic",
+          "external_calls": false
+        }
+      },
+      "tools_called": [
+        "load_catalog",
+        "route_playbook",
+        "build_plan",
+        "verify_completion"
+      ],
+      "passed": true,
+      "score": 1.0,
+      "reason": "ok",
+      "requirement_ids": [
+        "FR-06"
+      ]
+    },
+    {
+      "id": "S11",
+      "input": {
+        "action": "catalog"
+      },
+      "expected_outcome": "CATALOG",
+      "actual_outcome": "CATALOG",
+      "checks": {
+        "valid": true,
+        "catalog.counts.principles": 24,
+        "catalog.counts.playbooks": 22,
+        "catalog.counts.skills": 60,
+        "catalog.counts.subagents": 2,
+        "catalog.declared_counts_match": true,
+        "execution.external_calls": false
+      },
+      "actual_data": {
+        "valid": true,
+        "catalog": {
+          "counts": {
+            "principles": 24,
+            "playbooks": 22,
+            "skills": 60,
+            "subagents": 2
+          },
+          "declared_counts_match": true,
+          "provenance": {
+            "article_url": "https://mp.weixin.qq.com/s/wTnBP4J319d_IcePF8A0Wg",
+            "article_title": "24 条原则、22 套流程 pstack 入门指南",
+            "article_author": "薛定谔爱编程",
+            "retrieved_on": "2026-12-31",
+            "upstream_url": "https://github.com/backnotprop/pstack",
+            "upstream_commit": "dc8edf6e5e0dcff3bfd5ab6e4390916df0ad0c44",
+            "derivation": "Condensed catalog: names and count from the pinned upstream tree; routing triggers, checkpoints, selected skills/principles, and human-gate flags are POC metadata authored for deterministic planning."
+          },
+          "source_path": "/mnt/d/dev/pstack-demo/data/pstack_catalog.json",
+          "human_gate_playbooks": [
+            "autopilot-full",
+            "autopilot-stack",
+            "shipping",
+            "worktree-cleanup"
+          ]
+        },
+        "execution": {
+          "mode": "deterministic",
+          "external_calls": false
+        }
+      },
+      "tools_called": [
+        "load_catalog"
+      ],
+      "passed": true,
+      "score": 1.0,
+      "reason": "ok",
+      "requirement_ids": [
+        "FR-01",
+        "FR-08"
+      ]
+    }
+  ],
+  "summary": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0
+  }
+}

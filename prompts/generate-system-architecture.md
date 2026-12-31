@@ -44,8 +44,7 @@ PHASE 1 — RESOLVE SOURCE AND EVIDENCE
 3. If the URL points to a repository and no local checkout exists, clone or fetch it
    into a temporary/user-level path; do not modify the source repository. If access is
    blocked or incomplete, record the blocker and stop the affected sections; do not invent.
-4. Check availability of CodeGraph/GitNexus, PR metadata, blame, and Git history.
-   If unavailable, use targeted searches and direct reads; report the limitation.
+4. Check availability of CodeGraph/GitNexus, PR metadata, blame, and Git history, including whether the `codegraph_explore` MCP tool is exposed and whether a local index exists (`codegraph status`). If the MCP tool is absent but the `codegraph` CLI is installed, initialize a local-only index (`codegraph init --local-only -y <repo>`) and run `codegraph explore "<query>" -p <repo>` to ground call paths and dependencies, recording the observed output. If GitNexus MCP is absent but the `gitnexus` CLI is installed, run `npx gitnexus analyze` and cite `npx gitnexus impact "<symbol>" --direction upstream` / `detect-changes --scope all` results; `npx gitnexus wiki` is optional and needs an approved LLM provider. If neither is available, use targeted searches and direct reads; report the exact tool/index limitation and mark CodeGraph/GitNexus MCP-dependent claims **NOT VERIFIED**. Distinguish an unavailable tool from an empty result (e.g. `gh pr list` → `[]` because no PRs exist) and from a native alternative that was verified (e.g. `git log`/`git blame`); never lump verified or empty-result items under "tool not exposed". If generated wiki pages are copied into `docs/wiki/` for publication, fix flat generated cross-links to real filenames and remove literal placeholder tokens so authored-Markdown validation passes without a broad exclusion.
 
 PHASE 2 — INVESTIGATE WITH jeff-explore-code-skill
 1. Identify entry points, runtime surfaces, major functions/classes, dependencies,
