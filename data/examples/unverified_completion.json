@@ -1,0 +1,22 @@
+{
+  "goal": "Implement CSV export for the report list with new behavior and tests",
+  "done_criteria": [
+    "offline tests pass",
+    "example plan command exits zero"
+  ],
+  "constraints": [
+    "local-only"
+  ],
+  "completion": {
+    "claimed_done": true,
+    "human_approved": false,
+    "evidence": [
+      {
+        "criterion": "offline tests pass",
+        "command": "uv run pytest -q",
+        "exit_code": 0,
+        "artifact": "results/final/pytest-output.txt"
+      }
+    ]
+  }
+}

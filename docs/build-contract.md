@@ -32,7 +32,10 @@
 | Domain config | `src/pstack_poc/config.py` |
 | Catalog loader/validator | `src/pstack_poc/catalog.py` |
 | Domain models | `src/pstack_poc/domain.py` |
-| Planner/router/verifier | `src/pstack_poc/app.py` |
+| Router | `src/pstack_poc/routing.py` |
+| Planner | `src/pstack_poc/planner.py` |
+| Verifier | `src/pstack_poc/verifier.py` |
+| App dispatch | `src/pstack_poc/app.py` |
 | Fault injection | `src/pstack_poc/faults.py` |
 | Output/run records | `src/pstack_poc/run_context.py` |
 | Regression comparator | `src/pstack_poc/compare.py` |
@@ -40,7 +43,7 @@
 | Scenarios/adapter/checks | `evals/scenarios.py`, `evals/adapter.py`, `evals/checks.py`, `evals/runner.py` |
 | Offline/suite tests | `tests/`, `evals/test_smoke.py`, `evals/test_e2e.py` |
 | Probes/gate/regression | `scripts/probe_target.py`, `scripts/run_evals.sh`, `scripts/run_suite.py`, `scripts/prepare_regression_demo.py`, `scripts/compare_runs.py` |
-| Synthetic data | `data/pstack_catalog.json`, `data/examples/`, `data/evidence/` |
+| Synthetic data | `data/pstack_catalog.json`, `data/route_probes.json`, `data/examples/` |
 
 ## Canonical command manifest
 

@@ -1,0 +1,11 @@
+{
+  "goal": "Implement CSV export for the report list with new behavior and tests",
+  "done_criteria": [
+    "CSV export matches the documented columns",
+    "report list still loads"
+  ],
+  "constraints": [
+    "local-only",
+    "no cloud credentials"
+  ]
+}

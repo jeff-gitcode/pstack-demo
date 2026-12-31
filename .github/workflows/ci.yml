@@ -1,0 +1,29 @@
+name: ci
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "src/**"
+      - "evals/**"
+      - "tests/**"
+      - "scripts/**"
+      - "data/**"
+      - "pyproject.toml"
+      - "uv.lock"
+  pull_request:
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v4
+      - name: Sync dependencies
+        run: uv sync --frozen
+      - name: Offline tests
+        run: uv run pytest -q
+      - name: Target probe
+        run: uv run python scripts/probe_target.py
+      - name: Catalog check
+        run: uv run python -m pstack_poc catalog

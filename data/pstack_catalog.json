@@ -1,0 +1,1107 @@
+{
+  "provenance": {
+    "article_url": "https://mp.weixin.qq.com/s/wTnBP4J319d_IcePF8A0Wg",
+    "article_title": "24 条原则、22 套流程 pstack 入门指南",
+    "article_author": "薛定谔爱编程",
+    "retrieved_on": "2026-12-31",
+    "upstream_url": "https://github.com/backnotprop/pstack",
+    "upstream_commit": "dc8edf6e5e0dcff3bfd5ab6e4390916df0ad0c44",
+    "derivation": "Condensed catalog: names and count from the pinned upstream tree; routing triggers, checkpoints, selected skills/principles, and human-gate flags are POC metadata authored for deterministic planning."
+  },
+  "counts": {
+    "principles": 24,
+    "playbooks": 22,
+    "skills": 60,
+    "subagents": 2
+  },
+  "principles": [
+    {
+      "id": "attack-the-premise",
+      "skill": "principle-attack-the-premise",
+      "name": "Attack the Premise",
+      "apply_when": "Apply when two or more fixes that share one premise have failed the same gate. Write the premise down and test it directly before you write another fix that assumes it."
+    },
+    {
+      "id": "boundary-discipline",
+      "skill": "principle-boundary-discipline",
+      "name": "Boundary Discipline",
+      "apply_when": "Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions."
+    },
+    {
+      "id": "build-the-lever",
+      "skill": "principle-build-the-lever",
+      "name": "Build the Lever",
+      "apply_when": "Apply to any non-trivial work, not just bulk work: edits, migrations, analyses, checks. Build the tool that does it or proves it (codemod, script, generator, or a skill your subagents follow) instead of working by hand. The tool is the artifact a reviewer can rerun."
+    },
+    {
+      "id": "encode-lessons-in-structure",
+      "skill": "principle-encode-lessons-in-structure",
+      "name": "Encode Lessons in Structure",
+      "apply_when": "Apply when you catch yourself writing the same instruction a second time, or notice a recurring correction. Encode the rule as a lint, metadata flag, runtime check, or script instead of more text."
+    },
+    {
+      "id": "exhaust-the-design-space",
+      "skill": "principle-exhaust-the-design-space",
+      "name": "Exhaust the Design Space",
+      "apply_when": "Apply when facing a novel UI interaction or architectural decision with no precedent in the codebase. Build 2-3 competing prototypes and compare side by side before committing."
+    },
+    {
+      "id": "experience-first",
+      "skill": "principle-experience-first",
+      "name": "Experience First",
+      "apply_when": "Apply when product, UX, or feature-scope tradeoffs come up. Choose user delight over implementation convenience; ship fewer polished features over more rough ones."
+    },
+    {
+      "id": "explain-the-number",
+      "skill": "principle-explain-the-number",
+      "name": "Explain the Number",
+      "apply_when": "Apply before you measure, and before you trust, report, or act on a number you measured: a speedup, a regression, a throughput, a latency, or an eval result. Find what limits it, and rule out that it measured something other than the work you think."
+    },
+    {
+      "id": "fix-root-causes",
+      "skill": "principle-fix-root-causes",
+      "name": "Fix Root Causes",
+      "apply_when": "Apply when debugging. Trace each symptom back to the first place the system went wrong and fix it there. A guard is a fix only when the state it handles is legitimate."
+    },
+    {
+      "id": "foundational-thinking",
+      "skill": "principle-foundational-thinking",
+      "name": "Foundational Thinking",
+      "apply_when": "Apply before writing logic: choosing core types and data structures, sequencing scaffold-vs-feature work, asking what concurrent actors share. Get the data structures right so downstream code becomes obvious."
+    },
+    {
+      "id": "guard-the-context-window",
+      "skill": "principle-guard-the-context-window",
+      "name": "Guard the Context Window",
+      "apply_when": "Apply when context is filling up: large outputs, long files, repeated reads, fan-out planning. Route bulk to subagents; keep summaries in the main thread, not raw payloads."
+    },
+    {
+      "id": "laziness-protocol",
+      "skill": "principle-laziness-protocol",
+      "name": "Laziness Protocol",
+      "apply_when": "Apply when refactoring, evaluating diff size, or tempted to add abstractions, layers, or signal threading. Bias toward deletion and the smallest change that solves the problem."
+    },
+    {
+      "id": "make-operations-idempotent",
+      "skill": "principle-make-operations-idempotent",
+      "name": "Make Operations Idempotent",
+      "apply_when": "Apply when designing commands, lifecycle steps, or processing loops that run amid crashes, restarts, and retries. Converge to the same end state regardless of partial prior runs."
+    },
+    {
+      "id": "migrate-callers-then-delete-legacy-apis",
+      "skill": "principle-migrate-callers-then-delete-legacy-apis",
+      "name": "Migrate Callers Then Delete Legacy APIs",
+      "apply_when": "Apply when introducing a new internal API while old callers still exist. Migrate callers and delete the old API in the same wave instead of preserving compatibility layers."
+    },
+    {
+      "id": "minimize-reader-load",
+      "skill": "principle-minimize-reader-load",
+      "name": "Minimize Reader Load",
+      "apply_when": "Apply when reviewing or shaping code that's hard to trace. Count layers between question and answer, and hidden state in the reader's head; collapse one-caller wrappers and shrink mutable scope."
+    },
+    {
+      "id": "model-the-domain",
+      "skill": "principle-model-the-domain",
+      "name": "Model the Domain",
+      "apply_when": "Apply when writing stateful logic, or when code branches a lot or repeats a shape assumption across files."
+    },
+    {
+      "id": "never-block-on-the-human",
+      "skill": "principle-never-block-on-the-human",
+      "name": "Never Block on the Human",
+      "apply_when": "Apply when tempted to ask 'should I do X?' on reversible work."
+    },
+    {
+      "id": "outcome-oriented-execution",
+      "skill": "principle-outcome-oriented-execution",
+      "name": "Outcome-Oriented Execution",
+      "apply_when": "Apply during planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture; don't preserve smooth intermediate states with throwaway compatibility code."
+    },
+    {
+      "id": "prove-it-works",
+      "skill": "principle-prove-it-works",
+      "name": "Prove It Works",
+      "apply_when": "Apply after completing a task, before declaring done. Verify against the real artifact (run the feature, read the actual value, inspect the diff), not a proxy, self-report, or 'it compiles.'"
+    },
+    {
+      "id": "redesign-from-first-principles",
+      "skill": "principle-redesign-from-first-principles",
+      "name": "Redesign From First Principles",
+      "apply_when": "Apply when integrating a new requirement into an existing design."
+    },
+    {
+      "id": "separate-before-serializing-shared-state",
+      "skill": "principle-separate-before-serializing-shared-state",
+      "name": "Separate Before Serializing Shared State",
+      "apply_when": "Apply when concurrent actors might write to the same file, branch, key, or state object. Eliminate the sharing first; serialize structurally only when one shared writer is a real invariant."
+    },
+    {
+      "id": "sequence-verifiable-units",
+      "skill": "principle-sequence-verifiable-units",
+      "name": "Sequence work into verifiable units",
+      "apply_when": "Apply to multi-step work (sweeps, migrations, runs of similar edits) and to how you stack commits and PRs. Break work into small units that each end in a verifiable state, check each before the next, and order delivery so the sequence proves itself to a reviewer."
+    },
+    {
+      "id": "subtract-before-you-add",
+      "skill": "principle-subtract-before-you-add",
+      "name": "Subtract Before You Add",
+      "apply_when": "Apply when sequencing an addition, refactor, or rewrite. Remove dead code, redundant validators, and stub references first, then build on the simpler base."
+    },
+    {
+      "id": "test-behavior-not-implementation",
+      "skill": "principle-test-behavior-not-implementation",
+      "name": "Test Behavior, Not Implementation",
+      "apply_when": "Apply when you write, change, or keep a test. Assert what the code's users can observe, so that the test fails when that behavior breaks and keeps passing when only the internals change."
+    },
+    {
+      "id": "type-system-discipline",
+      "skill": "principle-type-system-discipline",
+      "name": "Type System Discipline",
+      "apply_when": "Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states unrepresentable, brand semantic primitives, parse external data at boundaries, exhaust variants, derive from authoritative schemas."
+    }
+  ],
+  "playbooks": [
+    {
+      "id": "authoring-a-skill",
+      "title": "Authoring or modifying a skill",
+      "purpose": "writing or editing a SKILL.md.",
+      "source_path": "skills/poteto-mode/playbooks/authoring-a-skill.md",
+      "triggers": [
+        "author a skill",
+        "authoring a skill",
+        "write a skill",
+        "modify a skill",
+        "edit a skill",
+        "skill.md"
+      ],
+      "skills": [
+        "teach",
+        "technical-writing",
+        "unslop"
+      ],
+      "principles": [
+        "encode-lessons-in-structure",
+        "minimize-reader-load",
+        "test-behavior-not-implementation"
+      ],
+      "subagent": "poteto-agent",
+      "checkpoints": [
+        "Keep only instructions that change a decision.",
+        "Validate structure, links, and referenced files.",
+        "Test structural cases; record subjective review separately."
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "autonomous-run",
+      "title": "Autonomous run",
+      "purpose": "drive a long task to completion without stopping.",
+      "source_path": "skills/poteto-mode/playbooks/autonomous-run.md",
+      "triggers": [
+        "autonomous run",
+        "until done",
+        "run overnight",
+        "without stopping",
+        "don't stop until",
+        "keep going until"
+      ],
+      "skills": [
+        "show-me-your-work",
+        "reflect",
+        "correct"
+      ],
+      "principles": [
+        "outcome-oriented-execution",
+        "sequence-verifiable-units",
+        "prove-it-works",
+        "never-block-on-the-human"
+      ],
+      "subagent": "poteto-agent",
+      "checkpoints": [
+        "State the exit condition as a checkable predicate.",
+        "Each iteration makes the smallest evidence-backed change.",
+        "Stop only when the predicate is met, not at a plateau."
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "autopilot-full",
+      "title": "Autopilot-full",
+      "purpose": "run independent prs to merged with one owner per pr. a swarm verifies each code-ready head, and every later change to the patch gets a fresh check.",
+      "source_path": "skills/poteto-mode/playbooks/autopilot-full.md",
+      "triggers": [
+        "autopilot full",
+        "autopilot-full",
+        "full autopilot",
+        "merge all prs",
+        "run independent prs to merged"
+      ],
+      "skills": [
+        "swarm",
+        "ketchup",
+        "show-me-your-work"
+      ],
+      "principles": [
+        "prove-it-works",
+        "separate-before-serializing-shared-state",
+        "never-block-on-the-human",
+        "sequence-verifiable-units"
+      ],
+      "subagent": "poteto-agent",
+      "checkpoints": [
+        "Honor operator gates before starting any lane.",
+        "Assign one owner per PR and verify each code-ready head independently.",
+        "Merge only verified patches and audit drift until no work remains."
+      ],
+      "human_gate": true
+    },
+    {
+      "id": "autopilot-stack",
+      "title": "Autopilot-stack",
+      "purpose": "autopilot-full without the merge. build and verify prs for the operator to review and land, stacking a pr only on a pr it builds on.",
+      "source_path": "skills/poteto-mode/playbooks/autopilot-stack.md",
+      "triggers": [
+        "autopilot stack",
+        "autopilot-stack",
+        "autopilot without merge",
+        "without merging",
+        "do not merge"
+      ],
+      "skills": [
+        "swarm",
+        "ketchup",
+        "show-me-your-work"
+      ],
+      "principles": [
+        "prove-it-works",
+        "separate-before-serializing-shared-state",
+        "sequence-verifiable-units"
+      ],
+      "subagent": "poteto-agent",
+      "checkpoints": [
+        "Run the autopilot-full workflow.",
+        "Stop at verified and green; hand PRs to the operator.",
+        "Stack only when a PR builds on another PR."
+      ],
+      "human_gate": true
+    },
+    {
+      "id": "babysit",
+      "title": "Babysit",
+      "purpose": "drive a pr or a stack to merge-ready: conflicts, review threads, ci.",
+      "source_path": "skills/poteto-mode/playbooks/babysit.md",
+      "triggers": [
+        "babysit",
+        "pr checks",
+        "review threads",
+        "drive the pr",
+        "merge-ready",
+        "ci is red"
+      ],
+      "skills": [
+        "ketchup",
+        "correct",
+        "show-me-your-work"
+      ],
+      "principles": [
+        "prove-it-works",
+        "never-block-on-the-human",
+        "encode-lessons-in-structure"
+      ],
+      "subagent": "poteto-agent",
+      "checkpoints": [
+        "Declare drive, threads-only, or check mode.",
+        "Clear conflicts, review threads, then CI in order.",
+        "Stop at the human merge frontier and report status."
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "bug-fix",
+      "title": "Bug fix",
+      "purpose": "reproduce a defect, root-cause it, and fix with runtime evidence.",
+      "source_path": "skills/poteto-mode/playbooks/bug-fix.md",
+      "triggers": [
+        "bug fix",
+        "fix the bug",
+        "bug",
+        "repro",
+        "broken",
+        "crash",
+        "root cause",
+        "regression"
+      ],
+      "skills": [
+        "why",
+        "tdd",
+        "no-comments"
+      ],
+      "principles": [
+        "fix-root-causes",
+        "prove-it-works",
+        "sequence-verifiable-units",
+        "test-behavior-not-implementation"
+      ],
+      "subagent": "poteto-agent",
+      "checkpoints": [
+        "Reproduce the defect on the matching surface.",
+        "Isolate the root cause with runtime evidence.",
+        "Fix the cause and rerun the original reproduction."
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "eval",
+      "title": "Eval",
+      "purpose": "test how a skill or prompt change affects agent behavior, blinded.",
+      "source_path": "skills/poteto-mode/playbooks/eval.md",
+      "triggers": [
+        "run an eval",
+        "eval prompt",
+        "evaluate a prompt",
+        "prompt change",
+        "a/b test",
+        "ab test",
+        "eval experiment"
+      ],
+      "skills": [
+        "arena",
+        "benchmark-checklist",
+        "swarm"
+      ],
+      "principles": [
+        "explain-the-number",
+        "test-behavior-not-implementation",
+        "prove-it-works"
+      ],
+      "subagent": "poteto-agent",
+      "checkpoints": [
+        "Preregister variants, checks, and promote threshold.",
+        "Run candidates in sanitized environments.",
+        "Grade deterministically first; report spread and recommendation."
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "feature",
+      "title": "Feature",
+      "purpose": "new or changed behavior, built from a named data shape.",
+      "source_path": "skills/poteto-mode/playbooks/feature.md",
+      "triggers": [
+        "feature",
+        "new behavior",
+        "implement",
+        "add support",
+        "build a new",
+        "add a feature"
+      ],
+      "skills": [
+        "architect",
+        "tdd",
+        "unslop",
+        "no-comments",
+        "show-me-your-work"
+      ],
+      "principles": [
+        "foundational-thinking",
+        "boundary-discipline",
+        "type-system-discipline",
+        "prove-it-works",
+        "test-behavior-not-implementation"
+      ],
+      "subagent": "poteto-agent",
+      "checkpoints": [
+        "Trace the affected subsystem and name the data shape.",
+        "Design the shape before implementation.",
+        "Build in verifiable units and prove the behavior on the real surface."
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "hillclimb",
+      "title": "Hillclimb",
+      "purpose": "sustained, scientific improvement of one metric against a target, looping hypotheses with before/after measurement and one commit per accepted win.",
+      "source_path": "skills/poteto-mode/playbooks/hillclimb.md",
+      "triggers": [
+        "hillclimb",
+        "sustained improvement",
+        "improve the metric",
+        "metric target",
+        "iteratively improve"
+      ],
+      "skills": [
+        "benchmark-checklist",
+        "statechart",
+        "show-me-your-work"
+      ],
+      "principles": [
+        "explain-the-number",
+        "sequence-verifiable-units",
+        "prove-it-works"
+      ],
+      "subagent": "poteto-agent",
+      "checkpoints": [
+        "Define one checkable metric target.",
+        "Loop hypotheses with before/after measurement.",
+        "Keep only measured wins and record discarded attempts."
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "investigation",
+      "title": "Investigation",
+      "purpose": "a read-only question. how does x work, why was y built this way, are we sure.",
+      "source_path": "skills/poteto-mode/playbooks/investigation.md",
+      "triggers": [
+        "how does",
+        "how do",
+        "why does",
+        "why is",
+        "investigate",
+        "read-only question",
+        "are we sure",
+        "explain how"
+      ],
+      "skills": [
+        "how",
+        "why",
+        "teach",
+        "recall"
+      ],
+      "principles": [
+        "prove-it-works",
+        "guard-the-context-window",
+        "explain-the-number"
+      ],
+      "subagent": "poteto-agent",
+      "checkpoints": [
+        "Name the read-only question and scope.",
+        "Trace code and history with file:line evidence.",
+        "Return a cited answer without changing files."
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "multi-phase-plan",
+      "title": "Multi-phase or multi-PR plan",
+      "purpose": "work that spans phases or stacked PRs.",
+      "source_path": "skills/poteto-mode/playbooks/multi-phase-plan.md",
+      "triggers": [
+        "multi-phase",
+        "multi phase",
+        "phased plan",
+        "break into phases",
+        "stacked pr plan"
+      ],
+      "skills": [
+        "architect",
+        "show-me-your-work",
+        "sharpen"
+      ],
+      "principles": [
+        "foundational-thinking",
+        "outcome-oriented-execution",
+        "sequence-verifiable-units"
+      ],
+      "subagent": "poteto-agent",
+      "checkpoints": [
+        "Define phase boundaries and a checkable exit for each phase.",
+        "Sequence verifiable units so each phase proves itself.",
+        "Verify each phase before starting the next."
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "opening-a-pr",
+      "title": "Opening a PR",
+      "purpose": "open a ready pr from small ordered commits with a conventional commits title and a briefing-style body. invoked at the end of every other playbook.",
+      "source_path": "skills/poteto-mode/playbooks/opening-a-pr.md",
+      "triggers": [
+        "open a pr",
+        "opening a pr",
+        "create a pull request",
+        "open a pull request",
+        "pr description"
+      ],
+      "skills": [
+        "unslop",
+        "technical-writing",
+        "no-comments",
+        "show-me-your-work"
+      ],
+      "principles": [
+        "sequence-verifiable-units",
+        "minimize-reader-load",
+        "prove-it-works"
+      ],
+      "subagent": "poteto-agent",
+      "checkpoints": [
+        "Shape small ordered commits with a conventional title.",
+        "Write a briefing-style body with goal, change, and evidence.",
+        "Open a focused PR and record its link."
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "pause-safely",
+      "title": "Pause safely",
+      "purpose": "suspend in-flight work cleanly so it can be resumed later.",
+      "source_path": "skills/poteto-mode/playbooks/pause-safely.md",
+      "triggers": [
+        "pause safely",
+        "pause the run",
+        "suspend work",
+        "stop cleanly",
+        "resume later"
+      ],
+      "skills": [
+        "show-me-your-work",
+        "technical-writing"
+      ],
+      "principles": [
+        "make-operations-idempotent",
+        "encode-lessons-in-structure",
+        "guard-the-context-window"
+      ],
+      "subagent": "poteto-agent",
+      "checkpoints": [
+        "Capture current state and pending work.",
+        "Make the resume point explicit in the decision trail.",
+        "Leave no irreversible partial step behind."
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "perf-issue",
+      "title": "Perf issue",
+      "purpose": "trace a measured slowness and improve it against a baseline.",
+      "source_path": "skills/poteto-mode/playbooks/perf-issue.md",
+      "triggers": [
+        "perf issue",
+        "performance",
+        "slowness",
+        "slow",
+        "latency",
+        "speed up",
+        "optimize"
+      ],
+      "skills": [
+        "benchmark-checklist",
+        "how",
+        "no-comments"
+      ],
+      "principles": [
+        "explain-the-number",
+        "prove-it-works",
+        "sequence-verifiable-units"
+      ],
+      "subagent": "poteto-agent",
+      "checkpoints": [
+        "Capture the baseline measurement and artifact.",
+        "Trace the measured bottleneck and change one cause.",
+        "Capture the post-fix trace and compare artifacts."
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "prototype",
+      "title": "Prototype",
+      "purpose": "a throwaway sketch to make a design or behavioral decision cheaply, or to settle an empirical fork by observing it.",
+      "source_path": "skills/poteto-mode/playbooks/prototype.md",
+      "triggers": [
+        "prototype",
+        "throwaway",
+        "mock up",
+        "sketch a design",
+        "compare layouts"
+      ],
+      "skills": [
+        "arena",
+        "reframe",
+        "sharpen"
+      ],
+      "principles": [
+        "exhaust-the-design-space",
+        "experience-first",
+        "build-the-lever"
+      ],
+      "subagent": "poteto-agent",
+      "checkpoints": [
+        "Name the design decision the prototype will settle.",
+        "Build throwaway variants in an isolated scratch area.",
+        "Observe the variants and recommend one direction."
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "refactoring",
+      "title": "Refactoring",
+      "purpose": "a behavior-preserving change to structure or shape.",
+      "source_path": "skills/poteto-mode/playbooks/refactoring.md",
+      "triggers": [
+        "refactor",
+        "restructure",
+        "behavior-preserving",
+        "rename",
+        "clean up code"
+      ],
+      "skills": [
+        "figure-it-out",
+        "architect",
+        "no-comments"
+      ],
+      "principles": [
+        "model-the-domain",
+        "foundational-thinking",
+        "subtract-before-you-add",
+        "migrate-callers-then-delete-legacy-apis",
+        "minimize-reader-load",
+        "prove-it-works"
+      ],
+      "subagent": "poteto-agent",
+      "checkpoints": [
+        "Pin the current behavior with a characterization check.",
+        "Reshape in small behavior-preserving steps.",
+        "Prove equivalence and reduced reader load."
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "runtime-forensics",
+      "title": "Runtime forensics",
+      "purpose": "diagnose a live symptom (leak, idle-cpu spin, glitch) from instrumentation.",
+      "source_path": "skills/poteto-mode/playbooks/runtime-forensics.md",
+      "triggers": [
+        "runtime forensics",
+        "live process",
+        "idle cpu",
+        "cpu spin",
+        "spinning process",
+        "memory leak",
+        "live symptom"
+      ],
+      "skills": [
+        "how",
+        "why",
+        "statechart"
+      ],
+      "principles": [
+        "guard-the-context-window",
+        "prove-it-works",
+        "fix-root-causes"
+      ],
+      "subagent": "poteto-agent",
+      "checkpoints": [
+        "Capture the live signal on the matching surface.",
+        "Reduce the artifact to the smoking gun.",
+        "Map the mechanism to a source location; do not edit it."
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "session-pickup",
+      "title": "Session pickup",
+      "purpose": "resume or take over a prior agent's in-flight work.",
+      "source_path": "skills/poteto-mode/playbooks/session-pickup.md",
+      "triggers": [
+        "session pickup",
+        "pick up the session",
+        "resume the session",
+        "prior agent",
+        "take over the session"
+      ],
+      "skills": [
+        "recall",
+        "show-me-your-work",
+        "reflect"
+      ],
+      "principles": [
+        "guard-the-context-window",
+        "prove-it-works",
+        "fix-root-causes"
+      ],
+      "subagent": "poteto-agent",
+      "checkpoints": [
+        "Locate the prior trail and read metadata plus decision points.",
+        "Reconstruct what landed versus what remains.",
+        "Verify inherited claims on the real artifact before continuing."
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "shipping",
+      "title": "Shipping",
+      "purpose": "independently verify a green stack, then land the contiguous verified run bottom-up through github by default or origin when available.",
+      "source_path": "skills/poteto-mode/playbooks/shipping.md",
+      "triggers": [
+        "ship the stack",
+        "ship stack",
+        "land the stack",
+        "merge the stack",
+        "land verified",
+        "shipping"
+      ],
+      "skills": [
+        "show-me-your-work",
+        "ketchup"
+      ],
+      "principles": [
+        "prove-it-works",
+        "sequence-verifiable-units",
+        "never-block-on-the-human"
+      ],
+      "subagent": "poteto-agent",
+      "checkpoints": [
+        "Obtain an independent verdict for each PR.",
+        "Land only the contiguous verified run bottom-up.",
+        "Confirm each merge and stop at the verified ceiling."
+      ],
+      "human_gate": true
+    },
+    {
+      "id": "trace-forensics",
+      "title": "Trace forensics",
+      "purpose": "diagnose a captured profiling artifact (cpuprofile, trace, spindump, heap snapshot).",
+      "source_path": "skills/poteto-mode/playbooks/trace-forensics.md",
+      "triggers": [
+        "trace forensics",
+        "trace artifact",
+        "captured profile",
+        "cpuprofile",
+        "spindump",
+        "analyze a trace",
+        "trace file"
+      ],
+      "skills": [
+        "how",
+        "why"
+      ],
+      "principles": [
+        "guard-the-context-window",
+        "prove-it-works",
+        "explain-the-number"
+      ],
+      "subagent": "poteto-agent",
+      "checkpoints": [
+        "Identify the artifact format and load it correctly.",
+        "Query a reduced form for the hot path or retainer chain.",
+        "Attribute the finding to source with artifact evidence."
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "visual-parity",
+      "title": "Visual parity",
+      "purpose": "pixel-exact ui equivalence between two implementations.",
+      "source_path": "skills/poteto-mode/playbooks/visual-parity.md",
+      "triggers": [
+        "visual parity",
+        "pixel-exact",
+        "pixel perfect",
+        "pixel diff",
+        "image diff",
+        "visual regression"
+      ],
+      "skills": [
+        "show-me-your-work",
+        "correct"
+      ],
+      "principles": [
+        "prove-it-works",
+        "experience-first",
+        "sequence-verifiable-units"
+      ],
+      "subagent": "poteto-agent",
+      "checkpoints": [
+        "Capture the baseline across required states.",
+        "Migrate one component without altering the baseline.",
+        "Verify each component with a zero pixel diff."
+      ],
+      "human_gate": false
+    },
+    {
+      "id": "worktree-cleanup",
+      "title": "Worktree and simulator cleanup",
+      "purpose": "reclaim disk by pruning merged or abandoned worktrees and stale ios simulators, safety-gated.",
+      "source_path": "skills/poteto-mode/playbooks/worktree-cleanup.md",
+      "triggers": [
+        "worktree",
+        "clean up disk",
+        "prune disk",
+        "reclaim disk",
+        "delete worktrees",
+        "stale simulators"
+      ],
+      "skills": [
+        "show-me-your-work",
+        "correct"
+      ],
+      "principles": [
+        "build-the-lever",
+        "prove-it-works",
+        "encode-lessons-in-structure"
+      ],
+      "subagent": "poteto-agent",
+      "checkpoints": [
+        "Snapshot disk usage and audit every worktree.",
+        "Verify in-use and uncommitted work; pause on WIP.",
+        "Prune only confirmed entries and confirm reclaimed space."
+      ],
+      "human_gate": true
+    }
+  ],
+  "skills": [
+    {
+      "id": "architect",
+      "source_path": "skills/architect/SKILL.md"
+    },
+    {
+      "id": "arena",
+      "source_path": "skills/arena/SKILL.md"
+    },
+    {
+      "id": "automate-me",
+      "source_path": "skills/automate-me/SKILL.md"
+    },
+    {
+      "id": "benchmark-checklist",
+      "source_path": "skills/benchmark-checklist/SKILL.md"
+    },
+    {
+      "id": "blast-radius",
+      "source_path": "skills/blast-radius/SKILL.md"
+    },
+    {
+      "id": "bro",
+      "source_path": "skills/bro/SKILL.md"
+    },
+    {
+      "id": "correct",
+      "source_path": "skills/correct/SKILL.md"
+    },
+    {
+      "id": "create-formal-verification-skill",
+      "source_path": "skills/create-formal-verification-skill/SKILL.md"
+    },
+    {
+      "id": "create-verification-skill",
+      "source_path": "skills/create-verification-skill/SKILL.md"
+    },
+    {
+      "id": "figure-it-out",
+      "source_path": "skills/figure-it-out/SKILL.md"
+    },
+    {
+      "id": "how",
+      "source_path": "skills/how/SKILL.md"
+    },
+    {
+      "id": "in-your-own-words",
+      "source_path": "skills/in-your-own-words/SKILL.md"
+    },
+    {
+      "id": "interrogate",
+      "source_path": "skills/interrogate/SKILL.md"
+    },
+    {
+      "id": "ketchup",
+      "source_path": "skills/ketchup/SKILL.md"
+    },
+    {
+      "id": "ketchup-video",
+      "source_path": "skills/ketchup-video/SKILL.md"
+    },
+    {
+      "id": "maintain-formal-verification-skill",
+      "source_path": "skills/maintain-formal-verification-skill/SKILL.md"
+    },
+    {
+      "id": "maintain-verification-skill",
+      "source_path": "skills/maintain-verification-skill/SKILL.md"
+    },
+    {
+      "id": "make-bot-ui",
+      "source_path": "skills/make-bot-ui/SKILL.md"
+    },
+    {
+      "id": "no-comments",
+      "source_path": "skills/no-comments/SKILL.md"
+    },
+    {
+      "id": "no-prose",
+      "source_path": "skills/no-prose/SKILL.md"
+    },
+    {
+      "id": "poteto-help",
+      "source_path": "skills/poteto-help/SKILL.md"
+    },
+    {
+      "id": "poteto-mode",
+      "source_path": "skills/poteto-mode/SKILL.md"
+    },
+    {
+      "id": "principle-attack-the-premise",
+      "source_path": "skills/principle-attack-the-premise/SKILL.md"
+    },
+    {
+      "id": "principle-boundary-discipline",
+      "source_path": "skills/principle-boundary-discipline/SKILL.md"
+    },
+    {
+      "id": "principle-build-the-lever",
+      "source_path": "skills/principle-build-the-lever/SKILL.md"
+    },
+    {
+      "id": "principle-encode-lessons-in-structure",
+      "source_path": "skills/principle-encode-lessons-in-structure/SKILL.md"
+    },
+    {
+      "id": "principle-exhaust-the-design-space",
+      "source_path": "skills/principle-exhaust-the-design-space/SKILL.md"
+    },
+    {
+      "id": "principle-experience-first",
+      "source_path": "skills/principle-experience-first/SKILL.md"
+    },
+    {
+      "id": "principle-explain-the-number",
+      "source_path": "skills/principle-explain-the-number/SKILL.md"
+    },
+    {
+      "id": "principle-fix-root-causes",
+      "source_path": "skills/principle-fix-root-causes/SKILL.md"
+    },
+    {
+      "id": "principle-foundational-thinking",
+      "source_path": "skills/principle-foundational-thinking/SKILL.md"
+    },
+    {
+      "id": "principle-guard-the-context-window",
+      "source_path": "skills/principle-guard-the-context-window/SKILL.md"
+    },
+    {
+      "id": "principle-laziness-protocol",
+      "source_path": "skills/principle-laziness-protocol/SKILL.md"
+    },
+    {
+      "id": "principle-make-operations-idempotent",
+      "source_path": "skills/principle-make-operations-idempotent/SKILL.md"
+    },
+    {
+      "id": "principle-migrate-callers-then-delete-legacy-apis",
+      "source_path": "skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md"
+    },
+    {
+      "id": "principle-minimize-reader-load",
+      "source_path": "skills/principle-minimize-reader-load/SKILL.md"
+    },
+    {
+      "id": "principle-model-the-domain",
+      "source_path": "skills/principle-model-the-domain/SKILL.md"
+    },
+    {
+      "id": "principle-never-block-on-the-human",
+      "source_path": "skills/principle-never-block-on-the-human/SKILL.md"
+    },
+    {
+      "id": "principle-outcome-oriented-execution",
+      "source_path": "skills/principle-outcome-oriented-execution/SKILL.md"
+    },
+    {
+      "id": "principle-prove-it-works",
+      "source_path": "skills/principle-prove-it-works/SKILL.md"
+    },
+    {
+      "id": "principle-redesign-from-first-principles",
+      "source_path": "skills/principle-redesign-from-first-principles/SKILL.md"
+    },
+    {
+      "id": "principle-separate-before-serializing-shared-state",
+      "source_path": "skills/principle-separate-before-serializing-shared-state/SKILL.md"
+    },
+    {
+      "id": "principle-sequence-verifiable-units",
+      "source_path": "skills/principle-sequence-verifiable-units/SKILL.md"
+    },
+    {
+      "id": "principle-subtract-before-you-add",
+      "source_path": "skills/principle-subtract-before-you-add/SKILL.md"
+    },
+    {
+      "id": "principle-test-behavior-not-implementation",
+      "source_path": "skills/principle-test-behavior-not-implementation/SKILL.md"
+    },
+    {
+      "id": "principle-type-system-discipline",
+      "source_path": "skills/principle-type-system-discipline/SKILL.md"
+    },
+    {
+      "id": "recall",
+      "source_path": "skills/recall/SKILL.md"
+    },
+    {
+      "id": "reflect",
+      "source_path": "skills/reflect/SKILL.md"
+    },
+    {
+      "id": "reframe",
+      "source_path": "skills/reframe/SKILL.md"
+    },
+    {
+      "id": "setup-pstack",
+      "source_path": "skills/setup-pstack/SKILL.md"
+    },
+    {
+      "id": "sharpen",
+      "source_path": "skills/sharpen/SKILL.md"
+    },
+    {
+      "id": "show-me-your-work",
+      "source_path": "skills/show-me-your-work/SKILL.md"
+    },
+    {
+      "id": "statechart",
+      "source_path": "skills/statechart/SKILL.md"
+    },
+    {
+      "id": "swarm",
+      "source_path": "skills/swarm/SKILL.md"
+    },
+    {
+      "id": "tdd",
+      "source_path": "skills/tdd/SKILL.md"
+    },
+    {
+      "id": "teach",
+      "source_path": "skills/teach/SKILL.md"
+    },
+    {
+      "id": "technical-writing",
+      "source_path": "skills/technical-writing/SKILL.md"
+    },
+    {
+      "id": "typescript-best-practices",
+      "source_path": "skills/typescript-best-practices/SKILL.md"
+    },
+    {
+      "id": "unslop",
+      "source_path": "skills/unslop/SKILL.md"
+    },
+    {
+      "id": "why",
+      "source_path": "skills/why/SKILL.md"
+    }
+  ],
+  "subagents": [
+    {
+      "id": "poteto-agent",
+      "name": "Poteto subagent",
+      "role": "Delegate for code-writing and helper tasks; reads the pstack mode and principles before work."
+    },
+    {
+      "id": "comment-sicko",
+      "name": "Comment Sicko",
+      "role": "Read-only comment auditor that reports deletions and MUST KILL refactor targets without editing code."
+    }
+  ]
+}

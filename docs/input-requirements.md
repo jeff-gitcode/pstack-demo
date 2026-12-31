@@ -37,7 +37,7 @@ The article argues that AI coding quality depends less on a stronger model and m
 
 ## Interfaces and data
 
-- **CLI:** `uv run python -m pstack_poc <catalog|plan|verify|run> [--request PATH] [--json]`.
+- **CLI:** `uv run python -m pstack_poc <catalog|plan|verify|run> [--request PATH]` (JSON output).
 - **Programmatic entry point:** `pstack_poc.app.run_target(request, *, fault=None, mode=None) -> TargetOutput`.
 - **Catalog fixture:** `data/pstack_catalog.json` (synthetic/condensed metadata derived from the pinned upstream catalog).
 - **Example requests:** synthetic JSON files under `data/examples/`.
