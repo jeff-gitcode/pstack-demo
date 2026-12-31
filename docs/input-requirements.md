@@ -55,14 +55,17 @@ The article argues that AI coding quality depends less on a stronger model and m
 - Regression compare exits `1` for the injected fault candidate and `0` for the reverted candidate.
 - Unverified completion, failing evidence, missing evidence, and missing human approval all return `BLOCK`; fully evidenced completion returns `PASS`.
 
-## Out of scope
+## Out of scope for the default deterministic gate
 
-- Real LLM calls, model judges, prompt evaluation, cloud APIs, or secret handling.
-- Executing the plan, editing target repositories, shell command execution, Git operations, PR creation, or network calls from the app.
+- Cloud LLM APIs, cloud keys, external target websites, or real customer data.
+- Executing the plan, editing target repositories, or performing Git operations from the core app.
 - Authenticating evidence artifacts or re-running evidence commands.
-- UI, browser E2E, Allure reports, screenshots, walkthrough video, GIF.
-- Reproducing the full text of all 60 upstream skills or the full six article cards.
-- Hosted CI execution (workflow is authored; hosted runs are `NOT VERIFIED`).
+- Reproducing the full text of all 60 upstream skills or OCR of the six article cards.
+- Hosted execution of live-model, media, Promptfoo, MCP, or wiki layers.
+
+## Approved add-on layers (added after the initial Level A build)
+
+The user subsequently approved adding: **Level B** real local UI + Playwright E2E + Allure, walkthrough video/GIF, local Ollama live review, Promptfoo local eval, local MCP server, and GitNexus wiki docs. These layers remain optional/separate from the default model-free gate and keep all original deterministic invariants. CodeGraph/GitNexus MCP configurations are installed; interactive agent MCP sessions remain **NOT VERIFIED**.
 
 ## Assumptions and inferred decisions
 

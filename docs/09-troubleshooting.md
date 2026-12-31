@@ -2,17 +2,19 @@
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| `ERROR: Unsupported mode 'live'` | `PSTACK_MODE` is not `deterministic` | `export PSTACK_MODE=deterministic` |
-| `cannot read catalog...` | Bad `PSTACK_CATALOG` path | Point to `data/pstack_catalog.json` or unset the variable |
-| `actual counts ... do not match` | Catalog edited without updating all entries | Restore exact 24/22/60/2 data or update counts and references together |
-| `unknown playbook '...'` | Invalid manual override | Use an ID from `uv run python -m pstack_poc catalog` or the catalog JSON |
-| `no playbook matched` | Goal lacks trigger language | Name the workflow explicitly or add a valid `playbook` override |
-| `ambiguous playbook match` | Two playbooks tie | Set the `playbook` override to the intended ID |
-| `CLARIFY: completion object is required` | `verify` used without `completion` | Add `completion` or use `plan` |
-| `BLOCK ... missing_evidence` | No evidence entry matches a criterion | Add an entry with the exact criterion text |
-| `BLOCK ... malformed_evidence` | Blank command/artifact or non-integer exit code | Provide non-empty strings and integer `0` |
-| `BLOCK ... human_approval_missing` | Gated playbook lacks approval | Set boolean `human_approved: true` only after real approval |
-| Compare returns `2` / argparse error | Missing export path | Run `prepare_regression_demo.py` first |
-| `uv sync --frozen` fails | Lockfile/package mismatch | Restore committed lockfile; do not silently relock |
+| `Unsupported mode 'live'` | `PSTACK_MODE` is not deterministic | `export PSTACK_MODE=deterministic` |
+| `cannot read catalog...` | Bad `PSTACK_CATALOG` path | Point to `data/pstack_catalog.json` or unset |
+| E2E fails to start server | Port `8765` in use or `ui/app.py` fails | Set another `PSTACK_UI_PORT`; check `uv run python ui/app.py` |
+| `allure` says `JAVA_HOME is not set` | No Java on PATH | Install Java 21 / link `~/.local/bin/java`; verify `allure --version` |
+| `npm run e2e` cannot find Chromium | Browser not installed | `npx playwright install chromium` |
+| Trace Viewer check fails | Trace archive invalid or port collision | Re-run E2E; check trace ZIP has `trace.trace`; verifier picks a free port |
+| `edge-tts` fails | Network/TTS unavailable | Check `edge-tts --version` and network; rerun video |
+| `ffmpeg ... subtitles` fails | ffmpeg built without libass | Install ffmpeg with `subtitles` filter; check `ffmpeg -filters` |
+| `gitnexus analyze` hangs | Windows-installed GitNexus under WSL (`lbugjs.node: invalid ELF header`) | Ensure Linux-native GitNexus is first on PATH; run `gitnexus doctor` |
+| Ollama connection refused | Local server not running | Start `ollama serve`; check `curl http://127.0.0.1:11434/api/tags` |
+| Live workflow schema error | Model returned non-JSON/wrong fields | Re-run with `qwen2.5:7b`; inspect `results/live/`; parser requires strict JSON |
+| Promptfoo command hangs | Windows shim used in WSL | Use Linux-native `promptfoo` installed in Linux npm prefix; check `which promptfoo` |
+| `npm ci` slow/fails on `/mnt/d` | Windows-mounted npm I/O | Keep lockfile; use Linux FS cache; retry |
+| Markdown validator reports broken generated wiki links | Flat GitNexus filenames/placeholders | Fix copied wiki links to real filenames; remove placeholders; do not broadly exclude docs/wiki |
 
-Known boundary: the verifier does not execute commands or authenticate artifacts. `PASS` means the structured attestation is complete, not that the commands were re-run.
+Known boundaries: verifier accepts structured evidence attestations and does not re-run cited commands; live model is advisory; default gate never calls optional layers.

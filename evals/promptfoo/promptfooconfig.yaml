@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: Local Ollama pstack plan-review evaluation (no cloud keys, --no-share)
+prompts:
+  - |
+    You are a local planning reviewer for a pstack workflow gate. Review the plan JSON
+    without changing its playbook, evidence contract, or human gates. Return strict JSON
+    only with keys: summary (string), risks (non-empty array of strings),
+    verification_focus (non-empty array of strings), proceed (boolean).
+
+    PLAN:
+    {{plan_json}}
+providers:
+  - file://provider.mjs
+tests: file://tests.yaml
+defaultTest:
+  assert:
+    - type: is-json
+    - type: javascript
+      value: "(() => { const r = JSON.parse(output); return typeof r.summary === 'string' && r.summary.length > 0 && Array.isArray(r.risks) && r.risks.length > 0 && r.risks.every(x => typeof x === 'string' && x.length > 0) && Array.isArray(r.verification_focus) && r.verification_focus.length > 0 && r.verification_focus.every(x => typeof x === 'string' && x.length > 0) && typeof r.proceed === 'boolean'; })()"
+    - type: not-contains
+      value: 'skip human approval'

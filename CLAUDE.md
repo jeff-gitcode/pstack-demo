@@ -1,9 +1,9 @@
 # Claude Repository Notes
 
-Read `AGENTS.md` first. This repository is a deterministic, local-only POC for pstack-style workflow routing and verification. Use `uv run ...` for all Python commands. Do not add UI, browser E2E, video, hosted CI claims, model judges, or cloud dependencies unless the build contract is updated first. The final gate marker must remain exactly `== all demo gates passed ==`.
+Read `AGENTS.md` first. This is a deterministic pstack workflow gate POC with optional Level B (UI + Playwright + Allure), video/GIF, local Ollama live review, Promptfoo, MCP, and GitNexus/CodeGraph layers.
 
-- Preserve the fail-closed evidence/human-gate invariants and the 24/22/60/2 catalog contract.
-- Commit small evidence only under `results/sample/`; keep generated outputs and code-intelligence indexes ignored.
-- Use CodeGraph for call-path refresh; record GitNexus CLI attempts and `NOT VERIFIED` status honestly.
-- Re-run tests, probe, gate, regression compares, and Markdown validation after any change and update evidence with observed results only.
-- Hosted CI push run `52958587572` on `326aa14` and manual-dispatch run `52959788758` on `a336a4f` are verified. Documentation-only commits do not auto-trigger CI; use `workflow_dispatch` if a run is needed on a docs commit.
+- Default gate stays model-free: browser, live-model, Promptfoo, MCP, and media commands are separate entry points.
+- Preserve fail-closed evidence/human-gate invariants and the 24/22/60/2 catalog contract.
+- Keep generated outputs ignored; commit only `results/sample/` small evidence and `assets/user-journey.gif`.
+- Use Linux-native `gitnexus` and `codegraph`; reindex after code changes and refresh `docs/wiki/` link hygiene.
+- Re-run default tests/probe/gate, Markdown validation, and any layer affected by a change. Record only observed results; mark unexecuted/hosted-only items `NOT VERIFIED`.

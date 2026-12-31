@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from pstack_poc.config import ensure_supported_mode, get_settings
+from pstack_poc.config import ensure_supported_mode, get_settings, get_ui_port
 
 
 def test_default_settings(monkeypatch) -> None:
@@ -40,3 +40,20 @@ def test_supported_mode_passes() -> None:
 def test_unsupported_mode_is_rejected() -> None:
     with pytest.raises(ValueError, match="Unsupported mode"):
         ensure_supported_mode("live")
+
+
+def test_ui_port_default(monkeypatch) -> None:
+    monkeypatch.delenv("PSTACK_UI_PORT", raising=False)
+    assert get_ui_port() == 8765
+
+
+def test_ui_port_override(monkeypatch) -> None:
+    monkeypatch.setenv("PSTACK_UI_PORT", "9123")
+    assert get_ui_port() == 9123
+
+
+@pytest.mark.parametrize("value", ["abc", "0", "65536", "-1"])
+def test_ui_port_rejects_invalid_values(monkeypatch, value) -> None:
+    monkeypatch.setenv("PSTACK_UI_PORT", value)
+    with pytest.raises(ValueError, match="PSTACK_UI_PORT"):
+        get_ui_port()

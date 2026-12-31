@@ -1,0 +1,192 @@
+
+  GitNexus Impact (1.6.12)
+{
+  "target": {
+    "id": "Function:src/pstack_poc/app.py:run_target",
+    "name": "run_target",
+    "type": "Function",
+    "filePath": "src/pstack_poc/app.py"
+  },
+  "direction": "upstream",
+  "impactedCount": 6,
+  "risk": "LOW",
+  "riskSharedAxes": "LOW",
+  "riskScale": {
+    "comparableAcrossKinds": true,
+    "unusedAxes": []
+  },
+  "epistemic": "exact",
+  "summary": {
+    "direct": 2,
+    "processes_affected": 2,
+    "modules_affected": 1
+  },
+  "byDepthCounts": {
+    "1": 2,
+    "2": 3,
+    "3": 1
+  },
+  "affected_processes": [
+    {
+      "name": "main",
+      "type": "Function",
+      "filePath": "src/pstack_poc/mcp_server.py",
+      "affected_process_count": 3,
+      "total_hits": 8,
+      "earliest_broken_step": 1
+    },
+    {
+      "name": "main",
+      "type": "Function",
+      "filePath": "src/pstack_poc/cli.py",
+      "affected_process_count": 4,
+      "total_hits": 4,
+      "earliest_broken_step": 1
+    }
+  ],
+  "affected_modules": [
+    {
+      "name": "Pstack_poc",
+      "hits": 4,
+      "impact": "direct"
+    }
+  ],
+  "byDepth": {
+    "1": [
+      {
+        "depth": 1,
+        "id": "Function:src/pstack_poc/cli.py:main",
+        "name": "main",
+        "filePath": "src/pstack_poc/cli.py",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_22_main",
+            "label": "Main → Validate_fault",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_21_main",
+            "label": "Main → Apply_terminal_fault",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_20_main",
+            "label": "Main → Get_settings",
+            "processType": "cross_community",
+            "step": 1
+          },
+          {
+            "id": "proc_19_main",
+            "label": "Main → Ensure_supported_mode",
+            "processType": "cross_community",
+            "step": 1
+          }
+        ]
+      },
+      {
+        "depth": 1,
+        "id": "Function:src/pstack_poc/mcp_server.py:_call_tool",
+        "name": "_call_tool",
+        "filePath": "src/pstack_poc/mcp_server.py",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_8_main",
+            "label": "Main → To_dict",
+            "processType": "intra_community",
+            "step": 3
+          },
+          {
+            "id": "proc_7_main",
+            "label": "Main → _tool_result",
+            "processType": "intra_community",
+            "step": 3
+          }
+        ]
+      }
+    ],
+    "2": [
+      {
+        "depth": 2,
+        "id": "File:src/pstack_poc/__main__.py",
+        "name": "__main__.py",
+        "filePath": "src/pstack_poc/__main__.py",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      },
+      {
+        "depth": 2,
+        "id": "File:src/pstack_poc/cli.py",
+        "name": "cli.py",
+        "filePath": "src/pstack_poc/cli.py",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": []
+      },
+      {
+        "depth": 2,
+        "id": "Function:src/pstack_poc/mcp_server.py:handle_message",
+        "name": "handle_message",
+        "filePath": "src/pstack_poc/mcp_server.py",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_26_main",
+            "label": "Main → _error",
+            "processType": "intra_community",
+            "step": 2
+          },
+          {
+            "id": "proc_7_main",
+            "label": "Main → _tool_result",
+            "processType": "intra_community",
+            "step": 2
+          },
+          {
+            "id": "proc_8_main",
+            "label": "Main → To_dict",
+            "processType": "intra_community",
+            "step": 2
+          }
+        ]
+      }
+    ],
+    "3": [
+      {
+        "depth": 3,
+        "id": "Function:src/pstack_poc/mcp_server.py:main",
+        "name": "main",
+        "filePath": "src/pstack_poc/mcp_server.py",
+        "relationType": "CALLS",
+        "confidence": 0.85,
+        "processes": [
+          {
+            "id": "proc_8_main",
+            "label": "Main → To_dict",
+            "processType": "intra_community",
+            "step": 1
+          },
+          {
+            "id": "proc_7_main",
+            "label": "Main → _tool_result",
+            "processType": "intra_community",
+            "step": 1
+          },
+          {
+            "id": "proc_26_main",
+            "label": "Main → _error",
+            "processType": "intra_community",
+            "step": 1
+          }
+        ]
+      }
+    ]
+  }
+}

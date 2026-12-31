@@ -1,37 +1,41 @@
 # Requirements Traceability
 
-Final verification status: all in-scope requirements are **VERIFIED**, including remote publication and hosted CI runs `52958587572` (push) and `52959788758` (manual dispatch); GitNexus analysis, CodeGraph MCP, and article card OCR are **NOT VERIFIED**; UI/E2E/video/live-model layers are **NOT APPLICABLE**.
+Final status: Level A requirements are **VERIFIED**; selected Level B and optional local layers are **VERIFIED**; new hosted CI run and wiki status are recorded in the final publication snapshot. Hosted live/media/live-model execution remains local-only; article OCR is **NOT VERIFIED**.
 
-| Requirement | Scenario(s) | Tests / probe / gate | Observed evidence |
+## Core functional requirements
+
+| Requirement | Scenario(s) / layer | Tests / probe / gate | Evidence |
 |---|---|---|---|
-| FR-01 Catalog integrity (24/22/60/2, provenance, rejection) | S11 | `tests/test_catalog.py` (19 tests); probe catalog checks; `tests/test_cli.py` config/catalog guards | `docs/evidence.md` — `CATALOG`, `32/32`, `152 passed` |
-| FR-02 Request validation and clarification | S5 | `tests/test_planner.py`, `tests/test_routing.py`, `tests/test_app.py`, `tests/test_cli.py`; probe missing-criteria/unknown-override checks | `docs/evidence.md` |
-| FR-03 Deterministic routing across 22 playbooks | S1, S2, S3, S4, S9 | `tests/test_routing.py` (22 routes + override/no-match/tie); probe 22-route checks | `docs/evidence.md` — probe `32/32` |
-| FR-04 Plan composition and evidence contract | S1, S2, S4, S6 | `tests/test_planner.py`, `tests/test_app.py`, `tests/test_cli.py`; probe override/plan checks | `docs/evidence.md` — plan CLI/JSON observed |
-| FR-05 Evidence-based completion gate | S6, S7, S8 | `tests/test_verifier.py`, `tests/test_runner.py`; probe verified/unverified checks | `docs/evidence.md`, `docs/gate-report.md` |
-| FR-06 Human gate enforcement | S4, S9, S10 | `tests/test_planner.py`, `tests/test_verifier.py`, `tests/test_app.py`; probe human-gate check | `docs/evidence.md`, `docs/gate-report.md` |
-| FR-07 Read-only / no side effects | S4, S5 | `tests/test_planner.py`, scenario checks, probe read-only check | `docs/evidence.md` |
-| FR-08 Local deterministic execution and run export | S11, all exports | `tests/test_config.py`, `tests/test_runner.py`, `tests/test_compare.py`; gate export; regression compare | `docs/evidence.md` — gate `11/11`; faulted `1`, reverted `0` |
+| FR-01 Catalog integrity (24/22/60/2, provenance, rejection) | S11, dashboard catalog | `tests/test_catalog.py`, `tests/test_ui.py`; probe catalog checks | `docs/evidence.md` |
+| FR-02 Request validation and clarification | S5 | `tests/test_planner.py`, `tests/test_routing.py`, `tests/test_app.py`, `tests/test_cli.py` | `docs/evidence.md` |
+| FR-03 Deterministic routing across 22 playbooks | S1-S4, S9; dashboard plan | `tests/test_routing.py`; probe 22-route checks; UJ-E2E-02 | `docs/evidence.md` |
+| FR-04 Plan composition and evidence contract | S1, S2, S4, S6 | `tests/test_planner.py`; UJ-E2E-02 | `docs/evidence.md` |
+| FR-05 Evidence-based completion gate | S6-S8; dashboard verify | `tests/test_verifier.py`, `tests/test_runner.py`; UJ-E2E-03 | `docs/evidence.md` |
+| FR-06 Human gate enforcement | S4, S9, S10; live workflow | `tests/test_verifier.py`; live workflow BLOCK check | `docs/evidence.md` |
+| FR-07 Read-only / no side effects | S4, S5 | planner/verifier tests; dashboard subprocess model | `docs/evidence.md` |
+| FR-08 Local deterministic execution and run export | S11, all exports | `tests/test_runner.py`, `tests/test_compare.py`; gate/regression | `docs/evidence.md` |
 
-## Non-functional and harness traceability
+## Level B and optional layer traceability
 
-| Item | Verification | Observed evidence |
-|---|---|---|
-| NFR-01 Python + uv lock | `uv sync --frozen`; lockfile present | `docs/evidence.md` |
-| NFR-02 Offline deterministic gate | `uv run pytest -q`; `scripts/run_evals.sh` | `152 passed`; gate exit `0`, exact marker |
-| NFR-03 Synthetic data only | Fixture review; secret scan | `docs/verification.md` |
-| NFR-04 Config truth | `tests/test_config.py`, `tests/test_cli.py`, `tests/test_app.py` | `docs/evidence.md` |
-| NFR-05 Honest evidence | Final rerun; `NOT VERIFIED` labels for GitNexus/CodeGraph MCP/OCR | `docs/verification.md`, `docs/evidence.md` |
-| NFR-06 Documentation quality | `scripts/validate_markdown.py`, gate step | `38 files passed`; exit `0` |
-| NFR-07 Evidence retention | `git ls-files results/sample`, `.gitignore`, `docs/evidence.md` | 7 files, 54,665 bytes committed; generated outputs ignored |
-| NFR-08 CI step parity | `.github/workflows/ci.yml`; hosted runs `52958587572`, `52959788758` | Explicit tests, probe, catalog, gate, regression exports, faulted/reverted compares all passed on `326aa14` and `a336a4f`; **VERIFIED** |
-| NFR-09 Code intelligence | `codegraph init/status/sync/explore`; `gitnexus analyze` bounded attempts | CodeGraph 37/381/955 verified; GitNexus analyze timed out, no index (**NOT VERIFIED**) |
-| Regression contract | baseline/faulted/reverted exports; compare exits `1`/`0` | `docs/gate-report.md` |
-| CI offline + probe + gate + regression workflow | `.github/workflows/ci.yml`; hosted runs `52958587572` on `326aa14`, `52959788758` on `a336a4f` | `docs/verification.md` — **VERIFIED** |
+| Layer / requirement | Implementation | Verification | Evidence |
+|---|---|---|---|
+| NFR-10 Real UI + E2E + Allure | `ui/`, `tests/e2e/`, Playwright/Allure scripts | UJ-E2E-01..04; 4 passed; reports verified; Trace Viewer opened | `docs/user-journey-e2e-plan.md`, `docs/evidence.md` |
+| NFR-11 Video/GIF | `scripts/journey_video.py`, recorder, verifier | 16/16 checks; `--post-only` rebuild passed; GIF 3.8 MB | `docs/video-evidence.md` |
+| NFR-12 Local live model | `src/pstack_poc/live.py`, probe/workflow, `evals/test_live.py` | probe 7/7; workflow pass; 2 live tests pass; gates preserved | `docs/live-model-probe.md` |
+| NFR-13 Promptfoo local eval | `evals/promptfoo/`, `scripts/run_promptfoo_eval.mjs` | 5/5 passed, 0 failed/errors; local provider only | `docs/promptfoo-eval.md` |
+| NFR-14 MCP | `src/pstack_poc/mcp_server.py`, probe + tests | 10/10 probe; 5 unit tests | `docs/local-agent-and-mcp.md` |
+| NFR-15 Code intelligence | CodeGraph + GitNexus | CodeGraph 59/670/1552; GitNexus 110/909/1598; wiki status in final snapshot | `docs/local-agent-and-mcp.md`, `docs/system-architecture.md` |
+| NFR-16 Markdown quality | `scripts/validate_markdown.py` | 63 files passed | `docs/evidence.md` |
+| NFR-17 Evidence retention | `results/sample/`, `assets/user-journey.gif` | small evidence + GIF retained; generated outputs ignored | `docs/evidence.md` |
+| Regression contract | baseline/faulted/reverted | faulted exit 1 (11 regressions), reverted exit 0 | `docs/gate-report.md` |
+| Hosted CI | `.github/workflows/ci.yml` offline + e2e-allure | `verification pending publication` | `docs/evidence.md` |
 
 ## User journeys
 
-| Journey | Acceptance criteria | Test matrix | Status |
-|---|---|---|---|
-| UJ-001 Route a goal and produce a verification contract | `docs/acceptance-criteria/UJ-001-route-and-plan.md` | `docs/test-matrix/traceability.md` | VERIFIED |
-| UJ-002 Block unverified or unapproved completion | `docs/acceptance-criteria/UJ-002-verify-and-block.md` | `docs/test-matrix/traceability.md` | VERIFIED |
+| Journey | Acceptance criteria | Status |
+|---|---|---|
+| UJ-001 Route a goal and produce a verification contract | `docs/acceptance-criteria/UJ-001-route-and-plan.md` | VERIFIED |
+| UJ-002 Block unverified or unapproved completion | `docs/acceptance-criteria/UJ-002-verify-and-block.md` | VERIFIED |
+| UJ-003 Dashboard E2E and Allure | `docs/acceptance-criteria/UJ-003-dashboard-e2e-allure.md` | VERIFIED |
+| UJ-004 Video and GIF | `docs/acceptance-criteria/UJ-004-video-gif.md` | VERIFIED |
+| UJ-005 Live model, Promptfoo, MCP | `docs/acceptance-criteria/UJ-005-live-promptfoo-mcp.md` | VERIFIED |

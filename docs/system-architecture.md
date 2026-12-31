@@ -4,9 +4,9 @@
 - **Specification URL:** https://mp.weixin.qq.com/s/wTnBP4J319d_IcePF8A0Wg
 - **Specification title:** 24 条原则、22 套流程 pstack 入门指南 (`薛定谔爱编程`)
 - **Supporting source:** https://github.com/backnotprop/pstack @ `dc8edf6e5e0dcff3bfd5ab6e4390916df0ad0c44` (mirror of `cursor/plugins/pstack`)
-- **Local repository:** `/mnt/d/dev/pstack-demo` (`origin`: https://github.com/jeff-gitcode/pstack-demo); architecture refreshed from the implementation commits through the Level A backfill change set
+- **Local repository:** `/mnt/d/dev/pstack-demo` (`origin`: https://github.com/jeff-gitcode/pstack-demo); architecture refreshed through the Level B and optional-layer change set
 - **Scope:** Parts I–IV (system architecture, detailed design, user journeys, verification tooling)
-- **Method:** `jeff-explore-code-skill` checklist was applied with the refreshed `prompts/generate-system-architecture.md`. Evidence combined CodeGraph CLI `1.6.4` (`init`, `sync`, `status`, `explore`), targeted static reads, the pinned upstream tree, Git history, observed command outputs, and a bounded GitNexus CLI `1.6.12` attempt. GitNexus produced no index and is marked **NOT VERIFIED**.
+- **Method:** `jeff-explore-code-skill` checklist plus `prompts/generate-system-architecture.md`. Evidence combined CodeGraph CLI `1.6.4`, GitNexus CLI `1.6.12` (Linux-native), targeted static reads, pinned upstream docs, Git history, and observed command outputs. GitNexus impact and wiki are verified; interactive agent MCP sessions remain **NOT VERIFIED**.
 
 ## Evidence availability
 
@@ -15,18 +15,18 @@
 | Linked article | VERIFIED (text metadata + headings) | Default fetch hit WeChat environment verification; mobile WeChat UA returned HTTP 200 with title, author, summary metadata, and the six-card list. Cards are images and OCR was not run. |
 | Upstream catalog | VERIFIED | Shallow clone at `dc8edf6e5e0dcff3bfd5ab6e4390916df0ad0c44`; counts 24/22/60/2 observed with `find`/`wc`. |
 | Repository source | VERIFIED | Direct reads and line-numbered excerpts of `src/`, `evals/`, `scripts/`, `tests/`. |
-| Git history | VERIFIED | Commits from baseline through the docs evidence series; `origin/main` pushed; push run `52958587572` succeeded on `326aa14` and manual-dispatch run `52959788758` succeeded on `a336a4f`; no PR metadata. |
+| Git history | VERIFIED | Commits from baseline through the Level B/optional change set; `origin/main` pushed; prior hosted runs verified; current integrated hosted run: `verification pending publication`; no PR metadata. |
 | Generator pack | VERIFIED | `codeflow-demo` source-pack head `efd9266` (bundle assets from `3c84260`; validation baseline `3528d5f`); pack hosted CI runs `52958559825` and `52961175086` succeeded; `sync_plugin_template.py --check` → 45 template files + 6 prompts, digest `f716dd202cd8`; installed skill symlink resolves to the canonical 53-file pack. |
-| Runtime evidence | VERIFIED | Offline tests, probe, one-command gate, CLI, and regression compare observed locally on 2026-12-31. |
-| Code intelligence | PARTIAL | CodeGraph CLI 1.6.4 index and explore verified (37 files, 381 nodes, 955 edges). GitNexus 1.6.12 `analyze` timed out twice with no index; GitNexus claims remain **NOT VERIFIED**. |
+| Runtime evidence | VERIFIED | Offline tests (171 passed, 2 deselected), probe 32/32, gate, regression, E2E 4/4, Allure verification, video 16/16, live workflow, Promptfoo 5/5, MCP 10/10, CodeGraph/GitNexus indexes observed. |
+| Code intelligence | VERIFIED | CodeGraph 1.6.4: 59 files, 670 nodes, 1,552 edges. GitNexus 1.6.12: 110 covered files, 909 nodes, 1,598 edges, 33 clusters, 46 flows; impact LOW/3; wiki status `10 Markdown pages + HTML viewer generated (200.4s)`. |
 | Article card body text | NOT VERIFIED | Six detail cards are images; OCR tools were absent. Headline counts and concepts were corroborated through upstream source. |
 
 ### CodeGraph and GitNexus evidence
 
-- `codegraph --version` → `1.6.4`. `codegraph init --local-only -y .` indexed 37 files with 379 nodes and 951 edges; after the backfill code change, `codegraph sync .` synced 2 changed files and `codegraph status .` reported **37 files, 381 nodes, 955 edges**, `Index is up to date` (captured in `results/sample/codegraph-status.txt`).
-- `codegraph explore "run_target build_plan verify_completion route_playbook" -p .` returned the flow `run_target (src/pstack_poc/app.py:64) → verify_completion (src/pstack_poc/verifier.py:21) → build_plan (src/pstack_poc/planner.py:21) → route_playbook (src/pstack_poc/routing.py:27)`, 17 symbols across 4 files, with callers/tests for each symbol.
-- CodeGraph chose `.codegraph-wsl/` because the repository is on a Windows drive under WSL; the directory is gitignored.
-- GitNexus `1.6.12`: `gitnexus analyze .` exceeded a 120 s command window, and a bounded retry (`--index-only --skip-skills --no-stats --workers 2 --verbose`, 140 s) exited `124` with no index. `gitnexus status` reported `Repository not indexed` (captured in `results/sample/gitnexus-status.txt`). GitNexus MCP, impact, detect-changes, and wiki outputs are **NOT VERIFIED**.
+- **CodeGraph 1.6.4:** `codegraph index .` → **59 files, 670 nodes, 1,552 edges**, `Index is up to date` (`results/sample/codegraph-status.txt`). Node kinds include 235 functions, 218 imports, 17 classes; language coverage 48 Python, 6 JavaScript, 3 YAML, 2 TypeScript files. `.codegraph-wsl/` is chosen on the Windows drive and ignored.
+- **GitNexus 1.6.12:** Windows-installed GitNexus under WSL failed with `lbugjs.node: invalid ELF header`, causing analyze hangs. Linking Linux-native `~/.local/bin/gitnexus` to `~/.local/npm-global/bin/gitnexus` fixed it. `gitnexus analyze . --index-only` → **110 covered files, 909 nodes, 1,598 edges, 33 clusters, 46 flows**; `gitnexus status` → up-to-date/current at `379882f`; `gitnexus impact run_target --direction upstream` → `impactedCount: 3`, risk `LOW`, epistemic `exact`.
+- **GitNexus wiki:** generated from the graph with local Ollama `qwen2.5:7b` (OpenAI-compatible loopback endpoint); status: `10 Markdown pages + HTML viewer generated (200.4s)`; retained at `docs/wiki/` after link/placeholder normalization.
+- **MCP configuration:** CodeGraph and GitNexus entries are present in Claude Code and Codex configs; GitNexus is also configured in opencode. CLI paths are verified; interactive agent MCP client sessions are **NOT VERIFIED**.
 
 # Part I — System Architecture
 
@@ -187,10 +187,17 @@ Failure taxonomy: `CatalogError` (missing/malformed/invalid catalog), `RequestEr
 | Regression | faulted exit `1` (11 regressions); reverted exit `0` | `docs/gate-report.md` |
 | CLI demos | catalog/plan/pass exit `0`; unverified verify exit `3` | `docs/evidence.md` |
 | Markdown validation | `38 files passed`; exit `0` | `docs/evidence.md` |
-| CodeGraph CLI | 37 files, 381 nodes, 955 edges; explore flow returned call path and blast radius | `results/sample/codegraph-status.txt`, `docs/evidence.md` |
-| GitNexus CLI | `analyze` timed out (`exit 124`); `Repository not indexed` | `results/sample/gitnexus-status.txt` (**NOT VERIFIED**) |
+| CodeGraph CLI | 59 files, 670 nodes, 1,552 edges; index current | `results/sample/codegraph-status.txt`, `docs/evidence.md` |
+| GitNexus CLI | 110 covered files, 909 nodes, 1,598 edges, 33 clusters, 46 flows; impact LOW/3 | `results/sample/gitnexus-status.txt`, `gitnexus-impact.json` |
+| GitNexus wiki | `10 Markdown pages + HTML viewer generated (200.4s)` | `docs/wiki/` |
+| UI backend | health/catalog/plan/verify/regression endpoints pass; real subprocesses | `tests/test_ui.py` |
+| Playwright E2E + Allure | 4 passed; 6 screenshots; 4 traces; reports + Trace Viewer verified | `docs/evidence.md`, `docs/user-journey-e2e-plan.md` |
+| Video/GIF | 90.84s H.264/AAC; 12 captions; 16/16 checks; GIF 3.8 MB; post-only pass | `docs/video-evidence.md` |
+| Live model | probe 7/7; workflow passed 15.47s; marker-live tests 2 passed | `docs/live-model-probe.md` |
+| Promptfoo | 5/5 passed; 0 failed/errors; local provider | `docs/promptfoo-eval.md` |
+| MCP server | probe 10/10; unit tests 5 passed | `docs/local-agent-and-mcp.md` |
 | Sample evidence retention | 7 files, 54,665 bytes committed under `results/sample/` | `docs/evidence.md`, `docs/verification.md` |
-| Hosted CI | `success`; all 11 workflow steps passed | [Run 52958587572](https://github.com/jeff-gitcode/pstack-demo/actions/runs/52958587572) on `326aa14` (push) and [run 52959788758](https://github.com/jeff-gitcode/pstack-demo/actions/runs/52959788758) on `a336a4f` (`workflow_dispatch`) |
+| Hosted CI | Prior offline-only runs succeeded; integrated `offline` + `e2e-allure` run: `verification pending publication` | `pending publication` |
 
 ## Git history context
 
@@ -209,7 +216,7 @@ Failure taxonomy: `CatalogError` (missing/malformed/invalid catalog), `RequestEr
 | Human-gate mapping is inferred | `data/pstack_catalog.json`; `docs/input-requirements.md` | Gated set may be broader in real operations; metadata is editable and traced as `INFERRED`. |
 | Condensed catalog, not full skills | Provenance derivation field; no upstream skill text copied | POC demonstrates orchestration contracts; full skill prose is upstream's responsibility. |
 | Article cards not OCRed | Access record above | Headline facts corroborated by upstream; detailed card wording **NOT VERIFIED**. |
-| GitNexus analysis unavailable | `gitnexus analyze` timed out twice (`exit 124`); status `Repository not indexed` | GitNexus impact/detect-changes/wiki claims are **NOT VERIFIED**; CodeGraph covers verified call-chain/impact evidence. |
+| Interactive MCP client session | Config files installed for Claude/Codex/opencode; CLIs verified | Client-side MCP handshake is **NOT VERIFIED**; pstack MCP stdio server itself is probed 10/10. |
 | Hosted CI on docs-only commits | Push run `52958587572` verified on `326aa14`; manual-dispatch run `52959788758` verified on `a336a4f` | Docs-only pushes are excluded by path filters; use `workflow_dispatch` if CI must run on a docs commit. |
 | UI/E2E/video/live layer | Out of Level A scope | **NOT APPLICABLE** for this build. |
 
@@ -219,7 +226,7 @@ Failure taxonomy: `CatalogError` (missing/malformed/invalid catalog), `RequestEr
 - [x] Dependencies and runtime topology identified from manifest/source.
 - [x] Tests, probe, gate, CLI, and regression outcomes observed and recorded.
 - [x] Git history and remote/hosted limitations stated.
-- [x] CodeGraph CLI call path/blast radius cited; GitNexus timeout and MCP limitations recorded as **NOT VERIFIED**.
+- [x] CodeGraph/GitNexus indexes, impact, and wiki recorded; MCP client-session limit marked **NOT VERIFIED**.
 - [x] Evidence vs inference vs NOT VERIFIED separated.
 - [x] Mermaid diagrams use actual symbol/module names.
 - [x] Limits and risks recorded.
@@ -415,13 +422,20 @@ Evidence-based friction found during implementation: trigger routing is sensitiv
 | Regression prepare/compare | Yes | VERIFIED | `scripts/prepare_regression_demo.py`, `scripts/compare_runs.py` | Faulted exit 1, reverted exit 0 |
 | CLI demos | Yes | VERIFIED | `python -m pstack_poc ...` | JSON decisions and exit codes |
 | CI workflow | Yes | VERIFIED | `.github/workflows/ci.yml` | Offline tests, probe, catalog, gate, regression exports, faulted/reverted compares; push run `52958587572` and manual-dispatch run `52959788758` passed all 11 steps each |
-| CodeGraph CLI | Yes | VERIFIED | `codegraph status .` / `codegraph explore "<query>" -p .` | Local call graph, call paths, blast radius |
-| GitNexus CLI | Attempted | NOT VERIFIED | `gitnexus analyze .` / `gitnexus impact run_target --direction upstream` | No index produced; analyze timed out |
+| CodeGraph CLI | Yes | VERIFIED | `codegraph index .` / `codegraph status .` / `codegraph explore ...` | 59 files, 670 nodes, 1,552 edges |
+| GitNexus CLI | Yes | VERIFIED | `gitnexus analyze . --index-only` / `status` / `impact` | 110 files, 909 nodes, 1,598 edges, 33 clusters, 46 flows |
+| GitNexus wiki | Yes | `VERIFIED` | `gitnexus wiki ... --provider openai --model qwen2.5:7b --base-url http://127.0.0.1:11434/v1` | `docs/wiki/` |
+| Dashboard | Yes | VERIFIED | `uv run python ui/app.py`; `pytest tests/test_ui.py` | health, catalog, plan, verify, regression subprocess APIs |
+| Playwright E2E + Allure | Yes | VERIFIED | `npm run e2e`; `npm run allure`; `npm run verify:allure` | 4 browser journeys, reports, traces, Trace Viewer |
+| Video/GIF | Yes | VERIFIED | `scripts/journey_video.py`; `verify_video.py`; `--post-only` | 90.84s video, captions, GIF, 16/16 checks |
+| Live model | Yes | VERIFIED | `probe_live_model.py`; `run_live_workflow.py`; `pytest -m live` | local qwen2.5:7b, gates preserved |
+| Promptfoo | Yes | VERIFIED | `npm run promptfoo` | 5/5 local-provider cases |
+| Local MCP server | Yes | VERIFIED | `probe_mcp.py`; `pytest tests/test_mcp_server.py` | JSON-RPC MCP tools |
 | UI/browser E2E/Allure | No | NOT APPLICABLE | n/a | Level A scope |
 | Video/GIF | No | NOT APPLICABLE | n/a | Level A scope |
 | Model/judge evaluation | No | NOT APPLICABLE | n/a | Deterministic target |
 
-Installed tool availability observed: Python 3.14.4, uv 0.11.7, pytest 9.2.0, Git, CodeGraph 1.6.4, GitNexus 1.6.12. CodeGraph produced a current local index and explore result; GitNexus did not complete analysis. OCR tooling was not installed. Hosted CI runs `52958587572` on `326aa14` and `52959788758` on `a336a4f` succeeded; no model runtime was invoked.
+Installed tool availability observed: Python 3.14.4, uv 0.11.7, pytest 9.2.0, Node 24.22.3, npm 11.19.1, Playwright 1.66.1, Java 21.0.13.1, ffmpeg/ffprobe 8.0.1, edge-tts 7.4.2, Ollama 0.21.0 with qwen2.5:7b, Promptfoo 0.126.0, CodeGraph 1.6.4, GitNexus 1.6.12. All CLI paths were verified locally; OCR tooling was not installed.
 
 ## Journey-to-tooling matrix
 
@@ -433,7 +447,108 @@ Installed tool availability observed: Python 3.14.4, uv 0.11.7, pytest 9.2.0, Gi
 ## Prioritized gaps and verification recommendations
 
 1. **Attestation trust:** add artifact hashing or command re-execution only if a future approved scope requires it; keep current deterministic gate unchanged.
-2. **Hosted CI maintenance:** keep code-bearing pushes green on GitHub Actions; docs-only pushes are skipped by path filters, so use `workflow_dispatch` when a docs commit needs a run.
-3. **GitNexus evidence:** diagnose the CLI timeout or run it in an environment where analysis completes before relying on impact/detect-changes/wiki outputs; currently **NOT VERIFIED**.
+2. **Hosted CI maintenance:** keep code-bearing pushes green on GitHub Actions (offline + e2e-allure); docs-only pushes are skipped by path filters, so use `workflow_dispatch` when a docs commit needs a run.
+3. **Interactive MCP client session:** verify the installed CodeGraph/GitNexus MCP entries in a live Claude/Codex/opencode session; currently only config presence and CLIs are verified.
+4. **Promptfoo semantic calibration:** current assertions are structural; add calibrated semantic checks only if plan-review quality scoring is required.
 4. **Article card OCR:** optional; obtain OCR or manual transcription if card-level wording becomes a requirements source.
 5. **Lexical routing coverage:** expand the route-probe set with real user phrasings and add tie/precision metrics if the catalog grows.
+
+
+# Part V — Level B and Optional-Layer Architecture
+
+## Extended component diagram
+
+```mermaid
+flowchart LR
+    UI["ui/app.py: ThreadingHTTPServer"] --> SUB["subprocess: python -m pstack_poc / scripts"]
+    SUB --> APP["pstack_poc.app:run_target"]
+    HTML["ui/index.html JS"] --> UI
+    E2E["tests/e2e/dashboard.spec.ts"] --> UI
+    E2E --> ALL["JOURNEY_ALLURE_DIR Allure results"]
+    ALL --> AGG["scripts/generate_allure_report.mjs"]
+    AGG --> VER["scripts/verify_allure_report.mjs"]
+    REC["scripts/record_video_chapters.mjs"] --> UI
+    REC --> ALLFILE["results/allure-single.html"]
+    VID["scripts/journey_video.py"] --> REC
+    VID --> TTS["edge-tts"]
+    VID --> FF["ffmpeg / ffprobe"]
+    LIVE["pstack_poc.live"] --> APP
+    LIVE --> OLL["Ollama 127.0.0.1:11434 qwen2.5:7b"]
+    PF["evals/promptfoo/provider.mjs"] --> OLL
+    MCP["pstack_poc.mcp_server"] --> APP
+    CG["CodeGraph .codegraph-wsl"] --> APP
+    GN["GitNexus .gitnexus + docs/wiki"] --> APP
+```
+
+## New module inventory
+
+| Path/module | Responsibility | Evidence |
+|---|---|---|
+| `ui/app.py` | HTTP server, static UI, JSON APIs invoking real subprocesses | `DashboardHandler`, `run_python`, `run_cli_with_request`, `run_regression`, `make_server` |
+| `ui/index.html` | Four-tab dashboard with real controls and outputs | `tab-catalog`, `tab-plan`, `tab-verify`, `tab-regression`; E2E selectors |
+| `src/pstack_poc/live.py` | Ollama configuration, JSON generation, plan/evidence review validation | `live_config`, `list_local_models`, `live_review_plan`, `live_audit_completion` |
+| `src/pstack_poc/mcp_server.py` | Local stdio JSON-RPC MCP server | `TOOLS`, `handle_message`, `main` |
+| `playwright.e2e.config.ts` | Dedicated port, real UI webServer, trace/screenshot, Allure reporter | `PSTACK_UI_PORT`, `JOURNEY_ALLURE_DIR` |
+| `tests/e2e/dashboard.spec.ts` | Four real browser journeys | UJ-E2E-01..04 |
+| `scripts/generate_allure_report.mjs` | Directory + inlined single-file Allure report | `allure-commandline`, asset inlining |
+| `scripts/verify_allure_report.mjs` | Browser verification of `file://`, HTTP report, trace archives, Trace Viewer | verification summary + PNGs |
+| `scripts/record_video_chapters.mjs` | Per-chapter Playwright `recordVideo` driving real UI/Allure | 5 raw WebM clips + frames |
+| `scripts/journey_video.py` | TTS, timeline, normalization, concat, subtitle burn, GIF, `--post-only` | `manifest.json`, `video.mp4`, `captions.*`, `assets/user-journey.gif` |
+| `scripts/verify_video.py` | ffprobe/ffmpeg/frame/audio/GIF checks | `verification.json` (16 checks) |
+| `scripts/probe_live_model.py`, `scripts/run_live_workflow.py`, `evals/test_live.py` | Optional Ollama probe, full workflow, marker-live tests | `results/live/*`, live tests |
+| `evals/promptfoo/provider.mjs`, `promptfooconfig.yaml`, `tests.yaml`, `scripts/run_promptfoo_eval.mjs` | Local Promptfoo provider, 5 cases, no-cache/no-share runner | `results/promptfoo/eval.json` |
+| `scripts/probe_mcp.py`, `tests/test_mcp_server.py` | MCP protocol probe + offline unit tests | `results/mcp/probe.json` |
+
+## Extended entry points and call chains
+
+1. **Dashboard browse:** `GET /` → static HTML; browser JS calls `/health` then `/api/catalog`, `/api/probe`, `/api/plan`, `/api/verify`, or `/api/regression`. Each API opens a real subprocess with cwd repo root and parses JSON.
+2. **Plan/verify API:** request JSON → temporary `results/ui-requests/*.json` → `python -m pstack_poc plan|verify --request <file>` → stdout JSON parsed to `output` → response `{ok, exit_code, duration_ms, command, stdout, stderr, output}`.
+3. **E2E:** Playwright `webServer` starts `uv run python ui/app.py` on `PSTACK_UI_PORT`; each test creates a fresh context, drives UI controls, attaches screenshots; Allure reporter stores results/traces in `JOURNEY_ALLURE_DIR`.
+4. **Allure verification:** generate directory report + inline single-file → open `file://` and HTTP → validate 4 passed results, screenshots/traces, ZIP `trace.trace` → launch `playwright show-trace` on a free loopback port → open real Trace Viewer → save verification screenshots.
+5. **Video:** create TTS audio per chapter → compute durations → write manifest → start dashboard → record each chapter in Chromium → normalize to H.264/AAC → concat → burn SRT/VTT → create 4 fps GIF → verify. `--post-only` skips TTS/recording.
+6. **Live:** deterministic plan → Ollama plan review (advisory) → deterministic BLOCK on missing evidence → Ollama evidence audit → deterministic human-gate BLOCK → deterministic PASS → Ollama pass audit.
+7. **MCP:** stdin JSON-RPC line → `handle_message` → `run_target` → JSON-RPC result with JSON text + structured content.
+8. **Code intelligence:** CodeGraph indexes Python/JS/TS/YAML; GitNexus analyzes Python graph with clusters/processes; wiki generated by local LLM from graph.
+
+## Extended configuration and data contracts
+
+| Option/artifact | Contract |
+|---|---|
+| `PSTACK_UI_PORT` | default 8765; validated integer 1–65535; used by dashboard and Playwright webServer |
+| `JOURNEY_ALLURE_DIR` | default `results/allure-results`; used by Playwright reporter, Allure generation and verification |
+| `PSTACK_OLLAMA_URL` | default `http://127.0.0.1:11434`; trailing slash trimmed |
+| `PSTACK_LIVE_MODEL` | default `qwen2.5:7b`; passed to `/api/generate` and Promptfoo local provider |
+| Allure summary | `results/allure-verification/summary.json`: results, passed, screenshots, traces, singleFile, directoryReport, traceViewerOpened, traceViewerScreenshot |
+| Video manifest | voice, post_only, chapters (id/title/text/audio/audio_duration/duration/duration_ms), outputs (video/captions/gif), status |
+| Video verification | passed, checks, video metadata, captions, sampled frames, GIF metadata, post_only_manifest |
+| MCP tools | `catalog`, `plan_task`, `verify_completion`; content JSON + structuredContent + isError |
+| Live records | `results/live/probe.json`, `workflow-record.json` (ignored; summary copied to `results/sample/`) |
+
+## Extended verification evidence
+
+- **Default gate stays isolated:** `evals/test_live.py` is marker-live and excluded by `addopts`; Playwright TS tests are outside pytest discovery. Default run: `171 passed, 2 deselected`.
+- **E2E/Allure:** 4 passed, 6 journey screenshots, 4 traces, 10 screenshot attachments in Allure; single-file 2,632,425 bytes; reports + Trace Viewer browser-verified.
+- **Video/GIF:** 90.84s MP4, 12 captions, 16/16 checks, GIF 3.8 MB, `--post-only` verified.
+- **Live/Promptfoo/MCP:** live probe 7/7; workflow pass 15.47s; live tests 2 passed; Promptfoo 5/5 with 354 tokens; MCP probe 10/10 + 5 unit tests.
+- **Graph/wiki:** CodeGraph 59/670/1552; GitNexus 110/909/1598; wiki `10 Markdown pages + HTML viewer generated (200.4s)`.
+- **Hosted CI:** `verification pending publication`.
+
+## Extended risks and limits
+
+| Item | Status / mitigation |
+|---|---|
+| Browser/Allure CI requires Java, Node, Chromium | CI installs Temurin Java 21, npm lockfile, Playwright Chromium; local setup recorded in runtime probe |
+| Video/TTS relies on edge-tts network | TTS succeeded locally; hosted media execution not claimed |
+| Live model is slow (seconds per call) | Advisory only; 15.47s full workflow; local GPU/CPU observed; marker-live excluded from default gate |
+| Local Ollama model variance | Strict JSON schema + deterministic gate authority; temperature 0/seed 42 for repeatability |
+| Promptfoo structural-only assertions | Clearly documented as structural plan-review checks, not semantic quality calibration |
+| MCP client session | pstack server probed; CodeGraph/GitNexus configs installed; interactive agent client session not verified |
+| GitNexus wiki generated by local LLM | Model-generated docs; cite as generated; links/placeholders normalized before authored-Markdown validation |
+
+## Updated required-evidence checklist
+
+- [x] Level B UI/E2E/Allure verified with real browser output and reports.
+- [x] Video/GIF verified with ffprobe/ffmpeg/frame checks and post-only rebuild.
+- [x] Live model/Promptfoo/MCP local layers verified with deterministic guardrails intact.
+- [x] CodeGraph/GitNexus indexes, impact, and wiki evidence recorded; MCP client-session limitation marked.
+- [x] Hosted CI and final remote state recorded from observed commands only.

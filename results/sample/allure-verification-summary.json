@@ -1,0 +1,35 @@
+{
+  "results": 4,
+  "passed": 4,
+  "screenshots": [
+    "18669ece-1e92-44ba-a81f-823fff62dc0f-attachment.png",
+    "28b1f134-808b-4934-899f-093f22f0dca1-attachment.png",
+    "28dba1be-5f02-43e8-a525-91c4931a1707-attachment.png",
+    "3c48b6ff-9a29-468b-b1dd-6b41db3da3f3-attachment.png",
+    "503036dc-60ea-4b99-9d71-dd99a5be0334-attachment.png",
+    "8c526942-6dab-4c86-8edf-1e824f72855f-attachment.png",
+    "9b57155e-90df-47b7-98c8-ea874c6b11d6-attachment.png",
+    "a3becc60-8596-4c0e-bb28-196f8833045a-attachment.png",
+    "ef72749e-d703-48fd-a35c-7baa28a123c3-attachment.png",
+    "f60c86ba-3825-41c9-915f-cc2727cbc2c2-attachment.png"
+  ],
+  "traces": [
+    "0b92c7d7-0a21-482f-af89-6eadab143e1e-attachment.zip",
+    "3332bbf7-3126-4c28-8b2f-7c86a3486bc0-attachment.zip",
+    "3d1966ac-f24a-4cca-80ae-cbdde4d614d7-attachment.zip",
+    "d72711b9-5bac-48a2-a61a-3912c5e62bc0-attachment.zip"
+  ],
+  "singleFile": {
+    "path": "/mnt/d/dev/pstack-demo/results/allure-single.html",
+    "bytes": 2632425,
+    "verified": true
+  },
+  "directoryReport": {
+    "path": "/mnt/d/dev/pstack-demo/results/allure-report",
+    "verified": true,
+    "httpPort": 45363
+  },
+  "traceArchivesValidated": 4,
+  "traceViewerOpened": true,
+  "traceViewerScreenshot": "/mnt/d/dev/pstack-demo/results/allure-verification/trace-viewer.png"
+}

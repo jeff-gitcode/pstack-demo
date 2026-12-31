@@ -124,13 +124,85 @@ Executed after committing the documentation and Markdown validator, with `git st
 
 Documentation-only commits are excluded by the workflow path filters; code-bearing pushes trigger CI automatically, and `workflow_dispatch` can run it on demand. Generated results remain ignored; the committed `results/sample/` snapshot predates the hosted run.
 
-## Not verified / not applicable
+## Final integrated snapshot — Level B and optional layers (2026-12-31)
 
-- Documentation-only CI: path filters intentionally exclude docs-only pushes; `workflow_dispatch` verified docs commit `a336a4f` in run `52959788758`. The verified automatic hosted result above is for code-bearing commit `326aa14`; later docs-only commits require manual dispatch if a hosted run is needed.
-- GitNexus analysis/impact/detect-changes/wiki/MCP: **NOT VERIFIED** (`gitnexus analyze` timed out twice without producing an index; `gitnexus status` reports `Repository not indexed`).
-- CodeGraph MCP integration: **NOT VERIFIED**; only the CodeGraph CLI index/explore path was exercised.
-- Generator source-pack long-term freshness on other machines: **NOT VERIFIED** beyond the local symlink, manifest/check, and hosted pack CI observed here.
-- UI, browser E2E, Allure, screenshots, video, GIF: **NOT APPLICABLE** (Level A gate only).
-- Live model / evaluator judges / calibration: **NOT APPLICABLE** (deterministic target).
-- Article card OCR: **NOT VERIFIED** (OCR tooling absent).
-- The verifier does not execute cited commands or authenticate artifacts; this is a documented design boundary, not a verified execution layer.
+### Environment and toolchain observed
+
+| Tool | Observed |
+|---|---|
+| Python / uv / pytest | 3.14.4 / 0.11.7 / 9.2.0 |
+| Node / npm | v24.22.3 / 11.19.1 |
+| Playwright / allure-playwright / allure-commandline | 1.66.1 / 3.17.0 / 2.46.2 |
+| Java | OpenJDK 21.0.13.1 Temurin JRE; `allure --version` → 2.34.1 |
+| ffmpeg / ffprobe | 8.0.1 |
+| edge-tts | 7.4.2 |
+| Ollama / model | 0.21.0; `qwen2.5:7b` local, 4.7 GB |
+| Promptfoo | 0.126.0 (Linux npm prefix) |
+| CodeGraph / GitNexus | 1.6.4 / 1.6.12 Linux-native |
+
+### Default gate and core evidence
+
+| Check | Observed result |
+|---|---|
+| `uv run pytest -q` | `171 passed, 2 deselected` |
+| `uv run python scripts/probe_target.py` | `32/32 checks passed` |
+| `RESULTS_DIR=results/final bash scripts/run_evals.sh` | `exit 0; 171 passed, 2 deselected`; suite `11/11`; Markdown 63 files passed; exact marker |
+| Regression compare | faulted exit `1` (11 regressions); reverted exit `0` |
+| Retained sample evidence | 16 files, 286,211 bytes under `results/sample/`; `assets/user-journey.gif` 3,806,670 bytes |
+
+### Level B — UI, Playwright, Allure
+
+| Check | Observed result |
+|---|---|
+| Dashboard backend | `tests/test_ui.py` + `tests/test_config.py`: health, catalog, plan, PASS/BLOCK verify, regression, ports pass |
+| Playwright E2E | `JOURNEY_ALLURE_DIR=results/allure-results npm run e2e` → `4 passed (11.2s)`; 6 journey screenshots; 4 traces |
+| Allure generation | directory `results/allure-report/`; single-file `results/allure-single.html` 2,632,425 bytes |
+| Allure browser verification | single-file `file://` VERIFIED; HTTP directory VERIFIED; Trace Viewer VERIFIED; `4 passed`, `10 screenshots`, `4 traces (trace.trace confirmed)` |
+| Verification screenshots | `single-file.png` 26 KB, `directory-http.png` 67 KB, `trace-viewer.png` 189 KB |
+
+### Video and GIF
+
+| Check | Observed result |
+|---|---|
+| Video generation | 5 chapters; 90.84s; 1280×720 H.264/AAC; 3,113,602 bytes; audio max volume -5.0 dB; 12 captions |
+| Captions | 12 SRT cues + 12 VTT cues; burned into video |
+| Media checks | `16/16 checks passed`; max volume `-5.0 dB`; 0 black events; 6 distinct sampled chapter frames |
+| GIF | 22.75s silent 1280×720 4 fps; 3,806,670 bytes |
+| Post-only rebuild | `--post-only` exit `0` in ~9s; re-verification `16/16` |
+
+### Live model, Promptfoo, MCP
+
+| Check | Observed result |
+|---|---|
+| `probe_live_model.py` | `7/7 checks passed`; `qwen2.5:7b`; latency 10,930 ms; eval_count 96; deterministic BLOCK guards preserved |
+| `run_live_workflow.py` | `status: passed`; 15,470 ms total; plan-reviewer 8,372 ms; evidence-auditor 4,197 ms; pass-auditor 2,847 ms; deterministic decisions PASS/BLOCK/BLOCK/PASS |
+| `pytest -m live evals/test_live.py -q` | `2 passed in 23.92s` |
+| `ollama ps` | `qwen2.5:7b`, 5.4 GB, `28%/72% CPU/GPU`, context 4096 |
+| `npm run promptfoo` | 5/5 passed (100%), 0 failed/errors, 29s, 354 completion tokens, local provider, no-cache/no-share |
+| `scripts/probe_mcp.py` | `10/10 checks passed` |
+| `pytest tests/test_mcp_server.py` | `5 passed` |
+
+### Code intelligence and wiki
+
+| Check | Observed result |
+|---|---|
+| CodeGraph | `codegraph index .` → 59 files, 670 nodes, 1,552 edges; `Index is up to date`; MCP config installed/unchanged for Claude/Codex/opencode |
+| GitNexus | Linux-native fix; `gitnexus analyze . --index-only` → 110 covered files, 909 nodes, 1,598 edges, 33 clusters, 46 flows; `SAMPLE_GITNEXUS_STATUS` |
+| GitNexus impact | `gitnexus impact run_target --direction upstream` → impactedCount 3, risk LOW, epistemic exact |
+| GitNexus wiki | `10 Markdown pages + HTML viewer generated (200.4s)`; retained at `docs/wiki/` |
+| GitNexus/CodeGraph MCP | Config written for Claude Code, Codex, opencode; CLI verified; interactive agent MCP client session `MCP_CLIENT_STATUS` |
+
+### Publication
+
+| Check | Observed result |
+|---|---|
+| Remote push | `verification pending publication` |
+| Hosted CI — integrated change set | `verification pending publication` |
+
+## Remaining NOT VERIFIED / boundaries
+
+- Hosted execution of live model, video/GIF, Promptfoo, MCP server, and GitNexus wiki: local-only and not claimed on GitHub Actions.
+- Promptfoo semantic model-quality calibration: structural plan-review assertions only.
+- Hosted/client MCP handshake from an interactive Claude/Codex/opencode session: config presence and CLI behavior verified; client session not independently exercised.
+- Article six-card OCR: not executed (OCR tooling absent).
+- Evidence authenticity: verifier validates structured attestations and does not re-execute cited commands or open referenced artifacts.

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>pstack Workflow Gate</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f6fb;
+      --panel: #ffffff;
+      --ink: #14213d;
+      --muted: #52607a;
+      --line: #dbe2ef;
+      --accent: #0b5fff;
+      --accent-dark: #0847c4;
+      --pass: #0f7b53;
+      --block: #b42318;
+      --warn: #a15c00;
+      --code-bg: #101828;
+      --code-ink: #e6edf7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    header {
+      background: linear-gradient(125deg, #0b1f44 0%, #123777 60%, #0b5fff 100%);
+      color: #fff;
+      padding: 26px 32px 22px;
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.8rem; letter-spacing: -0.02em; }
+    header p { margin: 0; max-width: 900px; color: #d7e4ff; }
+    .header-meta { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 14px; font-size: 0.88rem; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      border-radius: 999px; padding: 4px 11px;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25);
+    }
+    .pill.ok { color: #bff4df; }
+    nav {
+      display: flex; gap: 8px; flex-wrap: wrap;
+      padding: 14px 32px 0; background: #fff; border-bottom: 1px solid var(--line);
+    }
+    nav button {
+      border: 1px solid var(--line); border-bottom: none;
+      background: #eef2fa; color: var(--ink);
+      padding: 10px 18px; border-radius: 10px 10px 0 0;
+      font-weight: 600; cursor: pointer;
+    }
+    nav button.active { background: #fff; color: var(--accent); border-color: #b9c9e8; }
+    main { max-width: 1180px; margin: 0 auto; padding: 24px 24px 48px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: 14px; padding: 20px; margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(20, 33, 61, 0.05);
+    }
+    h2 { margin: 0 0 12px; font-size: 1.3rem; }
+    h3 { margin: 18px 0 8px; font-size: 1rem; color: var(--muted); }
+    p.help { margin: 0 0 14px; color: var(--muted); font-size: 0.94rem; }
+    label { display: block; font-weight: 600; margin: 12px 0 5px; }
+    input, textarea {
+      width: 100%; border: 1px solid #b9c4da; border-radius: 8px;
+      padding: 10px 12px; font: inherit; color: var(--ink); background: #fff;
+    }
+    textarea { min-height: 84px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.86rem; }
+    #verify-request { min-height: 300px; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+    button.action {
+      border: 0; border-radius: 8px; padding: 10px 16px; cursor: pointer;
+      background: var(--accent); color: #fff; font-weight: 650; font-size: 0.92rem;
+    }
+    button.action:hover { background: var(--accent-dark); }
+    button.action.secondary { background: #e7edf9; color: #163465; border: 1px solid #bfd0ef; }
+    button.action:disabled { opacity: 0.55; cursor: wait; }
+    .decision {
+      display: inline-block; margin-top: 14px; padding: 4px 12px;
+      border-radius: 999px; font-weight: 750; letter-spacing: 0.04em;
+      background: #e8edf7; color: var(--muted);
+    }
+    .decision.PASS, .decision.CATALOG, .decision.PLAN { background: #dff6eb; color: var(--pass); }
+    .decision.BLOCK { background: #fde7e5; color: var(--block); }
+    .decision.CLARIFY { background: #fff0d6; color: var(--warn); }
+    .summary { margin-top: 10px; color: var(--muted); font-weight: 550; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 12px 0 4px; }
+    .metric { background: #f7f9fe; border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+    .metric span { display: block; color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .metric strong { font-size: 1.5rem; }
+    pre {
+      margin: 12px 0 0; padding: 14px; border-radius: 10px;
+      background: var(--code-bg); color: var(--code-ink);
+      white-space: pre-wrap; word-break: break-word;
+      max-height: 420px; overflow: auto; font-size: 0.82rem; line-height: 1.5;
+    }
+    .status-line { margin-top: 10px; font-weight: 650; }
+    .status-line.good { color: var(--pass); }
+    .status-line.bad { color: var(--block); }
+    .stack { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 800px) { .stack { grid-template-columns: 1fr; } header, nav { padding-left: 18px; padding-right: 18px; } main { padding: 16px; } }
+  </style>
+</head>
+<body>
+<header>
+  <h1>pstack Workflow Gate</h1>
+  <p>Route a goal to one of 22 pstack playbooks, then require complete observed evidence and explicit human approval before anything is marked done. Every action below invokes the real local CLI.</p>
+  <div class="header-meta">
+    <span class="pill">Local-only</span>
+    <span class="pill">Deterministic</span>
+    <span class="pill" id="service-status">service: checking…</span>
+  </div>
+</header>
+<nav aria-label="Dashboard sections">
+  <button type="button" id="tab-catalog" class="active" data-tab="catalog">Catalog &amp; Probe</button>
+  <button type="button" id="tab-plan" data-tab="plan">Plan</button>
+  <button type="button" id="tab-verify" data-tab="verify">Verify</button>
+  <button type="button" id="tab-regression" data-tab="regression">Regression</button>
+</nav>
+<main>
+  <section id="panel-catalog" class="panel active" aria-labelledby="heading-catalog">
+    <div class="card">
+      <h2 id="heading-catalog">Catalog &amp; readiness</h2>
+      <p class="help">Validate the 24 principles / 22 playbooks / 60 skills / 2 subagents catalog, then run the 32-check target probe.</p>
+      <div class="row">
+        <button type="button" class="action" id="btn-catalog">Run catalog</button>
+        <button type="button" class="action secondary" id="btn-probe">Run target probe</button>
+      </div>
+      <div id="catalog-cards" class="cards" aria-live="polite"></div>
+      <div id="probe-status" class="status-line" aria-live="polite"></div>
+      <div class="stack">
+        <div>
+          <h3>Catalog output</h3>
+          <pre id="catalog-output">Not run yet.</pre>
+        </div>
+        <div>
+          <h3>Probe output</h3>
+          <pre id="probe-output">Not run yet.</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="panel-plan" class="panel" aria-labelledby="heading-plan">
+    <div class="card">
+      <h2 id="heading-plan">Plan a task</h2>
+      <p class="help">Enter a goal and one checkable done criterion per line. The planner routes to one playbook and builds the evidence contract.</p>
+      <label for="plan-goal">Goal</label>
+      <input id="plan-goal" type="text" placeholder="Implement CSV export for the report list with new behavior and tests" autocomplete="off">
+      <label for="plan-criteria">Done criteria (one per line)</label>
+      <textarea id="plan-criteria" placeholder="CSV export matches the documented columns&#10;report list still loads"></textarea>
+      <label for="plan-constraints">Constraints (one per line)</label>
+      <textarea id="plan-constraints" placeholder="local-only&#10;no cloud credentials"></textarea>
+      <label for="plan-playbook">Playbook override (optional)</label>
+      <input id="plan-playbook" type="text" placeholder="feature" autocomplete="off">
+      <div class="row">
+        <button type="button" class="action" id="btn-plan">Build plan</button>
+      </div>
+      <div id="plan-decision" class="decision" aria-live="polite">IDLE</div>
+      <div id="plan-summary" class="summary" aria-live="polite"></div>
+      <pre id="plan-output">No plan generated yet.</pre>
+    </div>
+  </section>
+
+  <section id="panel-verify" class="panel" aria-labelledby="heading-verify">
+    <div class="card">
+      <h2 id="heading-verify">Verify completion</h2>
+      <p class="help">Submit a completion packet. PASS requires complete zero-exit evidence for every criterion; gated playbooks also require explicit approval.</p>
+      <div class="row">
+        <button type="button" class="action secondary" id="btn-load-verified">Load verified example</button>
+        <button type="button" class="action secondary" id="btn-load-unverified">Load unverified example</button>
+      </div>
+      <label for="verify-request">Completion request JSON</label>
+      <textarea id="verify-request" spellcheck="false" placeholder="Choose an example or paste a request JSON object"></textarea>
+      <div class="row">
+        <button type="button" class="action" id="btn-verify">Verify completion</button>
+      </div>
+      <div id="verify-decision" class="decision" aria-live="polite">IDLE</div>
+      <div id="verify-summary" class="summary" aria-live="polite"></div>
+      <pre id="verify-output">No verification submitted yet.</pre>
+    </div>
+  </section>
+
+  <section id="panel-regression" class="panel" aria-labelledby="heading-regression">
+    <div class="card">
+      <h2 id="heading-regression">Regression comparison</h2>
+      <p class="help">Generate real baseline, faulted, and reverted run exports, then compare them. Faulted must exit 1; reverted must exit 0.</p>
+      <div class="row">
+        <button type="button" class="action" id="btn-regression">Run regression comparison</button>
+      </div>
+      <div id="regression-summary" class="summary" aria-live="polite"></div>
+      <pre id="regression-output">No regression run yet.</pre>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const tabs = Array.from(document.querySelectorAll('nav button[data-tab]'));
+  const panels = Array.from(document.querySelectorAll('section.panel'));
+
+  function showTab(name) {
+    tabs.forEach((tab) => tab.classList.toggle('active', tab.dataset.tab === name));
+    panels.forEach((panel) => panel.classList.toggle('active', panel.id === 'panel-' + name));
+  }
+  tabs.forEach((tab) => tab.addEventListener('click', () => showTab(tab.dataset.tab)));
+
+  function setDecision(el, value) {
+    el.textContent = value || 'UNKNOWN';
+    el.className = 'decision ' + (value || '');
+  }
+
+  function lines(text) {
+    return text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  }
+
+  async function api(path, body) {
+    const options = body === undefined
+      ? { method: 'GET', headers: { Accept: 'application/json' } }
+      : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) };
+    const response = await fetch(path, options);
+    const text = await response.text();
+    let data;
+    try { data = JSON.parse(text); } catch { data = { error: text }; }
+    if (!response.ok) throw new Error(data.error || ('HTTP ' + response.status));
+    return data;
+  }
+
+  async function withButton(button, action) {
+    const old = button.textContent;
+    button.disabled = true;
+    try { await action(); }
+    catch (error) { alert(error.message); }
+    finally { button.disabled = false; button.textContent = old; }
+  }
+
+  function pretty(value) { return JSON.stringify(value, null, 2); }
+
+  async function refreshHealth() {
+    const status = $('service-status');
+    try {
+      const health = await api('/health');
+      status.textContent = 'service: ' + health.status;
+      status.classList.add('ok');
+    } catch (error) {
+      status.textContent = 'service: unavailable';
+    }
+  }
+  refreshHealth();
+
+  $('btn-catalog').addEventListener('click', () => withButton($('btn-catalog'), async () => {
+    $('catalog-output').textContent = 'Running catalog…';
+    const result = await api('/api/catalog', {});
+    const cards = $('catalog-cards');
+    cards.innerHTML = '';
+    const catalog = result.output && result.output.data ? result.output.data.catalog : null;
+    if (catalog) {
+      const mappings = [
+        ['principles', catalog.counts.principles],
+        ['playbooks', catalog.counts.playbooks],
+        ['skills', catalog.counts.skills],
+        ['subagents', catalog.counts.subagents]
+      ];
+      mappings.forEach(([label, value]) => {
+        const metric = document.createElement('div');
+        metric.className = 'metric';
+        const span = document.createElement('span');
+        span.textContent = label;
+        const strong = document.createElement('strong');
+        strong.textContent = String(value);
+        metric.append(span, strong);
+        cards.appendChild(metric);
+      });
+    }
+    $('catalog-output').textContent = pretty(result.output || result);
+  }));
+
+  $('btn-probe').addEventListener('click', () => withButton($('btn-probe'), async () => {
+    $('probe-status').textContent = 'Running target probe…';
+    $('probe-status').className = 'status-line';
+    $('probe-output').textContent = 'Running target probe…';
+    const result = await api('/api/probe', {});
+    const combined = [result.stdout, result.stderr].filter(Boolean).join('\n').trim();
+    $('probe-output').textContent = combined || pretty(result);
+    const match = combined.match(/target probe:\s*(\d+)\/(\d+) checks passed/);
+    $('probe-status').textContent = match ? `probe ${match[1]}/${match[2]} checks passed` : `probe exit ${result.exit_code}`;
+    $('probe-status').className = 'status-line ' + (result.exit_code === 0 ? 'good' : 'bad');
+  }));
+
+  $('btn-plan').addEventListener('click', () => withButton($('btn-plan'), async () => {
+    const payload = {
+      goal: $('plan-goal').value,
+      done_criteria: lines($('plan-criteria').value),
+      constraints: lines($('plan-constraints').value)
+    };
+    const override = $('plan-playbook').value.trim();
+    if (override) payload.playbook = override;
+    setDecision($('plan-decision'), 'RUNNING');
+    $('plan-output').textContent = 'Building plan…';
+    const result = await api('/api/plan', payload);
+    const output = result.output || {};
+    setDecision($('plan-decision'), output.decision || ('EXIT ' + result.exit_code));
+    $('plan-summary').textContent = output.answer || '';
+    $('plan-output').textContent = pretty(output || result);
+  }));
+
+  async function loadExample(name) {
+    const result = await api('/api/examples/' + encodeURIComponent(name));
+    $('verify-request').value = pretty(result.request);
+    setDecision($('verify-decision'), 'IDLE');
+    $('verify-summary').textContent = 'Loaded ' + name;
+    $('verify-output').textContent = 'Ready to verify ' + name;
+  }
+  $('btn-load-verified').addEventListener('click', () => withButton($('btn-load-verified'), () => loadExample('verified_completion.json')));
+  $('btn-load-unverified').addEventListener('click', () => withButton($('btn-load-unverified'), () => loadExample('unverified_completion.json')));
+
+  $('btn-verify').addEventListener('click', () => withButton($('btn-verify'), async () => {
+    let payload;
+    try { payload = JSON.parse($('verify-request').value); }
+    catch (error) { throw new Error('Completion request is not valid JSON: ' + error.message); }
+    setDecision($('verify-decision'), 'RUNNING');
+    $('verify-output').textContent = 'Verifying completion…';
+    const result = await api('/api/verify', payload);
+    const output = result.output || {};
+    setDecision($('verify-decision'), output.decision || ('EXIT ' + result.exit_code));
+    $('verify-summary').textContent = output.answer || '';
+    $('verify-output').textContent = pretty(output || result);
+  }));
+
+  $('btn-regression').addEventListener('click', () => withButton($('btn-regression'), async () => {
+    $('regression-summary').textContent = 'Running regression exports and comparisons…';
+    $('regression-output').textContent = 'Running regression comparison…';
+    const result = await api('/api/regression', {});
+    const faultedPass = result.faulted_regression === true;
+    const revertedPass = result.reverted_clean === true;
+    $('regression-summary').textContent = `faulted regression detected: ${faultedPass ? 'YES' : 'NO'} · reverted clean: ${revertedPass ? 'YES' : 'NO'}`;
+    $('regression-summary').style.color = (faultedPass && revertedPass) ? 'var(--pass)' : 'var(--block)';
+    $('regression-output').textContent = pretty(result);
+  }));
+})();
+</script>
+</body>
+</html>

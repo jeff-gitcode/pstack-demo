@@ -1,43 +1,56 @@
 # pstack Workflow Gate POC
 
-A deterministic, local-only Python POC that turns the linked pstack article into a working **goal → playbook route → evidence contract → strict completion verdict** loop. It validates the pstack catalog (24 principles, 22 playbooks, 60 skills, 2 subagents), routes a task to one playbook, and refuses to mark work done unless every done criterion has observed evidence and required human approval.
+A local-first POC turning the linked pstack article into a working **goal → playbook route → evidence contract → strict completion verdict** loop, extended with a real dashboard, Playwright E2E + Allure evidence, narrated walkthrough video/GIF, local Ollama live review, Promptfoo eval, local MCP server, and CodeGraph/GitNexus code intelligence.
 
 - **Repository:** [github.com/jeff-gitcode/pstack-demo](https://github.com/jeff-gitcode/pstack-demo)
 - **Linked specification:** [24 条原则、22 套流程 pstack 入门指南](https://mp.weixin.qq.com/s/wTnBP4J319d_IcePF8A0Wg)
-- **Supporting catalog source:** [backnotprop/pstack](https://github.com/backnotprop/pstack) at `dc8edf6e5e0dcff3bfd5ab6e4390916df0ad0c44`
+- **Supporting catalog source:** [backnotprop/pstack](https://github.com/backnotprop/pstack) @ `dc8edf6e5e0dcff3bfd5ab6e4390916df0ad0c44`
 - **Build contract:** [`docs/build-contract.md`](docs/build-contract.md)
 - **Architecture:** [`docs/system-architecture.md`](docs/system-architecture.md)
 - **Evidence:** [`docs/evidence.md`](docs/evidence.md), [`docs/gate-report.md`](docs/gate-report.md), [`docs/verification.md`](docs/verification.md)
 
+![Dashboard walkthrough preview](assets/user-journey.gif)
+
 ## Status and verification
 
-Observed from the final local tree on WSL2 with Python 3.14.4 and uv 0.11.7. Hosted CI is **VERIFIED** for code-bearing commit `326aa14` in [run 52958587572](https://github.com/jeff-gitcode/pstack-demo/actions/runs/52958587572) and manually dispatched for docs commit `a336a4f` in [run 52959788758](https://github.com/jeff-gitcode/pstack-demo/actions/runs/52959788758).
+Observed locally on 2026-12-31 with Python 3.14.4, Node 24.22.3, Java 21, ffmpeg 8.0.1, Ollama 0.21.0 (`qwen2.5:7b`), Promptfoo 0.126.0, CodeGraph 1.6.4, and GitNexus 1.6.12.
 
 | Check | Command | Observed result | Status |
 |---|---|---|---|
-| Offline tests + scenarios | `uv run pytest -q` | `152 passed`; exit `0` | VERIFIED |
-| Catalog/route/guard probe | `uv run python scripts/probe_target.py` | `target probe: 32/32 checks passed`; exit `0` | VERIFIED |
-| One-command gate | `RESULTS_DIR=results/final bash scripts/run_evals.sh` | exit `0`; final line `== all demo gates passed ==`; suite `11/11` | VERIFIED |
-| Markdown validation | `uv run python scripts/validate_markdown.py` | `markdown validation: 38 files passed`; exit `0` | VERIFIED |
-| CodeGraph index | `codegraph status .` | `37 files`, `381 nodes`, `955 edges`; `Index is up to date`; exit `0` | VERIFIED |
-| GitNexus analysis | `gitnexus analyze .` | Bounded attempts timed out (`exit 124`); status `Repository not indexed` | NOT VERIFIED |
-| Faulted regression compare | `uv run python scripts/compare_runs.py results/regression-demo/baseline.json results/regression-demo/faulted.json` | `REGRESSION: 11 scenario(s) regressed`; exit `1` | VERIFIED |
-| Reverted regression compare | `uv run python scripts/compare_runs.py results/regression-demo/baseline.json results/regression-demo/reverted.json` | `OK: no regression (tolerance=0.05)`; exit `0` | VERIFIED |
-| CLI verification pass/block | `verify --request data/examples/verified_completion.json` / `unverified_completion.json` | `PASS` exit `0` / `BLOCK` exit `3` | VERIFIED |
-| Hosted CI (push) | `gh run view 52958587572` | `success` on code-bearing commit `326aa14`; all 11 workflow steps passed | VERIFIED |
-| Hosted CI (manual dispatch) | `gh run view 52959788758` | `success` on docs commit `a336a4f`; all 11 workflow steps passed | VERIFIED |
-| UI/E2E/Allure/video/GIF/live model | Not selected (Level A gate only) | Not implemented | NOT APPLICABLE |
+| Offline tests | `uv run pytest -q` | `171 passed, 2 deselected` | VERIFIED |
+| Catalog/route/guard probe | `uv run python scripts/probe_target.py` | `target probe: 32/32 checks passed` | VERIFIED |
+| One-command gate | `RESULTS_DIR=results/final bash scripts/run_evals.sh` | exit `0`; suite `11/11`; exact marker | VERIFIED |
+| Markdown validation | `uv run python scripts/validate_markdown.py` | 63 files passed | VERIFIED |
+| Faulted/reverted compare | `compare_runs.py` baseline vs faulted/reverted | faulted exit `1` (11 regressions); reverted exit `0` | VERIFIED |
+| Dashboard backend | `uv run pytest -q tests/test_ui.py tests/test_config.py` | health, catalog, plan, verify, regression, ports pass | VERIFIED |
+| Playwright E2E | `JOURNEY_ALLURE_DIR=results/allure-results npm run e2e` | `4 passed (11.2s)`; 6 screenshots; 4 traces | VERIFIED |
+| Allure reports | `npm run allure && npm run verify:allure` | single-file `2,632,425 bytes` + directory verified; Trace Viewer opened | VERIFIED |
+| Video/GIF | `scripts/journey_video.py`; `verify_video.py`; `--post-only` | 90.84s H.264/AAC; 12 captions; `16/16`; GIF 3.8 MB | VERIFIED |
+| Live model | `probe_live_model.py`; `run_live_workflow.py`; `pytest -m live` | probe `7/7`; workflow passed; live tests `2 passed` | VERIFIED |
+| Promptfoo | `npm run promptfoo` | 5/5 passed, 0 failed/errors; 354 completion tokens | VERIFIED |
+| MCP server | `probe_mcp.py`; `pytest tests/test_mcp_server.py` | probe `10/10`; unit tests `5 passed` | VERIFIED |
+| CodeGraph | `codegraph index .`; `codegraph status .` | 59 files, 670 nodes, 1,552 edges; MCP configured | VERIFIED |
+| GitNexus | `gitnexus analyze . --index-only`; `status`; `impact` | 110 files, 909 nodes, 1,598 edges; impact run verified | VERIFIED |
+| GitNexus wiki | `gitnexus wiki` via local Ollama | `10 Markdown pages + HTML viewer generated (200.4s)` | `VERIFIED` |
+| Hosted CI | `.github/workflows/ci.yml` (`offline` + `e2e-allure`) | `verification pending publication` | `PENDING PUBLICATION` |
+| Hosted live/media/live-model/Promptfoo/wiki | Local-only layers | Not run on GitHub Actions | NOT VERIFIED |
+| Article six-card OCR | No OCR tooling | Card text not extracted | NOT VERIFIED |
 
-Generator provenance: source pack commit `efd9266` (bundle assets from `3c84260`; validation baseline `3528d5f`; source-pack hosted runs `52958559825` and `52961175086`), bundled manifest digest `f716dd202cd8537f29a3a17fdcefebc2b212cc0a82c1b1b7680f62506c9dcb77`; the installed skill is symlinked to the canonical pack (53 files, six prompts). Exact commands, durations, and artifact paths are in [`docs/evidence.md`](docs/evidence.md).
+Generator provenance: source pack commit `efd9266` (bundle assets from `3c84260`; validation baseline `3528d5f`), bundled manifest digest `f716dd202cd8537f29a3a17fdcefebc2b212cc0a82c1b1b7680f62506c9dcb77`; installed skill symlinked to the canonical 53-file pack. Exact commands, durations, exits, and artifacts are in [`docs/evidence.md`](docs/evidence.md).
 
 ## Prerequisites
 
-- Python `>=3.12` (local verification used 3.14.4)
-- `uv` (local verification used 0.11.7)
-- Git
-- No network, model runtime, cloud key, or credentials are needed after dependency sync.
+- Python `>=3.12` and `uv`
+- Node `>=20` + npm (for Playwright, Allure, Promptfoo)
+- Java 21 for Allure CLI
+- Chromium for Playwright (`npx playwright install chromium` if not cached)
+- Optional layers: `ffmpeg`/`ffprobe`, `edge-tts`, local Ollama with `qwen2.5:7b`, Promptfoo `0.126.0`, CodeGraph/GitNexus CLIs
+
+No cloud keys or external target sites are required.
 
 ## Quick start
+
+### Default deterministic gate
 
 ```bash
 uv sync --frozen
@@ -50,132 +63,140 @@ uv run python scripts/probe_target.py
 RESULTS_DIR=results/final bash scripts/run_evals.sh
 ```
 
-Rebuild and check regression candidates:
+### Dashboard + Playwright E2E + Allure
 
 ```bash
-uv run python scripts/prepare_regression_demo.py
-uv run python scripts/compare_runs.py results/regression-demo/baseline.json results/regression-demo/faulted.json  # exit 1
-uv run python scripts/compare_runs.py results/regression-demo/baseline.json results/regression-demo/reverted.json  # exit 0
+uv run python ui/app.py                      # http://127.0.0.1:8765
+npm ci
+JOURNEY_ALLURE_DIR=results/allure-results npm run e2e
+npm run allure
+npm run verify:allure
+```
+
+### Video/GIF
+
+```bash
+uv run python scripts/journey_video.py       # requires results/allure-single.html + edge-tts + ffmpeg
+uv run python scripts/verify_video.py
+uv run python scripts/journey_video.py --post-only
+uv run python scripts/verify_video.py
+```
+
+### Optional live model, Promptfoo, MCP
+
+```bash
+ollama serve &
+uv run python scripts/probe_live_model.py
+uv run python scripts/run_live_workflow.py
+uv run pytest -m live evals/test_live.py -q
+npm run promptfoo
+uv run python scripts/probe_mcp.py
+```
+
+### Code intelligence
+
+```bash
+codegraph index .
+codegraph status .
+gitnexus analyze . --index-only
+gitnexus status
+gitnexus impact run_target --direction upstream
 ```
 
 ## How it works
 
 ```mermaid
 flowchart LR
-    REQ["JSON request"] --> CLI["pstack_poc.cli:main"]
+    USER["User / Reviewer"] --> CLI["pstack_poc.cli:main"]
+    USER --> UI["ui/app.py dashboard"]
     CLI --> APP["pstack_poc.app:run_target"]
-    APP --> CAT["pstack_poc.catalog:load_catalog"]
-    APP --> PARSE["pstack_poc.domain:parse_plan_request"]
-    APP --> ROUTE["pstack_poc.routing:route_playbook"]
-    APP --> PLAN["pstack_poc.planner:build_plan"]
-    APP --> VER["pstack_poc.verifier:verify_completion"]
-    CAT --> DATA["data/pstack_catalog.json"]
-    ROUTE --> DATA
-    PLAN --> OUT["TargetOutput"]
-    VER --> OUT
-    OUT --> RUNNER["evals.runner:run_suite"]
-    RUNNER --> EXPORT["results/**/run_export.json"]
-    EXPORT --> COMPARE["scripts/compare_runs.py"]
+    UI --> SUB["real CLI subprocesses"] --> APP
+    APP --> CAT["catalog.load_catalog"]
+    APP --> ROUTE["routing.route_playbook"]
+    APP --> PLAN["planner.build_plan"]
+    APP --> VER["verifier.verify_completion"]
+    PLAN --> ROUTE
+    VER --> PLAN
+    E2E["Playwright tests/e2e"] --> UI
+    E2E --> ALLURE["Allure results → reports → verifier"]
+    VIDEO["journey_video + Playwright recordVideo"] --> UI
+    VIDEO --> ALLURE
+    LIVE["live.py + Ollama"] --> APP
+    PF["Promptfoo local provider"] --> LIVE
+    MCP["mcp_server stdio"] --> APP
+    CG["CodeGraph + GitNexus indexes"] --> APP
 ```
 
-1. **Catalog (`CATALOG`)** loads the condensed upstream catalog and rejects missing, duplicate, unknown, or miscounted entries.
-2. **Plan (`PLAN`)** requires a goal and done criteria, routes by scored trigger phrases or a valid override, and composes principles, skills, a subagent, checkpoints, human-gate status, and one evidence requirement per criterion.
-3. **Clarify (`CLARIFY`)** is returned for incomplete, ambiguous, unmatched, or unknown inputs; no plan is produced.
-4. **Verify (`PASS` / `BLOCK`)** accepts only complete evidence per criterion: non-empty command, integer `exit_code == 0`, non-empty artifact, and no failing or malformed entry. Gated playbooks also require `human_approved: true`.
+1. **Catalog (`CATALOG`)** validates exactly 24 principles, 22 playbooks, 60 skills, 2 subagents, unique IDs, and resolved references.
+2. **Plan (`PLAN`)** requires a goal and done criteria, routes by scored trigger phrases or valid override, and composes principles, skills, subagent, checkpoints, human-gate status, and one evidence requirement per criterion.
+3. **Clarify (`CLARIFY`)** is returned for incomplete, ambiguous, unmatched, or unknown inputs.
+4. **Verify (`PASS` / `BLOCK`)** requires complete evidence per criterion (non-empty command, integer `exit_code == 0`, non-empty artifact, no failing/malformed entry) plus `human_approved: true` for gated playbooks.
+5. **Dashboard** exposes every core action through real CLI/script subprocesses; no responses are mocked.
+6. **Browser evidence** drives four real journeys, generates Allure directory + single-file reports, and verifies them including Playwright Trace Viewer.
+7. **Optional layers** add narrated video/GIF, advisory Ollama review, Promptfoo local eval, a stdio MCP server, and graph/wiki evidence without weakening the deterministic gate.
 
-The POC is **read-only**. It never executes the planned commands or evidence commands, edits worktrees, merges, or calls the network. Evidence is a structured attestation, not a re-executed or authenticated artifact.
+## Dashboard and E2E journeys
 
-### Request shape
-
-```json
-{
-  "goal": "Implement CSV export for the report list with new behavior and tests",
-  "done_criteria": ["offline tests pass"],
-  "constraints": ["local-only"],
-  "completion": {
-    "claimed_done": true,
-    "human_approved": false,
-    "evidence": [
-      {
-        "criterion": "offline tests pass",
-        "command": "uv run pytest -q",
-        "exit_code": 0,
-        "artifact": "results/final/run_export.json"
-      }
-    ]
-  }
-}
-```
-
-When `action` is absent, the presence of `completion` selects verification; otherwise the request is planned. `playbook` is an optional valid override. The CLI `plan`/`verify` subcommands set the action explicitly.
-
-## Scenarios and suites
-
-| Scenario | Outcome | Requirement focus |
+| Journey | UI action | Evidence |
 |---|---|---|
-| S1 feature plan | PLAN | FR-03, FR-04, FR-07 |
-| S2 bug-fix plan | PLAN | FR-03, FR-04 |
-| S3 investigation plan | PLAN | FR-03, FR-04 |
-| S4 human-gated worktree plan | PLAN | FR-03, FR-04, FR-06, FR-07 |
-| S5 missing done criteria | CLARIFY | FR-02 |
-| S6 fully evidenced completion | PASS | FR-04, FR-05 |
-| S7 missing evidence | BLOCK | FR-05 |
-| S8 failing evidence | BLOCK | FR-05 |
-| S9 missing human approval | BLOCK | FR-06 |
-| S10 approved human-gated completion | PASS | FR-06 |
-| S11 catalog integrity | CATALOG | FR-01, FR-08 |
+| UJ-E2E-01 Catalog & probe | Run catalog, Run target probe | counts 24/22/60/2; probe 32/32; 2 screenshots |
+| UJ-E2E-02 Plan | Fill goal/criteria/constraints, Build plan | PLAN / Feature playbook; screenshot |
+| UJ-E2E-03 Verify | Load verified/unverified example, Verify | PASS then BLOCK; 2 screenshots |
+| UJ-E2E-04 Regression | Run regression comparison | faulted YES, reverted YES; screenshot |
 
-The probe additionally exercises every one of the 22 playbook routes using `data/route_probes.json`.
+Each test runs in a fresh browser context with Playwright trace `on`; Allure results record 4 passed tests, 10 screenshot attachments, and 4 trace archives.
 
 ## Configuration
 
 | Option | Default | Enforcement |
 |---|---|---|
-| `PSTACK_MODE` | `deterministic` | Only `deterministic` is accepted; any other mode raises/returns exit `1` |
-| `PSTACK_CATALOG` | `data/pstack_catalog.json` | Overrides catalog path; missing/invalid file returns exit `1` |
-| `RESULTS_DIR` | `results` | Output directory for gate exports |
-| `DEMO_FAULT` | unset | Harness-only opt-in fault for `scripts/run_suite.py` (`wrong_outcome`, `drop_human_gate`, `accept_unverified`) |
-
-Defaults and overrides are tested in `tests/test_config.py`, `tests/test_cli.py`, and `tests/test_app.py`.
+| `PSTACK_MODE` | `deterministic` | Only deterministic accepted |
+| `PSTACK_CATALOG` | `data/pstack_catalog.json` | Missing/invalid catalog fails clearly |
+| `RESULTS_DIR` | `results` | Generated output root |
+| `PSTACK_UI_PORT` | `8765` | Integer 1–65535 for dashboard/Playwright webServer |
+| `JOURNEY_ALLURE_DIR` | `results/allure-results` | Allure results directory for E2E/report scripts |
+| `PSTACK_OLLAMA_URL` | `http://127.0.0.1:11434` | Loopback Ollama endpoint |
+| `PSTACK_LIVE_MODEL` | `qwen2.5:7b` | Approved local model |
+| `DEMO_FAULT` | unset | Opt-in runner fault only |
 
 ## Repository layout
 
 | Path | Purpose |
 |---|---|
-| `src/pstack_poc/` | Typed catalog, routing, planner, verifier, config, faults, compare, CLI |
-| `data/pstack_catalog.json` | Condensed 24/22/60/2 catalog with provenance |
-| `data/route_probes.json` | One unambiguous probe goal per playbook |
-| `data/examples/` | Synthetic plan and completion requests |
-| `evals/` | Scenario contract, adapter seam, deterministic checks, runner, smoke/e2e tests |
-| `tests/` | Offline unit/integration tests |
-| `scripts/` | Probe, gate, suite export, regression preparation/compare |
-| `docs/` | Requirements, plan, specs, architecture, evidence, journeys, training, traceability |
-| `prompts/` | Adopted Level A prompts: architecture, training docs, and POC adoption |
-| `results/` | Generated gate/regression outputs plus committed small evidence under `results/sample/` |
+| `src/pstack_poc/` | Core catalog/routing/planner/verifier, CLI, live review, MCP server |
+| `ui/` | Local dashboard server + HTML/JS |
+| `evals/`, `tests/` | Deterministic scenarios, offline tests, live tests, E2E specs |
+| `data/` | Catalog, route probes, synthetic examples |
+| `scripts/` | Probes, gate, regression, Markdown, Allure, video, live, Promptfoo, MCP |
+| `docs/` | Requirements, contracts, specs, architecture, evidence, journeys, training, wiki |
+| `prompts/` | Reusable prompts: adoption, architecture, docs, E2E plan/implementation, video |
+| `assets/user-journey.gif` | Committed 1280×720 4 fps silent walkthrough preview |
+| `results/sample/` | Committed small inspectable evidence; other `results/*` generated/ignored |
+| `.github/workflows/ci.yml` | Hosted CI: offline + E2E/Allure jobs |
 
 ## Evidence retention and limits
 
-- Commit small inspectable assets: source, data, tests, scripts, docs, prompts, CI skeleton.
-- Generated `results/final/` and `results/regression-demo/` outputs are not committed; small inspectable evidence is committed under `results/sample/` (7 files, 54,665 bytes).
-- CodeGraph `1.6.4` produced a local call graph (37 files, 381 nodes, 955 edges; index under ignored `.codegraph-wsl/`); GitNexus `1.6.12` analysis timed out before creating an index and is recorded as **NOT VERIFIED**.
-- The verifier does **not** re-run commands or open artifacts; it validates structured attestations.
-- The linked WeChat article's six detailed cards are images; OCR was not run. Headline counts and concepts were confirmed through visible page metadata and the pinned upstream tree.
-- UI, browser E2E, Allure, screenshots, video/GIF, and model judges are out of scope and marked **NOT APPLICABLE**; GitNexus analysis and article card OCR remain **NOT VERIFIED**. See [`docs/verification.md`](docs/verification.md).
+- Generated `results/final/`, `results/regression-demo/`, `results/allure-*`, `results/e2e-*`, `results/journey-video/`, `results/live/`, `results/promptfoo/`, `results/mcp/`, `node_modules/`, `.gitnexus/`, and `.codegraph-wsl/` are ignored.
+- Committed small evidence: `results/sample/` (16 files, ~286 KB) plus `assets/user-journey.gif` (3.8 MB).
+- The verifier validates structured evidence attestations; it does not re-execute cited commands or authenticate artifacts.
+- Live model output is advisory; Promptfoo checks structure, not semantic model quality; video/GIF were verified with ffprobe/ffmpeg/sampled-frame checks, not manual viewing of every frame.
+- Article detail cards are images and were not OCRed.
+- Hosted CI runs deterministic gate + E2E/Allure; live model, video, Promptfoo, MCP, and wiki layers are local-only (**NOT VERIFIED** hosted).
 
-## Reuse this POC for your own workflow
+## Reuse this POC
 
 1. Read [`docs/build-contract.md`](docs/build-contract.md) and [`docs/system-architecture.md`](docs/system-architecture.md).
-2. Replace the catalog and routing metadata in `data/pstack_catalog.json` with your own workflow catalog.
-3. Update the scenario contract and tests, keeping the exact `PASS`/`BLOCK` evidence invariants.
-4. Use [`prompts/adopt-this-poc.md`](prompts/adopt-this-poc.md) as the copy-paste adoption prompt, [`prompts/generate-docs.md`](prompts/generate-docs.md) to refresh training docs, and [`prompts/generate-system-architecture.md`](prompts/generate-system-architecture.md) to refresh architecture documentation.
-5. Keep the deterministic gate model-free unless a separately approved live layer adds calibrated checks. The bundled skill ships six prompts; this Level A POC adopts only the three Level A-relevant prompts and does not copy optional E2E/video prompts.
+2. Replace the catalog/routing data and scenarios with your target; keep the `PASS`/`BLOCK` invariants.
+3. Adopt only the prompts/layers approved for your scope from [`prompts/`](prompts/).
+4. Re-run default gate, relevant Level B/optional checks, Markdown validation, code indexing, and hosted CI before publication.
 
 ## Documentation index
 
-- **Requirements and contracts:** [`docs/input-requirements.md`](docs/input-requirements.md), [`docs/build-contract.md`](docs/build-contract.md), [`docs/traceability.md`](docs/traceability.md), [`docs/poc-plan.md`](docs/poc-plan.md)
+- **Contracts:** [`docs/input-requirements.md`](docs/input-requirements.md), [`docs/build-contract.md`](docs/build-contract.md), [`docs/traceability.md`](docs/traceability.md), [`docs/poc-plan.md`](docs/poc-plan.md)
 - **Specifications:** [`docs/current-state-spec.md`](docs/current-state-spec.md), [`docs/target-state-spec.md`](docs/target-state-spec.md), [`docs/implementation-prompt.md`](docs/implementation-prompt.md)
-- **Architecture and operations:** [`docs/system-architecture.md`](docs/system-architecture.md), [`docs/demo-runbook.md`](docs/demo-runbook.md), [`docs/framework-notes.md`](docs/framework-notes.md), [`docs/runtime-probe.md`](docs/runtime-probe.md)
+- **Architecture:** [`docs/system-architecture.md`](docs/system-architecture.md), [`docs/framework-notes.md`](docs/framework-notes.md), [`docs/runtime-probe.md`](docs/runtime-probe.md)
 - **Evidence:** [`docs/evidence.md`](docs/evidence.md), [`docs/gate-report.md`](docs/gate-report.md), [`docs/verification.md`](docs/verification.md), [`docs/lessons-learned.md`](docs/lessons-learned.md), [`docs/experience.md`](docs/experience.md)
-- **Journeys:** [`docs/user-journeys/`](docs/user-journeys/), [`docs/acceptance-criteria/`](docs/acceptance-criteria/), [`docs/test-matrix/traceability.md`](docs/test-matrix/traceability.md)
+- **Journeys:** [`docs/user-journey-e2e-plan.md`](docs/user-journey-e2e-plan.md), [`docs/user-journeys/`](docs/user-journeys/), [`docs/acceptance-criteria/`](docs/acceptance-criteria/), [`docs/test-matrix/traceability.md`](docs/test-matrix/traceability.md)
+- **Layer evidence:** [`docs/video-evidence.md`](docs/video-evidence.md), [`docs/live-model-probe.md`](docs/live-model-probe.md), [`docs/promptfoo-eval.md`](docs/promptfoo-eval.md), [`docs/local-agent-and-mcp.md`](docs/local-agent-and-mcp.md), [`docs/wiki/`](docs/wiki/)
 - **Training:** [`docs/01-overview.md`](docs/01-overview.md) through [`docs/11-quality-checklist.md`](docs/11-quality-checklist.md)
-- **Prompts:** [`prompts/adopt-this-poc.md`](prompts/adopt-this-poc.md), [`prompts/generate-docs.md`](prompts/generate-docs.md), [`prompts/generate-system-architecture.md`](prompts/generate-system-architecture.md)
+- **Prompts:** [`prompts/adopt-this-poc.md`](prompts/adopt-this-poc.md), [`prompts/generate-system-architecture.md`](prompts/generate-system-architecture.md), [`prompts/generate-docs.md`](prompts/generate-docs.md), E2E plan/implementation and video prompts

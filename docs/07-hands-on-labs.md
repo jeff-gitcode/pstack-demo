@@ -1,31 +1,31 @@
 # 07 — Hands-On Labs
 
-## Lab 1 — Trace a request end to end
+## Lab 1 — Default gate and CLI
 
-1. Run `uv run python -m pstack_poc plan --request data/examples/feature_plan.json`.
-2. Identify `playbook.matched_triggers`, `principles`, `skills`, and `steps`.
-3. Confirm `verification_contract.criteria` has one item per done criterion and `side_effects` is `[]`.
+1. Run `uv sync --frozen && uv run pytest -q`.
+2. Run catalog, plan, verified verify, and unverified verify; note exits `0`, `0`, `0`, `3`.
+3. Run `RESULTS_DIR=results/final bash scripts/run_evals.sh` and verify the exact final marker.
 
-## Lab 2 — Prove the completion gate blocks
+## Lab 2 — Dashboard and browser evidence
 
-1. Run `uv run python -m pstack_poc verify --request data/examples/unverified_completion.json` and note exit `3`.
-2. Copy the JSON to `/tmp`, add the missing second evidence entry with `exit_code: 0`, and rerun `verify --request /tmp/....json`.
-3. Observe `PASS`. Then change that exit code to `1` and observe `BLOCK` / `failing_evidence`.
+1. Run `uv run python ui/app.py` and open `http://127.0.0.1:8765`.
+2. Click through Catalog, Plan, Verify, Regression; observe actual CLI JSON and decisions.
+3. Run `npm run e2e`, `npm run allure`, `npm run verify:allure`; inspect `results/allure-single.html` and verification screenshots.
 
-## Lab 3 — Exercise a human gate
+## Lab 3 — Video re-render
 
-1. Plan `"Clean up disk and delete worktrees"` with one criterion.
-2. Submit complete evidence with `human_approved: false`; observe `BLOCK`.
-3. Set `human_approved: true`; observe `PASS`.
+1. Run `uv run python scripts/journey_video.py`.
+2. Run `uv run python scripts/verify_video.py`; inspect `verification.json`.
+3. Run `uv run python scripts/journey_video.py --post-only` and re-verify.
 
-## Lab 4 — Trigger clarification
+## Lab 4 — Live model guardrails
 
-1. Submit empty `done_criteria`; observe `CLARIFY`, exit `2`.
-2. Submit `"bug refactor"`; observe tie clarification.
-3. Add `"playbook": "refactor"` is invalid; use `"refactoring"` and observe `PLAN`.
+1. Start Ollama and run `uv run python scripts/probe_live_model.py`.
+2. Run `uv run python scripts/run_live_workflow.py`; confirm BLOCK for missing evidence and missing approval.
+3. Run `npm run promptfoo`; inspect 5/5 result file.
 
-## Lab 5 — Inspect regression detection
+## Lab 5 — MCP and code intelligence
 
-1. Run `uv run python scripts/prepare_regression_demo.py`.
-2. Compare baseline to faulted and confirm exit `1`.
-3. Compare baseline to reverted and confirm exit `0`.
+1. Pipe `initialize`, `tools/list`, and `tools/call` to `uv run python -m pstack_poc.mcp_server`.
+2. Run `uv run python scripts/probe_mcp.py`.
+3. Run `codegraph status .` and `gitnexus status`; inspect `docs/wiki/` and reindex after code changes.

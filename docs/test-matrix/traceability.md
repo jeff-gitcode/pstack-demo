@@ -46,3 +46,21 @@
 | Synthetic data only | Reviewed fixtures; no secrets/real PII | `docs/verification.md` |
 | Config truth | `tests/test_config.py`, `tests/test_cli.py`, `tests/test_app.py` | `docs/evidence.md` |
 | Honest scope | Level A only; hosted CI `NOT VERIFIED`; omitted layers recorded | `docs/verification.md` |
+
+## Extended Level B and optional layers
+
+| Journey / layer | Test / command | Evidence | Status |
+|---|---|---|---|
+| UJ-E2E-01 catalog + probe | `tests/e2e/dashboard.spec.ts` test 1 | `uj-e2e-01-catalog.png`, `uj-e2e-01-probe.png`, trace zip | VERIFIED |
+| UJ-E2E-02 plan | test 2 | `uj-e2e-02-plan.png`, trace zip | VERIFIED |
+| UJ-E2E-03 verify | test 3 | `uj-e2e-03-verify-pass.png`, `uj-e2e-03-verify-block.png`, trace zip | VERIFIED |
+| UJ-E2E-04 regression | test 4 | `uj-e2e-04-regression.png`, trace zip | VERIFIED |
+| Allure reports | `npm run allure`, `npm run verify:allure` | `results/allure-report/`, `results/allure-single.html`, `results/allure-verification/` | VERIFIED |
+| Video/GIF | `scripts/journey_video.py`, `verify_video.py`, `--post-only` | `results/journey-video/verification.json`, `assets/user-journey.gif` | VERIFIED |
+| Live probe/workflow | `probe_live_model.py`, `run_live_workflow.py`, `pytest -m live` | `results/sample/live-probe.json`, `live-workflow-record.json` | VERIFIED |
+| Promptfoo | `npm run promptfoo` | `results/promptfoo/eval.json`, `results/sample/promptfoo-summary.json` | VERIFIED |
+| MCP | `probe_mcp.py`, `tests/test_mcp_server.py` | `results/sample/mcp-probe.json`, 5 unit tests | VERIFIED |
+| CodeGraph | `codegraph index/status/explore` | `results/sample/codegraph-status.txt`; 59/670/1552 | VERIFIED |
+| GitNexus | `analyze --index-only`, `impact` | `results/sample/gitnexus-status.txt`, `gitnexus-impact.json`; 110/909/1598 | VERIFIED |
+| GitNexus wiki | `gitnexus wiki` with local Ollama | `docs/wiki/`, `10 Markdown pages + HTML viewer generated (200.4s)` | `VERIFIED` |
+| Hosted CI | `ci.yml` offline + e2e-allure | `verification pending publication` | `PENDING PUBLICATION` |

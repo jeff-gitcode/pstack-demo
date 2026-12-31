@@ -1,19 +1,21 @@
 # 10 — FAQ
 
-**Is this an LLM application?** No. It is a deterministic workflow router and verification gate. It implements the article's organizing contract, not model execution.
+**Is this an LLM application?** The default gate is deterministic and model-free. Optional local Ollama adds advisory plan/evidence review without changing PASS/BLOCK logic.
 
-**Why are there 60 skills but only some appear in a plan?** The catalog validates the full 60-skill upstream set. Each playbook selects the small subset relevant to its checkpoints.
+**What is Level B here?** A real local dashboard, four Playwright E2E journeys, Allure directory + single-file reports, screenshots, and Playwright traces with a verified Trace Viewer.
 
-**Why do some plans require human approval?** The POC marks `shipping`, `autopilot-full`, `autopilot-stack`, and `worktree-cleanup` as gated because those upstream paths merge, hand off, or delete state. This is an `INFERRED` mapping documented in the requirements.
+**Does `PASS` prove I ran the commands?** No. It verifies a structurally complete zero-exit evidence attestation and required approval; execution authenticity is out of scope.
 
-**Does `PASS` prove I ran the commands?** No. It proves every criterion has a structurally complete, zero-exit evidence attestation and any required approval is true. Re-execution and artifact authentication are out of scope.
+**Why is Playwright in a Python repo?** Python/uv owns the application and default gate; Node/Playwright is the dev tool for browser evidence and never enters the default `pytest` path.
 
-**Why does `exit_code: false` block instead of passing?** JSON booleans are not integers for this gate; `false` is malformed, not `0`.
+**Can live model output change the verdict?** No. `live.py` validates advisory JSON; deterministic code still decides PASS/BLOCK and human gates.
 
-**Can I override routing?** Yes, set `"playbook": "<valid-id>"`. Unknown IDs return `CLARIFY`.
+**Does Promptfoo share data?** No. It uses a local provider with `--no-cache --no-share`, telemetry disabled.
 
-**Why did my valid-sounding goal route ambiguously?** Trigger routing is lexical. The response names tied candidates; add a specific trigger phrase or override.
+**What does the MCP server expose?** `catalog`, `plan_task`, and `verify_completion` over local stdio JSON-RPC.
 
-**Can I add a UI or live model layer?** Only with an updated build contract and explicit approval. Level A stays model-free and green.
+**Why did GitNexus previously time out?** The Windows-installed GitNexus ran under WSL with an invalid ELF native module. Linux-native 1.6.12 was linked first on PATH; it now analyzes, runs impact, and generates the wiki with local Ollama.
 
-**Was hosted CI run?** No. The workflow skeleton exists; hosted execution is **NOT VERIFIED**.
+**Is the wiki model-generated?** Yes; it is generated from the GitNexus knowledge graph using local `qwen2.5:7b`, then copied to `docs/wiki/` with link/placeholder hygiene.
+
+**Can optional layers run in hosted CI?** Current hosted CI runs offline + E2E/Allure. Live model, video, Promptfoo, MCP, and wiki are local-only (`NOT VERIFIED` hosted).

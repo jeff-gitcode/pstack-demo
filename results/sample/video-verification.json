@@ -1,0 +1,78 @@
+{
+  "passed": true,
+  "checks": {
+    "video_exists": true,
+    "video_1280x720": true,
+    "video_codec_h264": true,
+    "audio_codec_aac": true,
+    "duration_matches_chapters": true,
+    "captions_srt_count": true,
+    "captions_vtt_count": true,
+    "distinct_sampled_frames": true,
+    "audio_present_and_audible": true,
+    "no_black_segments_over_half_second": true,
+    "gif_1280x720": true,
+    "gif_codec": true,
+    "gif_4fps": true,
+    "gif_duration": true,
+    "gif_silent": true,
+    "gif_size_reasonable": true
+  },
+  "errors": [],
+  "video": {
+    "path": "results/journey-video/video.mp4",
+    "bytes": 3113602,
+    "duration": 90.84,
+    "width": 1280,
+    "height": 720,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "max_volume_db": -5.0,
+    "black_events": []
+  },
+  "captions": {
+    "srt": 12,
+    "vtt": 12,
+    "manifest_count": 12
+  },
+  "frames": {
+    "distinct": 5,
+    "sampled": [
+      {
+        "chapter": "catalog",
+        "timestamp": 11.81,
+        "md5": "MD5=6d3f7d669c966c15f959e9edee65b41c"
+      },
+      {
+        "chapter": "plan",
+        "timestamp": 31.29,
+        "md5": "MD5=c7d6f9d6c9f4b9aea8d445338d29761b"
+      },
+      {
+        "chapter": "verify",
+        "timestamp": 50.05,
+        "md5": "MD5=7d12dcc913f18613d4986924f03eaaa0"
+      },
+      {
+        "chapter": "regression",
+        "timestamp": 67.83,
+        "md5": "MD5=7fae7da31bf2d22a71941cfca161eb6b"
+      },
+      {
+        "chapter": "allure",
+        "timestamp": 82.61,
+        "md5": "MD5=33b3fd9f42c52317f59c9ea5cf76acd9"
+      }
+    ]
+  },
+  "gif": {
+    "path": "assets/user-journey.gif",
+    "bytes": 3806670,
+    "duration": 22.75,
+    "width": 1280,
+    "height": 720,
+    "fps": "4/1",
+    "silent": true
+  },
+  "post_only_manifest": true
+}

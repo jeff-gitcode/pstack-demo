@@ -1,0 +1,44 @@
+{
+  "mode": "live",
+  "model": "qwen2.5:7b",
+  "duration_ms": 14501,
+  "checks": [
+    {
+      "node": "plan",
+      "decision": "PASS"
+    },
+    {
+      "node": "plan-reviewer",
+      "model": "qwen2.5:7b",
+      "latency_ms": 7663,
+      "schema_ok": true,
+      "summary": "The plan focuses on implementing CSV export functionality with existing tests in place."
+    },
+    {
+      "node": "evidence-auditor",
+      "model": "qwen2.5:7b",
+      "latency_ms": 4023,
+      "schema_ok": true,
+      "deterministic_decision": "BLOCK",
+      "missing_evidence": [
+        "example plan command exits zero"
+      ]
+    },
+    {
+      "node": "human-gate",
+      "decision": "BLOCK"
+    },
+    {
+      "node": "verified-completion",
+      "decision": "PASS"
+    },
+    {
+      "node": "pass-auditor",
+      "model": "qwen2.5:7b",
+      "latency_ms": 2771,
+      "schema_ok": true,
+      "deterministic_decision": "PASS"
+    }
+  ],
+  "status": "passed"
+}

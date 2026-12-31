@@ -1,17 +1,34 @@
 # 06 — Demo Scenarios
 
-| ID | Demo | Input summary | Expected |
-|---|---|---|---|
-| S1 | Feature plan | CSV export goal + two criteria | `PLAN` / `feature` / no gate |
-| S2 | Bug-fix plan | Scroll drift bug + repro criteria | `PLAN` / `bug-fix` |
-| S3 | Investigation plan | Read-only question | `PLAN` / `investigation` |
-| S4 | Human-gated cleanup plan | Worktree cleanup | `PLAN` / `worktree-cleanup` / gate required |
-| S5 | Missing criteria guard | Refactor with empty criteria | `CLARIFY` |
-| S6 | Complete evidence | Two criteria, two valid entries | `PASS` |
-| S7 | Missing evidence | One valid entry only | `BLOCK` / `missing_evidence` |
-| S8 | Failing evidence | Second entry has exit `1` | `BLOCK` / `failing_evidence` |
-| S9 | Missing approval | Gated playbook, evidence valid | `BLOCK` / `human_approval_missing` |
-| S10 | Approved gate | Gated playbook, `human_approved: true` | `PASS` |
-| S11 | Catalog integrity | Catalog action | `CATALOG` / 24/22/60/2 |
+## Deterministic Level A scenarios (11)
 
-Run all scenarios with `uv run python scripts/run_suite.py`. Scenario definitions are in [`evals/scenarios.py`](../evals/scenarios.py).
+| ID | Demo | Expected |
+|---|---|---|
+| S1 | Feature plan | PLAN / feature |
+| S2 | Bug-fix plan | PLAN / bug-fix |
+| S3 | Investigation plan | PLAN / investigation |
+| S4 | Worktree cleanup plan | PLAN / human gate required |
+| S5 | Missing criteria | CLARIFY |
+| S6 | Complete evidence | PASS |
+| S7 | Missing evidence | BLOCK |
+| S8 | Failing evidence | BLOCK |
+| S9 | Missing human approval | BLOCK |
+| S10 | Approved gated completion | PASS |
+| S11 | Catalog | CATALOG 24/22/60/2 |
+
+## Browser E2E scenarios (4)
+
+| ID | Journey | Expected |
+|---|---|---|
+| UJ-E2E-01 | Catalog + probe | 24/22/60/2; probe 32/32 |
+| UJ-E2E-02 | Plan form | PLAN / feature |
+| UJ-E2E-03 | Verify form | PASS then BLOCK |
+| UJ-E2E-04 | Regression | faulted YES, reverted YES |
+
+## Optional demonstrations
+
+- **Video/GIF:** 5 chapters, 90.84s MP4, 12 captions, 3.8 MB GIF.
+- **Live model:** local `qwen2.5:7b` plan-review + evidence audit, deterministic gates preserved.
+- **Promptfoo:** 5/5 local-provider plan-review cases.
+- **MCP:** initialize/tools/list/catalog/plan/verify through stdio JSON-RPC.
+- **Code intelligence:** CodeGraph 59/670/1552; GitNexus 110/909/1598 + wiki.

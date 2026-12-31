@@ -1,43 +1,46 @@
 # Gate Report
 
-Observed on 2026-12-31 from the local tree after implementation.
+Observed from the integrated Level B + optional-layer working tree on 2026-12-31.
+
+## Default Level A gate (model-free)
 
 | Gate | Criteria | Observed outcome | Status |
 |---|---|---|---|
-| Offline tests | `uv run pytest -q` exits `0` | `152 passed in 1.40s`; exit `0` | PASS |
-| Target probe | Catalog, 22 routes, guards, PASS/BLOCK, human gate, read-only checks pass | `32/32 checks passed`; exit `0` | PASS |
-| Scenario suite | All 11 scenarios pass | `11/11 passed`; export `results/final/run_export.json` | PASS |
-| Markdown validation | Relative links, tables, fences, placeholders validate | `markdown validation: 38 files passed`; exit `0` | PASS |
-| Evidence retention | Small inspectable evidence committed | `results/sample/`: 7 files, 54,665 bytes; generated outputs ignored | PASS |
-| CI workflow step parity | Explicit offline tests, probe, gate, regression steps | Authored and hosted: run `52958587572` on `326aa14` passed all 11 steps | VERIFIED |
-| CodeGraph evidence | Local index current and explore query returns call flow | 37 files, 381 nodes, 955 edges; `run_target → verify_completion → build_plan → route_playbook` | PASS |
-| GitNexus evidence | Index/impact evidence when CLI available | analyze timed out (`exit 124`), `Repository not indexed` | NOT VERIFIED |
-| One-command gate | exit `0`; final line exactly `== all demo gates passed ==` | exit `0`; exact final line observed | PASS |
-| Faulted regression | Compare exits `1` on regression | `11 scenario(s) regressed`; all `pass_to_fail`; exit `1` | PASS |
-| Reverted regression | Compare exits `0` with no regression | `OK: no regression (tolerance=0.05)`; exit `0` | PASS |
-| CLI catalog/plan/pass | Exit `0` and correct decisions | `CATALOG`, `PLAN`, `PASS`; exits `0` | PASS |
-| CLI blocked verification | Exit `3`; names gap | `BLOCK`, `missing_evidence`; exit `3` | PASS |
-| Fault-specific negative controls | Runner catches `drop_human_gate` (S4/S9/S10) and `accept_unverified` (S7/S8/S9) | Asserted and passing in `tests/test_runner.py` | PASS |
-| Config guards | Unsupported mode, missing catalog, malformed/missing request fail clearly | Tests pass; CLI returns exit `1` | PASS |
-| Hosted CI — pstack push | Run workflow and observe result | Run `52958587572` on code-bearing commit `326aa14`: `success` | PASS |
-| Hosted CI — pstack docs dispatch | Run workflow on demand and observe result | Run `52959788758` on `a336a4f`: `success`; all 11 steps passed | PASS |
-| Hosted CI — source pack | Run workflow and observe result | Runs `52958559825` on `3528d5f` and `52961175086` on `efd9266`: both `success`; `offline` + `deterministic-gate` passed; `live-smoke` skipped (manual-dispatch only) | PASS |
-| Optional UI/E2E/report/video/live layers | Only if in scope | Level A gate only; omitted with rationale in `docs/build-contract.md` | NOT APPLICABLE |
+| Offline tests | `uv run pytest -q` exits `0` | `171 passed, 2 deselected` | PASS |
+| Target probe | Catalog, 22 routes, guards | `32/32 checks passed` | PASS |
+| Scenario suite | All 11 deterministic scenarios pass | `11/11 passed` | PASS |
+| Markdown validation | Links, tables, fences, placeholders valid | 63 files passed | PASS |
+| One-command gate | exit `0`; exact final marker | exit `0`; `== all demo gates passed ==` | PASS |
+| Faulted regression | Compare exits `1` | 11 pass-to-fail regressions; exit `1` | PASS |
+| Reverted regression | Compare exits `0` | `OK: no regression (tolerance=0.05)` | PASS |
 
-## Exact gate command
+## Level B and optional layers (separate from default gate)
+
+| Layer | Command | Observed outcome | Status |
+|---|---|---|---|
+| Dashboard API | `uv run pytest -q tests/test_ui.py tests/test_config.py` | health/catalog/plan/verify/regression endpoints pass | VERIFIED |
+| Playwright E2E | `JOURNEY_ALLURE_DIR=results/allure-results npm run e2e` | `4 passed (11.2s)`; 6 screenshots; 4 traces | PASS |
+| Allure reports | `npm run allure && npm run verify:allure` | directory + single-file `2,632,425 bytes`; `file://` + HTTP verified; Trace Viewer opened; 4 passed/4 traces | PASS |
+| Video/GIF | `uv run python scripts/journey_video.py && uv run python scripts/verify_video.py` | 90.84s video; 12 captions; `16/16`; GIF 3.8 MB; `--post-only` pass | PASS |
+| Live probe/workflow | `scripts/probe_live_model.py`; `scripts/run_live_workflow.py` | probe `7/7`; workflow passed 15.47s; gates still BLOCK/PASS correctly | PASS |
+| Marker-live tests | `uv run pytest -m live evals/test_live.py -q` | `2 passed in 23.92s` | PASS |
+| Promptfoo | `npm run promptfoo` | 5/5 passed, 0 failed/errors; 29s; 354 completion tokens | PASS |
+| MCP server | `uv run python scripts/probe_mcp.py`; `pytest tests/test_mcp_server.py` | probe `10/10`; unit tests `5 passed` | PASS |
+| CodeGraph | `codegraph status .`; `codegraph explore ...` | 59 files, 670 nodes, 1,552 edges; index current | PASS |
+| GitNexus | `gitnexus status`; `gitnexus impact run_target --direction upstream` | 110 files, 909 nodes, 1,598 edges; impact LOW/3 | PASS |
+| GitNexus wiki | `gitnexus wiki ... --provider openai --model qwen2.5:7b --base-url http://127.0.0.1:11434/v1` | `10 Markdown pages + HTML viewer generated (200.4s)` | `VERIFIED` |
+| Hosted CI — integrated tree | `.github/workflows/ci.yml` (`offline` + `e2e-allure`) | `verification pending publication` | `PENDING PUBLICATION` |
+
+## Exact default gate command
 
 ```bash
 RESULTS_DIR=results/final bash scripts/run_evals.sh
 ```
 
-Final observed line:
+Final line:
 
 ```text
 == all demo gates passed ==
 ```
 
-Clean-tree rerun at commit `8779f54` observed the same decisions and exits: `152 passed in 4.00s`, probe `32/32`, suite `11/11`, Markdown `37 files passed`, gate exit `0`, exact final marker, faulted compare exit `1`, reverted compare exit `0`.
-
-Contract backfill snapshot (source pack commit `3c84260`): `uv run pytest -q` → `152 passed in 1.46s`; probe `32/32`; gate `152 passed in 1.38s`, suite `11/11`, Markdown `38 files passed`, exit `0`, exact marker, wall time `5.771 s`; faulted compare exit `1` (11 regressions), reverted exit `0`. CodeGraph and sample-evidence outcomes are in `docs/evidence.md`.
-
-Hosted push run `52958587572` succeeded on `326aa14`; manual-dispatch run `52959788758` succeeded on `a336a4f`. Detailed run output, remote state, plugin validation, and local command evidence are recorded in [`docs/evidence.md`](evidence.md). Layer-by-layer scope is in [`docs/verification.md`](verification.md).
+The default gate stays model-free/offline. E2E, Allure, video, live-model, Promptfoo, MCP, and wiki commands are separate evidence-layer entry points. Exact commands, durations, exits, and artifacts are in [`docs/evidence.md`](evidence.md); scope rationale is in [`docs/build-contract.md`](build-contract.md).

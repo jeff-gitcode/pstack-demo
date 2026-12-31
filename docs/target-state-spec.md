@@ -53,3 +53,14 @@
 - Same catalog + request + fault/mode => same decision and data ordering (run IDs/timestamps only in exported run records).
 - Unknown mode or fault raises `ValueError`; CLI maps to exit `1`.
 - Catalog integrity failure raises a domain error; CLI reports it and exits `1`.
+
+
+## Level B and optional-layer addendum
+
+- **Dashboard:** `ui/app.py` serves `ui/index.html` on `127.0.0.1:${PSTACK_UI_PORT:-8765}`; controls invoke real local CLI subprocesses and return parsed JSON/raw output.
+- **Playwright/Allure:** four fresh-context journeys (`tests/e2e/dashboard.spec.ts`) capture screenshots/traces; Allure directory and single-file reports are browser-verified including Trace Viewer.
+- **Video/GIF:** real dashboard + Allure chapters, edge-tts narration, burned captions, H.264/AAC MP4, 1280×720 4 fps GIF; `--post-only` rebuild path.
+- **Live model:** local Ollama `qwen2.5:7b` advisory plan/evidence review; deterministic gates remain authoritative; marker-live tests excluded by default.
+- **Promptfoo:** five local plan-review cases with structural JSON assertions and `--no-cache --no-share`.
+- **MCP:** local stdio server exposing `catalog`, `plan_task`, `verify_completion`.
+- **Code intelligence:** CodeGraph and GitNexus indexes/impact/wiki; MCP config install; CLI verification.

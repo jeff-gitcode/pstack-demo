@@ -1,0 +1,168 @@
+[
+  {
+    "name": "Documentation",
+    "slug": "documentation",
+    "files": [
+      "docs/01-overview.md",
+      "docs/02-prerequisites.md",
+      "docs/03-architecture.md",
+      "docs/04-installation.md",
+      "docs/05-user-guide.md",
+      "docs/06-demo-scenarios.md",
+      "docs/07-hands-on-labs.md",
+      "docs/08-verification.md",
+      "docs/09-troubleshooting.md",
+      "docs/10-faq.md",
+      "docs/11-quality-checklist.md"
+    ]
+  },
+  {
+    "name": "UserJourneys",
+    "slug": "userjourneys",
+    "files": [
+      "docs/user-journeys/UJ-001-route-and-plan.md",
+      "docs/user-journeys/UJ-002-verify-and-block.md"
+    ]
+  },
+  {
+    "name": "AcceptanceCriteria",
+    "slug": "acceptancecriteria",
+    "files": [
+      "docs/acceptance-criteria/UJ-001-route-and-plan.md",
+      "docs/acceptance-criteria/UJ-002-verify-and-block.md"
+    ]
+  },
+  {
+    "name": "Evaluations",
+    "slug": "evaluations",
+    "files": [
+      "evals/__init__.py",
+      "evals/adapter.py",
+      "evals/checks.py",
+      "evals/promptfoo/provider.mjs",
+      "evals/scenarios.py",
+      "evals/test_e2e.py",
+      "evals/test_live.py",
+      "evals/test_smoke.py"
+    ]
+  },
+  {
+    "name": "Scripts",
+    "slug": "scripts",
+    "files": [
+      "scripts/clean_e2e.mjs",
+      "scripts/compare_runs.py",
+      "scripts/generate_allure_report.mjs",
+      "scripts/journey_video.py",
+      "scripts/prepare_regression_demo.py",
+      "scripts/probe_live_model.py",
+      "scripts/probe_mcp.py",
+      "scripts/probe_target.py",
+      "scripts/record_video_chapters.mjs",
+      "scripts/run_evals.sh",
+      "scripts/run_live_workflow.py",
+      "scripts/run_promptfoo_eval.mjs",
+      "scripts/run_suite.py",
+      "scripts/validate_markdown.py",
+      "scripts/verify_allure_report.mjs",
+      "scripts/verify_video.py"
+    ]
+  },
+  {
+    "name": "PStackPOC",
+    "slug": "pstackpoc",
+    "files": [
+      "src/pstack_poc/__init__.py",
+      "src/pstack_poc/__main__.py",
+      "src/pstack_poc/app.py",
+      "src/pstack_poc/catalog.py",
+      "src/pstack_poc/cli.py",
+      "src/pstack_poc/compare.py",
+      "src/pstack_poc/config.py",
+      "src/pstack_poc/domain.py",
+      "src/pstack_poc/faults.py",
+      "src/pstack_poc/live.py",
+      "src/pstack_poc/mcp_server.py",
+      "src/pstack_poc/planner.py",
+      "src/pstack_poc/routing.py",
+      "src/pstack_poc/run_context.py",
+      "src/pstack_poc/verifier.py"
+    ]
+  },
+  {
+    "name": "Tests",
+    "slug": "tests",
+    "files": [
+      "tests/conftest.py",
+      "tests/e2e/dashboard.spec.ts",
+      "tests/test_app.py",
+      "tests/test_catalog.py",
+      "tests/test_cli.py",
+      "tests/test_compare.py",
+      "tests/test_config.py",
+      "tests/test_mcp_server.py",
+      "tests/test_planner.py",
+      "tests/test_routing.py",
+      "tests/test_runner.py",
+      "tests/test_scenarios_contract.py",
+      "tests/test_ui.py",
+      "tests/test_verifier.py"
+    ]
+  },
+  {
+    "name": "UI",
+    "slug": "ui",
+    "files": [
+      "ui/__init__.py",
+      "ui/app.py",
+      "ui/index.html"
+    ]
+  },
+  {
+    "name": "Other",
+    "slug": "other",
+    "files": [
+      "AGENTS.md",
+      "CLAUDE.md",
+      "README.md",
+      "data/examples/feature_plan.json",
+      "data/examples/unverified_completion.json",
+      "data/examples/verified_completion.json",
+      "data/pstack_catalog.json",
+      "data/route_probes.json",
+      "docs/build-contract.md",
+      "docs/current-state-spec.md",
+      "docs/demo-runbook.md",
+      "docs/evidence.md",
+      "docs/experience.md",
+      "docs/framework-notes.md",
+      "docs/gate-report.md",
+      "docs/implementation-prompt.md",
+      "docs/input-requirements.md",
+      "docs/lessons-learned.md",
+      "docs/poc-plan.md",
+      "docs/runtime-probe.md",
+      "docs/system-architecture.md",
+      "docs/target-state-spec.md",
+      "docs/traceability.md",
+      "docs/verification.md",
+      "docs/test-matrix/traceability.md",
+      "evals/promptfoo/promptfooconfig.yaml",
+      "evals/promptfoo/tests.yaml",
+      "evals/runner.py",
+      "package.json",
+      "playwright.e2e.config.ts",
+      "prompts/adopt-this-poc.md",
+      "prompts/generate-docs.md",
+      "prompts/generate-system-architecture.md",
+      "pyproject.toml",
+      "results/sample/catalog.json",
+      "results/sample/codegraph-status.txt",
+      "results/sample/feature-plan.json",
+      "results/sample/gitnexus-status.txt",
+      "results/sample/run_export.json",
+      "results/sample/verify-block.json",
+      "results/sample/verify-pass.json"
+    ]
+  }
+]

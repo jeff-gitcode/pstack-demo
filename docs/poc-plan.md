@@ -45,3 +45,17 @@ flowchart LR
 - False "done": require per-criterion evidence with command, zero exit code, artifact; any invalid/failing evidence blocks.
 - Side effects: app is pure read-only; no subprocess/network calls; `side_effects=[]`.
 - Overclaiming: docs label evidence attestations as non-re-executed and hosted CI as `NOT VERIFIED`.
+
+## Approved Level B and optional-layer add-on
+
+After the Level A baseline was completed and published, the user approved adding:
+
+- real local dashboard (`ui/app.py` + `ui/index.html`) with subprocess-backed APIs;
+- Playwright E2E journeys + Allure directory/single-file reports + Trace Viewer verification;
+- real narrated/subtitled walkthrough video/GIF with `--post-only` rebuild;
+- local Ollama live review (advisory, deterministic gates preserved);
+- Promptfoo local-provider eval with `--no-cache --no-share`;
+- local stdio MCP server and probe;
+- CodeGraph/GitNexus indexes, impact evidence, and GitNexus wiki.
+
+Exit gates: default deterministic gate remains green; E2E 4/4 + Allure verified; video 16/16 + post-only; live probe/workflow/marker-live tests; Promptfoo 5/5; MCP 10/10 + unit tests; CodeGraph/GitNexus current; wiki retained and Markdown valid; hosted CI offline + e2e-allure observed after publication.

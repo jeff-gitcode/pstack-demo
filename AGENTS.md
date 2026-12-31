@@ -1,11 +1,11 @@
 # Repository Instructions
 
-- Build and run this POC locally with Python and `uv`; no cloud services or credentials.
-- Keep the deterministic Level A gate model-free and offline.
-- Run `uv run pytest -q`, `uv run python scripts/probe_target.py`, and `RESULTS_DIR=results/final bash scripts/run_evals.sh` before claiming completion.
-- Record only observed command results. Mark unexecuted or hosted-only items `NOT VERIFIED`.
-- Keep synthetic fixtures in `data/`; never add secrets, tokens, or real personal data.
-- Generated `results/final/` and `results/regression-demo/` outputs stay local; commit only small inspectable evidence under `results/sample/`.
-- CodeGraph index (`codegraph status .` / `codegraph sync .`) lives under ignored `.codegraph-wsl/`; run it for call-path changes. GitNexus analysis is currently `NOT VERIFIED` because `gitnexus analyze` timed out without an index.
-- Source pack provenance is recorded in `docs/build-contract.md`; the installed skill links to the canonical `codeflow-demo` pack (six prompts, manifest digest recorded).
-- CI workflow must keep explicit offline-test, probe, gate, and regression steps; hosted CI is verified for code-bearing commit `326aa14` in push run `52958587572` and docs commit `a336a4f` in manual-dispatch run `52959788758`. Documentation-only commits are excluded by workflow path filters; code-bearing pushes trigger CI, and `workflow_dispatch` can run it on demand.
+- Build and run locally with Python + `uv`; no cloud keys, external targets, or real PII.
+- Keep the default deterministic gate model-free and offline: `uv run pytest -q`, `uv run python scripts/probe_target.py`, and `RESULTS_DIR=results/final bash scripts/run_evals.sh` (exact final marker `== all demo gates passed ==`).
+- Level B is separate: `npm ci`, `JOURNEY_ALLURE_DIR=results/allure-results npm run e2e`, `npm run allure`, `npm run verify:allure`. Requires Java 21 + Chromium; never move browser tests into default pytest.
+- Optional local layers: `scripts/journey_video.py` / `verify_video.py`; `probe_live_model.py` / `run_live_workflow.py` / `pytest -m live`; `npm run promptfoo`; `scripts/probe_mcp.py`; `codegraph` and `gitnexus` indexes/wiki.
+- Live Ollama output is advisory; never let it override deterministic `PASS`/`BLOCK` or human gates.
+- Commit only small inspectable evidence under `results/sample/` plus `assets/user-journey.gif`; keep generated reports/media/live/Promptfoo/MCP records, `node_modules/`, `.gitnexus/`, and `.codegraph-wsl/` ignored.
+- Run `scripts/validate_markdown.py` after doc changes. Update evidence with observed results only; mark hosted-only/unexecuted items `NOT VERIFIED`.
+- CodeGraph is indexed under `.codegraph-wsl/`; GitNexus must be the Linux-native binary first on PATH (`~/.local/bin/gitnexus`), not the Windows shim.
+- Generated GitNexus wiki is copied to `docs/wiki/` only after normalizing links/placeholders; do not broadly exclude authored docs from validation.

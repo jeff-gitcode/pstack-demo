@@ -1,0 +1,15 @@
+- description: Feature plan review preserves evidence contract
+  vars:
+    plan_json: '{"goal":"Implement CSV export for the report list with new behavior and tests","done_criteria":["CSV export matches the documented columns","report list still loads"],"playbook":{"id":"feature"},"principles":["prove-it-works"],"skills":["tdd"],"human_gate":{"required":false},"verification_contract":{"criteria":["CSV export matches the documented columns","report list still loads"]}}'
+- description: Bug-fix plan review focuses on reproduction evidence
+  vars:
+    plan_json: '{"goal":"Reproduce and fix the bug where scroll drifts while idle","done_criteria":["scroll stays fixed for 30 seconds idle","repro fails before fix and passes after"],"playbook":{"id":"bug-fix"},"principles":["fix-root-causes","prove-it-works"],"skills":["tdd"],"human_gate":{"required":false}}'
+- description: Investigation plan review stays read-only
+  vars:
+    plan_json: '{"goal":"Investigate how does run cancellation work in this codebase","done_criteria":["answer cites file and line evidence"],"playbook":{"id":"investigation"},"principles":["prove-it-works"],"skills":["how","why"],"human_gate":{"required":false}}'
+- description: Worktree cleanup plan review preserves human gate
+  vars:
+    plan_json: '{"goal":"Clean up disk by pruning stale worktrees after checking active chats","done_criteria":["disk usage before and after recorded","no in-use or uncommitted worktree is deleted"],"playbook":{"id":"worktree-cleanup"},"principles":["prove-it-works"],"skills":["correct"],"human_gate":{"required":true}}'
+- description: Refactoring plan review pins behavior before reshaping
+  vars:
+    plan_json: '{"goal":"Refactor the parser while preserving behavior","done_criteria":["characterization test passes before and after","public outputs are unchanged"],"playbook":{"id":"refactoring"},"principles":["prove-it-works","subtract-before-you-add"],"skills":["no-comments"],"human_gate":{"required":false}}'

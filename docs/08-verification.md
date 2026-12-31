@@ -1,6 +1,8 @@
 # 08 — Verification
 
-Run from the repository root:
+Run from the repository root.
+
+## Default gate (model-free)
 
 ```bash
 uv run pytest -q
@@ -11,13 +13,26 @@ uv run python scripts/compare_runs.py results/regression-demo/baseline.json resu
 uv run python scripts/compare_runs.py results/regression-demo/baseline.json results/regression-demo/reverted.json
 ```
 
-Observed locally:
+Observed: `171 passed, 2 deselected`; probe `32/32`; gate exit `0` with exact marker and suite `11/11`; faulted exit `1`; reverted exit `0`.
 
-- `152 passed` offline.
-- `target probe: 32/32 checks passed`.
-- Gate exit `0`; final line `== all demo gates passed ==`; suite `11/11`.
-- Faulted compare exit `1` with 11 regressions; reverted compare exit `0`.
-- Markdown validation: `38 files passed`.
-- CodeGraph CLI: 37 files, 381 nodes, 955 edges; explore flow verified. GitNexus analyze timed out twice with no index and is **NOT VERIFIED**.
+## Level B and optional layers
 
-Hosted CI is **NOT VERIFIED**. Omitted layers are recorded in [`docs/build-contract.md`](build-contract.md) and [`docs/verification.md`](verification.md).
+```bash
+JOURNEY_ALLURE_DIR=results/allure-results npm run e2e
+npm run allure
+npm run verify:allure
+uv run python scripts/journey_video.py
+uv run python scripts/verify_video.py
+uv run python scripts/journey_video.py --post-only
+uv run python scripts/probe_live_model.py
+uv run python scripts/run_live_workflow.py
+uv run pytest -m live evals/test_live.py -q
+npm run promptfoo
+uv run python scripts/probe_mcp.py
+codegraph status .
+gitnexus status
+```
+
+Observed: E2E `4 passed`; Allure reports + Trace Viewer verified; video `16/16` + post-only pass; live probe `7/7`, workflow pass, live tests `2 passed`; Promptfoo `5/5`; MCP `10/10`; CodeGraph `59/670/1552`; GitNexus `110/909/1598`; wiki status `10 Markdown pages + HTML viewer generated (200.4s)`.
+
+Hosted CI for the integrated change set: `verification pending publication`. The default gate never runs browser, model, Promptfoo, or media layers.

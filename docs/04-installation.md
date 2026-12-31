@@ -1,17 +1,29 @@
 # 04 — Installation
 
+## Core
+
 ```bash
 uv sync --frozen
-```
-
-This creates `.venv/`, installs the locked dev dependency (`pytest 9.2.0`) and the local `pstack-poc` package. No runtime dependencies, model runtime, browser, or credentials are required.
-
-Verify the environment:
-
-```bash
-uv run python --version
 uv run python -m pstack_poc catalog
 uv run pytest -q
 ```
 
-Expected catalog counts are 24 principles, 22 playbooks, 60 skills, and 2 subagents. Configuration is read from `PSTACK_MODE`, `PSTACK_CATALOG`, and `RESULTS_DIR`; see [`.env.example`](../.env.example). Only `PSTACK_MODE=deterministic` is supported.
+## Level B (UI + E2E + Allure)
+
+```bash
+npm ci
+npx playwright install chromium   # if not already cached
+# Allure requires a Java runtime on PATH (~/.local/bin/java here)
+JOURNEY_ALLURE_DIR=results/allure-results npm run e2e
+npm run allure
+npm run verify:allure
+```
+
+## Optional local tools
+
+- **Video:** `ffmpeg`/`ffprobe`, `edge-tts`; run `uv run python scripts/journey_video.py`.
+- **Live model:** start Ollama (`ollama serve`), ensure `qwen2.5:7b` is present.
+- **Promptfoo:** install `promptfoo@0.126.0` in a Linux-visible npm prefix; `npm run promptfoo`.
+- **Code intelligence:** `codegraph index .`; `gitnexus analyze . --index-only`; both CLIs/MCP configs should be first on PATH.
+
+Configuration defaults are in [`.env.example`](../.env.example) and documented in [`docs/build-contract.md`](build-contract.md).

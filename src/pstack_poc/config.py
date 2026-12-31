@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 SUPPORTED_MODES = ("deterministic",)
+DEFAULT_UI_PORT = 8765
 
 
 @dataclass(frozen=True)
@@ -34,3 +35,17 @@ def ensure_supported_mode(mode: str) -> None:
         raise ValueError(
             f"Unsupported mode {mode!r}; supported modes: {', '.join(SUPPORTED_MODES)}"
         )
+
+
+def get_ui_port() -> int:
+    """Return the validated local dashboard port from PSTACK_UI_PORT."""
+    raw = (os.getenv("PSTACK_UI_PORT") or "").strip()
+    if not raw:
+        return DEFAULT_UI_PORT
+    try:
+        port = int(raw)
+    except ValueError as exc:
+        raise ValueError(f"PSTACK_UI_PORT must be an integer, got {raw!r}") from exc
+    if not 1 <= port <= 65535:
+        raise ValueError(f"PSTACK_UI_PORT must be between 1 and 65535, got {port}")
+    return port

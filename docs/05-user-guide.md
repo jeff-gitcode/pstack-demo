@@ -1,44 +1,50 @@
 # 05 — User Guide
 
-## Catalog
+## CLI (default gate)
 
 ```bash
 uv run python -m pstack_poc catalog
-```
-
-Validates counts, uniqueness, cross-references, and provenance. Exit `0` on success; `1` on catalog/config errors.
-
-## Plan
-
-```bash
 uv run python -m pstack_poc plan --request data/examples/feature_plan.json
+uv run python -m pstack_poc verify --request data/examples/verified_completion.json
+uv run python -m pstack_poc verify --request data/examples/unverified_completion.json  # BLOCK exit 3
 ```
 
-The request requires `goal` and `done_criteria`; `constraints` and `playbook` override are optional. Decisions:
-
-- `PLAN` (exit `0`): routed playbook + evidence contract.
-- `CLARIFY` (exit `2`): missing/invalid input, unknown override, no match, or tie.
-
-## Verify
+## Dashboard (Level B)
 
 ```bash
-uv run python -m pstack_poc verify --request data/examples/verified_completion.json
-uv run python -m pstack_poc verify --request data/examples/unverified_completion.json
+uv run python ui/app.py
+# open http://127.0.0.1:8765
 ```
 
-Verification requires a `completion` object:
+The dashboard has four tabs: Catalog & Probe, Plan, Verify, Regression. Every button invokes a real CLI/script subprocess. `PSTACK_UI_PORT` overrides the port.
 
-```json
-{
-  "claimed_done": true,
-  "human_approved": false,
-  "evidence": [
-    {"criterion": "offline tests pass", "command": "uv run pytest -q", "exit_code": 0, "artifact": "results/final/run_export.json"}
-  ]
-}
+## Browser evidence
+
+```bash
+JOURNEY_ALLURE_DIR=results/allure-results npm run e2e
+npm run allure
+npm run verify:allure
 ```
 
-- `PASS` (exit `0`): every done criterion has valid zero-exit evidence; required gate approved.
-- `BLOCK` (exit `3`): reasons are listed per criterion.
+The verify step opens the single-file report via `file://`, the directory report via HTTP, and a real trace in Playwright Trace Viewer; screenshots and summary are written to `results/allure-verification/`.
 
-`run --request PATH` auto-dispatches by `action`, or by presence of `completion` when `action` is absent.
+## Video/GIF
+
+```bash
+uv run python scripts/journey_video.py
+uv run python scripts/verify_video.py
+# rebuild captions/mux/GIF from raw + audio:
+uv run python scripts/journey_video.py --post-only
+```
+
+## Optional live model, Promptfoo, MCP
+
+```bash
+uv run python scripts/probe_live_model.py
+uv run python scripts/run_live_workflow.py
+uv run pytest -m live evals/test_live.py -q
+npm run promptfoo
+uv run python scripts/probe_mcp.py
+```
+
+Live model outputs never override deterministic `PASS`/`BLOCK`; Promptfoo uses the local provider and `--no-cache --no-share`; MCP exposes `catalog`, `plan_task`, `verify_completion`.

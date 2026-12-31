@@ -1,0 +1,27 @@
+{
+  "name": "pstack-demo",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic pstack workflow router, completion gate, and optional evidence layers",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "e2e": "node scripts/clean_e2e.mjs && playwright test --config=playwright.e2e.config.ts",
+    "allure": "node scripts/generate_allure_report.mjs",
+    "verify:allure": "node scripts/verify_allure_report.mjs",
+    "video": "uv run python scripts/journey_video.py",
+    "video:post": "uv run python scripts/journey_video.py --post-only",
+    "verify:video": "uv run python scripts/verify_video.py",
+    "probe:live": "uv run python scripts/probe_live_model.py",
+    "workflow:live": "uv run python scripts/run_live_workflow.py",
+    "promptfoo": "node scripts/run_promptfoo_eval.mjs",
+    "probe:mcp": "uv run python scripts/probe_mcp.py"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "allure-commandline": "^2.46.2",
+    "allure-playwright": "^3.17.0"
+  }
+}

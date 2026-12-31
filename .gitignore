@@ -17,3 +17,6 @@ results/*
 .codegraph/
 .codegraph-wsl/
 .gitnexus/
+node_modules/
+playwright-report/
+test-results/

@@ -1,70 +1,69 @@
 # Demo Runbook — pstack Workflow Gate POC
 
-Run everything from the repository root.
-
-## 1. Sync dependencies
+## Default Level A demo
 
 ```bash
 uv sync --frozen
-```
-
-## 2. Show catalog integrity
-
-```bash
 uv run python -m pstack_poc catalog
-```
-
-Expected: `decision: CATALOG`, counts `24 / 22 / 60 / 2`, exit `0`.
-
-## 3. Produce a plan
-
-```bash
 uv run python -m pstack_poc plan --request data/examples/feature_plan.json
-```
-
-Expected: `decision: PLAN`, playbook `feature`, 5 principles, 5 skills, 2 evidence requirements, exit `0`.
-
-## 4. Show PASS and BLOCK
-
-```bash
 uv run python -m pstack_poc verify --request data/examples/verified_completion.json
-uv run python -m pstack_poc verify --request data/examples/unverified_completion.json
-```
-
-Expected: first command `PASS` with exit `0`; second command `BLOCK` with exit `3` and `missing_evidence`.
-
-## 5. Run offline tests and probe
-
-```bash
+uv run python -m pstack_poc verify --request data/examples/unverified_completion.json   # exit 3
 uv run pytest -q
 uv run python scripts/probe_target.py
-```
-
-Expected: `152 passed`; `target probe: 32/32 checks passed`.
-
-## 6. Run the one-command gate
-
-```bash
 RESULTS_DIR=results/final bash scripts/run_evals.sh
 ```
 
-Expected: exit `0`; final line exactly `== all demo gates passed ==`; generated export at `results/final/run_export.json`.
+## Level B dashboard + E2E + Allure
 
-## 7. Demonstrate regression detection
+```bash
+uv run python ui/app.py                       # http://127.0.0.1:8765
+# in another terminal:
+npm ci
+JOURNEY_ALLURE_DIR=results/allure-results npm run e2e
+npm run allure
+npm run verify:allure
+```
+
+Open `results/allure-single.html` or serve `results/allure-report/`.
+
+## Video/GIF
+
+```bash
+uv run python scripts/journey_video.py        # needs results/allure-single.html + edge-tts + ffmpeg
+uv run python scripts/verify_video.py
+uv run python scripts/journey_video.py --post-only
+uv run python scripts/verify_video.py
+```
+
+## Regression
 
 ```bash
 uv run python scripts/prepare_regression_demo.py
-uv run python scripts/compare_runs.py results/regression-demo/baseline.json results/regression-demo/faulted.json
-uv run python scripts/compare_runs.py results/regression-demo/baseline.json results/regression-demo/reverted.json
+uv run python scripts/compare_runs.py results/regression-demo/baseline.json results/regression-demo/faulted.json   # 1
+uv run python scripts/compare_runs.py results/regression-demo/baseline.json results/regression-demo/reverted.json  # 0
 ```
 
-Expected: faulted compare exits `1` with 11 pass-to-fail regressions; reverted compare exits `0` with `OK: no regression (tolerance=0.05)`.
-
-## 8. Show a clarification guard
+## Optional live model, Promptfoo, MCP
 
 ```bash
-printf '{"goal":"Refactor the importer","done_criteria":[]}\n' > /tmp/empty-criteria.json
-uv run python -m pstack_poc plan --request /tmp/empty-criteria.json
+ollama serve &
+uv run python scripts/probe_live_model.py
+uv run python scripts/run_live_workflow.py
+uv run pytest -m live evals/test_live.py -q
+npm run promptfoo
+uv run python scripts/probe_mcp.py
 ```
 
-Expected: `CLARIFY`, exit `2`.
+## Code intelligence
+
+```bash
+codegraph index .
+codegraph status .
+gitnexus analyze . --index-only
+gitnexus status
+gitnexus impact run_target --direction upstream
+# wiki via local Ollama:
+OPENAI_API_KEY=local-ollama GITNEXUS_API_KEY=local-ollama gitnexus wiki . --force \
+  --provider openai --model qwen2.5:7b --base-url http://127.0.0.1:11434/v1 \
+  --allow-insecure-connection 127.0.0.1 --concurrency 2 --timeout 300 --retries 2
+```

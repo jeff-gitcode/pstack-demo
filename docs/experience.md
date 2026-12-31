@@ -28,3 +28,7 @@ A compact pstack-inspired workflow gate: validate the catalog, route a goal to o
 ## Backfill pass
 
 After comparing with `ai-playwright-demo`, the source pack was updated to bundle all six reusable prompts with link rewriting, a manifest digest, freshness checks, starter CI gate/regression steps, and explicit evidence-retention wording. `pstack-demo` then adopted the three Level A-relevant prompts, committed 54,665 bytes of sample evidence, expanded CI, and recorded CodeGraph CLI evidence plus a GitNexus timeout. This closed the skill-contract gaps without pulling Level B layers into scope.
+
+## Level B and optional layers
+
+Added a stdlib dashboard with subprocess-backed APIs, four real Playwright journeys, Allure directory/single-file reports with actual Trace Viewer verification, a narrated/subtitled video with GIF and post-only rebuild, advisory local Ollama review, five Promptfoo local-provider cases, a stdio MCP server, and CodeGraph/GitNexus indexes plus wiki. The default deterministic gate remained model-free and unchanged in intent; optional layers are separate commands. The biggest environment lesson was to run Linux-native GitNexus/Promptfoo binaries in WSL rather than Windows shims.
