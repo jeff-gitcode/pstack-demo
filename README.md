@@ -2,6 +2,7 @@
 
 A deterministic, local-only Python POC that turns the linked pstack article into a working **goal → playbook route → evidence contract → strict completion verdict** loop. It validates the pstack catalog (24 principles, 22 playbooks, 60 skills, 2 subagents), routes a task to one playbook, and refuses to mark work done unless every done criterion has observed evidence and required human approval.
 
+- **Repository:** [github.com/jeff-gitcode/pstack-demo](https://github.com/jeff-gitcode/pstack-demo)
 - **Linked specification:** [24 条原则、22 套流程 pstack 入门指南](https://mp.weixin.qq.com/s/wTnBP4J319d_IcePF8A0Wg)
 - **Supporting catalog source:** [backnotprop/pstack](https://github.com/backnotprop/pstack) at `dc8edf6e5e0dcff3bfd5ab6e4390916df0ad0c44`
 - **Build contract:** [`docs/build-contract.md`](docs/build-contract.md)
@@ -10,7 +11,7 @@ A deterministic, local-only Python POC that turns the linked pstack article into
 
 ## Status and verification
 
-Observed from the final local tree on WSL2 with Python 3.14.4 and uv 0.11.7. Hosted CI is **NOT VERIFIED**.
+Observed from the final local tree on WSL2 with Python 3.14.4 and uv 0.11.7. Hosted CI is **VERIFIED** for code-bearing commit `326aa14` in [run 52958587572](https://github.com/jeff-gitcode/pstack-demo/actions/runs/52958587572).
 
 | Check | Command | Observed result | Status |
 |---|---|---|---|
@@ -23,10 +24,10 @@ Observed from the final local tree on WSL2 with Python 3.14.4 and uv 0.11.7. Hos
 | Faulted regression compare | `uv run python scripts/compare_runs.py results/regression-demo/baseline.json results/regression-demo/faulted.json` | `REGRESSION: 11 scenario(s) regressed`; exit `1` | VERIFIED |
 | Reverted regression compare | `uv run python scripts/compare_runs.py results/regression-demo/baseline.json results/regression-demo/reverted.json` | `OK: no regression (tolerance=0.05)`; exit `0` | VERIFIED |
 | CLI verification pass/block | `verify --request data/examples/verified_completion.json` / `unverified_completion.json` | `PASS` exit `0` / `BLOCK` exit `3` | VERIFIED |
-| Hosted CI | `.github/workflows/ci.yml` | Skeleton authored; no hosted run observed | NOT VERIFIED |
+| Hosted CI | `gh run view 52958587572` | `success` on code-bearing commit `326aa14`; all 11 workflow steps passed | VERIFIED |
 | UI/E2E/Allure/video/GIF/live model | Not selected (Level A gate only) | Not implemented | NOT APPLICABLE |
 
-Generator provenance: source pack commit `3c84260`, bundled manifest digest `f716dd202cd8537f29a3a17fdcefebc2b212cc0a82c1b1b7680f62506c9dcb77`; the installed skill is symlinked to the canonical pack (53 files, six prompts). Exact commands, durations, and artifact paths are in [`docs/evidence.md`](docs/evidence.md).
+Generator provenance: source pack commit `3528d5f` (bundle assets from `3c84260`), bundled manifest digest `f716dd202cd8537f29a3a17fdcefebc2b212cc0a82c1b1b7680f62506c9dcb77`; the installed skill is symlinked to the canonical pack (53 files, six prompts). Exact commands, durations, and artifact paths are in [`docs/evidence.md`](docs/evidence.md).
 
 ## Prerequisites
 
@@ -158,7 +159,7 @@ Defaults and overrides are tested in `tests/test_config.py`, `tests/test_cli.py`
 - CodeGraph `1.6.4` produced a local call graph (37 files, 381 nodes, 955 edges; index under ignored `.codegraph-wsl/`); GitNexus `1.6.12` analysis timed out before creating an index and is recorded as **NOT VERIFIED**.
 - The verifier does **not** re-run commands or open artifacts; it validates structured attestations.
 - The linked WeChat article's six detailed cards are images; OCR was not run. Headline counts and concepts were confirmed through visible page metadata and the pinned upstream tree.
-- UI, browser E2E, Allure, screenshots, video/GIF, model judges, and hosted CI verification are out of scope and marked **NOT VERIFIED** or **NOT APPLICABLE** in [`docs/verification.md`](docs/verification.md).
+- UI, browser E2E, Allure, screenshots, video/GIF, and model judges are out of scope and marked **NOT APPLICABLE**; GitNexus analysis and article card OCR remain **NOT VERIFIED**. See [`docs/verification.md`](docs/verification.md).
 
 ## Reuse this POC for your own workflow
 

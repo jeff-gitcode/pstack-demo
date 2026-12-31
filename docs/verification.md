@@ -21,8 +21,11 @@
 | UI/browser E2E/Allure | No | Level A gate only | Omitted per build contract | NOT APPLICABLE |
 | Video/GIF | No | Level A gate only | Omitted per build contract | NOT APPLICABLE |
 | Live model layer | No | Local deterministic only | Omitted per build contract | NOT APPLICABLE |
-| Hosted CI | Workflow authored | `.github/workflows/ci.yml` | No hosted run observed | NOT VERIFIED |
-| Remote push | None | No remote configured | No push performed | NOT VERIFIED |
+| Hosted CI | Yes | `.github/workflows/ci.yml` | Run `52958587572` on `326aa14`: `success`; all 11 steps passed | VERIFIED |
+| Remote push | Yes | `origin https://github.com/jeff-gitcode/pstack-demo.git` | `main` pushed at `326aa14`; later docs-only commits push separately | VERIFIED |
+| Source pack hosted CI | Yes | `.github/workflows/ci.yml` in `codeflow-demo` | Run `52958559825` on `3528d5f`: `success`; `offline` + `deterministic-gate` passed; `live-smoke` skipped | VERIFIED |
+| Plugin validation | Yes | `claude plugin validate` | Marketplace and plugin manifests both `Validation passed` | VERIFIED |
+| Installed skill sync | Yes | symlink + `diff -qr` + manifest | Canonical 53-file pack, 6 prompts, digest `f716dd202cd8`; diff empty | VERIFIED |
 | Article six-card OCR | Not executed | No OCR tooling installed | Card text not extracted | NOT VERIFIED |
 | Evidence authenticity | Out of scope | Structured attestation only | Commands/artifacts are not re-run/opened | DESIGN LIMIT |
 
@@ -36,4 +39,4 @@
 
 ## Summary
 
-All in-scope Level A layers are **VERIFIED** locally, including committed sample evidence and CodeGraph CLI evidence. Hosted CI, remote publication, GitNexus analysis, and article card OCR are **NOT VERIFIED**. UI/E2E/video/live-model layers are **NOT APPLICABLE** to the selected scope.
+All in-scope Level A layers are **VERIFIED**, including committed sample evidence, CodeGraph CLI evidence, remote publication, and hosted CI run `52958587572`. GitNexus analysis, CodeGraph MCP, and article card OCR are **NOT VERIFIED**. UI/E2E/video/live-model layers are **NOT APPLICABLE** to the selected scope.

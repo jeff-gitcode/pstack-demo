@@ -4,7 +4,7 @@
 - **Specification URL:** https://mp.weixin.qq.com/s/wTnBP4J319d_IcePF8A0Wg
 - **Specification title:** 24 条原则、22 套流程 pstack 入门指南 (`薛定谔爱编程`)
 - **Supporting source:** https://github.com/backnotprop/pstack @ `dc8edf6e5e0dcff3bfd5ab6e4390916df0ad0c44` (mirror of `cursor/plugins/pstack`)
-- **Local repository:** `/mnt/d/dev/pstack-demo`; architecture refreshed from the implementation commits through the Level A backfill change set
+- **Local repository:** `/mnt/d/dev/pstack-demo` (`origin`: https://github.com/jeff-gitcode/pstack-demo); architecture refreshed from the implementation commits through the Level A backfill change set
 - **Scope:** Parts I–IV (system architecture, detailed design, user journeys, verification tooling)
 - **Method:** `jeff-explore-code-skill` checklist was applied with the refreshed `prompts/generate-system-architecture.md`. Evidence combined CodeGraph CLI `1.6.4` (`init`, `sync`, `status`, `explore`), targeted static reads, the pinned upstream tree, Git history, observed command outputs, and a bounded GitNexus CLI `1.6.12` attempt. GitNexus produced no index and is marked **NOT VERIFIED**.
 
@@ -15,8 +15,8 @@
 | Linked article | VERIFIED (text metadata + headings) | Default fetch hit WeChat environment verification; mobile WeChat UA returned HTTP 200 with title, author, summary metadata, and the six-card list. Cards are images and OCR was not run. |
 | Upstream catalog | VERIFIED | Shallow clone at `dc8edf6e5e0dcff3bfd5ab6e4390916df0ad0c44`; counts 24/22/60/2 observed with `find`/`wc`. |
 | Repository source | VERIFIED | Direct reads and line-numbered excerpts of `src/`, `evals/`, `scripts/`, `tests/`. |
-| Git history | VERIFIED | Local commits from baseline through the backfill change set; no remote configured; no PR metadata. |
-| Generator pack | VERIFIED | `codeflow-demo` source-pack commit `3c84260`; `sync_plugin_template.py --check` → 45 template files + 6 prompts, digest `f716dd202cd8`; installed skill symlink resolves to the canonical 53-file pack. |
+| Git history | VERIFIED | Commits from baseline through `326aa14`; `origin/main` pushed; hosted CI run `52958587572` succeeded on `326aa14`; no PR metadata. |
+| Generator pack | VERIFIED | `codeflow-demo` source-pack head `3528d5f` (bundle assets from `3c84260`); pack hosted CI run `52958559825` succeeded; `sync_plugin_template.py --check` → 45 template files + 6 prompts, digest `f716dd202cd8`; installed skill symlink resolves to the canonical 53-file pack. |
 | Runtime evidence | VERIFIED | Offline tests, probe, one-command gate, CLI, and regression compare observed locally on 2026-12-31. |
 | Code intelligence | PARTIAL | CodeGraph CLI 1.6.4 index and explore verified (37 files, 381 nodes, 955 edges). GitNexus 1.6.12 `analyze` timed out twice with no index; GitNexus claims remain **NOT VERIFIED**. |
 | Article card body text | NOT VERIFIED | Six detail cards are images; OCR tools were absent. Headline counts and concepts were corroborated through upstream source. |
@@ -190,7 +190,7 @@ Failure taxonomy: `CatalogError` (missing/malformed/invalid catalog), `RequestEr
 | CodeGraph CLI | 37 files, 381 nodes, 955 edges; explore flow returned call path and blast radius | `results/sample/codegraph-status.txt`, `docs/evidence.md` |
 | GitNexus CLI | `analyze` timed out (`exit 124`); `Repository not indexed` | `results/sample/gitnexus-status.txt` (**NOT VERIFIED**) |
 | Sample evidence retention | 7 files, 54,665 bytes committed under `results/sample/` | `docs/evidence.md`, `docs/verification.md` |
-| Hosted CI | workflow authored with tests, probe, gate, and regression steps | **NOT VERIFIED** |
+| Hosted CI | `success`; all 11 workflow steps passed | [Run 52958587572](https://github.com/jeff-gitcode/pstack-demo/actions/runs/52958587572) on `326aa14` |
 
 ## Git history context
 
@@ -198,7 +198,7 @@ Failure taxonomy: `CatalogError` (missing/malformed/invalid catalog), `RequestEr
 - `d8fe8d4` — `AGENTS.md` and `CLAUDE.md`.
 - `5732a3f` — Step 0 requirements, build contract, plan/specs.
 - `16f86d5` — catalog, implementation, scenarios, tests, probe, gate, regression, CI skeleton.
-- No remote is configured; no PRs or hosted CI runs exist. Final documentation commit is recorded in the handoff, not fabricated here.
+- `origin` is `https://github.com/jeff-gitcode/pstack-demo.git`; `main` was pushed at code-bearing commit `326aa14`. Hosted CI run `52958587572` succeeded with all 11 steps. Later documentation-only commits trigger separate runs; no PRs exist.
 
 ## Technical debt, risks, unknowns, and NOT VERIFIED items
 
@@ -210,7 +210,7 @@ Failure taxonomy: `CatalogError` (missing/malformed/invalid catalog), `RequestEr
 | Condensed catalog, not full skills | Provenance derivation field; no upstream skill text copied | POC demonstrates orchestration contracts; full skill prose is upstream's responsibility. |
 | Article cards not OCRed | Access record above | Headline facts corroborated by upstream; detailed card wording **NOT VERIFIED**. |
 | GitNexus analysis unavailable | `gitnexus analyze` timed out twice (`exit 124`); status `Repository not indexed` | GitNexus impact/detect-changes/wiki claims are **NOT VERIFIED**; CodeGraph covers verified call-chain/impact evidence. |
-| Hosted CI | `.github/workflows/ci.yml` | **NOT VERIFIED** until a real hosted run is observed. |
+| Hosted CI on later docs-only commits | Hosted run `52958587572` verified on code-bearing `326aa14` | Each subsequent push runs CI again; record the latest observed run after the docs commit. |
 | UI/E2E/video/live layer | Out of Level A scope | **NOT APPLICABLE** for this build. |
 
 ## Required-evidence checklist
@@ -414,14 +414,14 @@ Evidence-based friction found during implementation: trigger routing is sensitiv
 | Scenario export | Yes | VERIFIED | `uv run python scripts/run_suite.py --export PATH` | 11 deterministic run rows |
 | Regression prepare/compare | Yes | VERIFIED | `scripts/prepare_regression_demo.py`, `scripts/compare_runs.py` | Faulted exit 1, reverted exit 0 |
 | CLI demos | Yes | VERIFIED | `python -m pstack_poc ...` | JSON decisions and exit codes |
-| CI workflow | Authored | NOT VERIFIED (hosted) | `.github/workflows/ci.yml` | Offline tests, probe, catalog, gate, regression exports, faulted/reverted compares |
+| CI workflow | Yes | VERIFIED | `.github/workflows/ci.yml` | Offline tests, probe, catalog, gate, regression exports, faulted/reverted compares; hosted run `52958587572` passed all 11 steps |
 | CodeGraph CLI | Yes | VERIFIED | `codegraph status .` / `codegraph explore "<query>" -p .` | Local call graph, call paths, blast radius |
 | GitNexus CLI | Attempted | NOT VERIFIED | `gitnexus analyze .` / `gitnexus impact run_target --direction upstream` | No index produced; analyze timed out |
 | UI/browser E2E/Allure | No | NOT APPLICABLE | n/a | Level A scope |
 | Video/GIF | No | NOT APPLICABLE | n/a | Level A scope |
 | Model/judge evaluation | No | NOT APPLICABLE | n/a | Deterministic target |
 
-Installed tool availability observed: Python 3.14.4, uv 0.11.7, pytest 9.2.0, Git, CodeGraph 1.6.4, GitNexus 1.6.12. CodeGraph produced a current local index and explore result; GitNexus did not complete analysis. OCR tooling was not installed. No hosted CI or model runtime was invoked.
+Installed tool availability observed: Python 3.14.4, uv 0.11.7, pytest 9.2.0, Git, CodeGraph 1.6.4, GitNexus 1.6.12. CodeGraph produced a current local index and explore result; GitNexus did not complete analysis. OCR tooling was not installed. Hosted CI run `52958587572` on `326aa14` succeeded; no model runtime was invoked.
 
 ## Journey-to-tooling matrix
 
@@ -433,7 +433,7 @@ Installed tool availability observed: Python 3.14.4, uv 0.11.7, pytest 9.2.0, Gi
 ## Prioritized gaps and verification recommendations
 
 1. **Attestation trust:** add artifact hashing or command re-execution only if a future approved scope requires it; keep current deterministic gate unchanged.
-2. **Hosted CI:** run the authored workflow once on GitHub before claiming hosted green; currently **NOT VERIFIED**.
+2. **Hosted CI maintenance:** keep code-bearing pushes green on GitHub Actions; docs-only commits run their own follow-up workflow.
 3. **GitNexus evidence:** diagnose the CLI timeout or run it in an environment where analysis completes before relying on impact/detect-changes/wiki outputs; currently **NOT VERIFIED**.
 4. **Article card OCR:** optional; obtain OCR or manual transcription if card-level wording becomes a requirements source.
 5. **Lexical routing coverage:** expand the route-probe set with real user phrasings and add tie/precision metrics if the catalog grows.

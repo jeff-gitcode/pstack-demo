@@ -1,6 +1,6 @@
 # Evidence — Observed Local Results
 
-All results below were observed on 2026-12-31 in `/mnt/d/dev/pstack-demo` on WSL2 Linux with Python 3.14.4, uv 0.11.7, pytest 9.2.0, CodeGraph 1.6.4, and GitNexus 1.6.12. The early tables record implementation and clean-tree snapshots; **Contract backfill snapshot** records the later prompt/CI/evidence/code-intelligence pass. Generated `results/final/` and `results/regression-demo/` outputs are local-only; 7 small files under `results/sample/` are committed. Counts and exits matched across reruns; durations vary by run.
+All results below were observed on 2026-12-31 in `/mnt/d/dev/pstack-demo` on WSL2 Linux with Python 3.14.4, uv 0.11.7, pytest 9.2.0, CodeGraph 1.6.4, and GitNexus 1.6.12. The early tables record implementation and clean-tree snapshots; **Contract backfill snapshot** records the later prompt/CI/evidence/code-intelligence pass; **Hosted CI and publication** records the verified remote runs. Generated `results/final/` and `results/regression-demo/` outputs are local-only; 7 small files under `results/sample/` are committed. Counts and exits matched across reruns; durations vary by run.
 
 ## Environment and dependency setup
 
@@ -110,13 +110,24 @@ Executed after committing the documentation and Markdown validator, with `git st
 | GitNexus analyze | `gitnexus analyze .`; bounded retry `--index-only --skip-skills --no-stats --workers 2 --verbose` | No index; first attempt exceeded 120s; bounded attempt exited `124` at 140s | timeout |
 | GitNexus status | `gitnexus status` | `Repository not indexed` | `0` |
 
+## Hosted CI and publication (2026-12-31)
+
+| Check | Command | Observed result |
+|---|---|---|
+| `pstack-demo` remote | `git remote -v`; `git push`; `gh repo view` | `origin https://github.com/jeff-gitcode/pstack-demo.git`; `main` pushed at code-bearing commit `326aa142934978664d3805dc681d4b77cf06d8a1` |
+| `pstack-demo` hosted CI | `gh run list --repo jeff-gitcode/pstack-demo`; `gh run view 52958587572` | Run [`52958587572`](https://github.com/jeff-gitcode/pstack-demo/actions/runs/52958587572): `completed` / `success`; all 11 steps successful (`Offline tests`, `Target probe`, `Catalog check`, `One-command gate`, `Regression exports`, faulted compare must exit 1, reverted compare must exit 0, plus setup/checkout steps) |
+| `codeflow-demo` hosted CI | `gh run view 52958559825 --repo jeff-gitcode/codeflow-demo` | Run [`52958559825`](https://github.com/jeff-gitcode/codeflow-demo/actions/runs/52958559825) on `3528d5f`: `completed` / `success`; `offline` job passed (including `Validate bundled pack sync`), `deterministic-gate` passed, `live-smoke` skipped because it is manual-dispatch only |
+| Plugin validation | `claude plugin validate .claude-plugin/marketplace.json`; `claude plugin validate plugins/jeff-codeflow-poc-template` | Both validation commands exited `0` (`Validation passed`) |
+| Source pack sync | `uv run python scripts/sync_plugin_template.py --check` | `bundled assets are in sync (45 template files + 6 prompts; digest f716dd202cd8)`; exit `0` |
+
+Hosted CI on later documentation-only commits is separate from the code-bearing run above; the final handoff reports the last observed run. Generated results remain ignored; the committed `results/sample/` snapshot predates the hosted run.
+
 ## Not verified / not applicable
 
-- Hosted CI execution: **NOT VERIFIED** (workflow now includes offline tests, target probe, catalog check, gate, regression exports, and faulted/reverted compares; no hosted run was triggered or observed).
+- Hosted CI for later documentation-only commits: each push triggers a new run; the verified hosted result recorded above is for code-bearing commit `326aa14`.
 - GitNexus analysis/impact/detect-changes/wiki/MCP: **NOT VERIFIED** (`gitnexus analyze` timed out twice without producing an index; `gitnexus status` reports `Repository not indexed`).
 - CodeGraph MCP integration: **NOT VERIFIED**; only the CodeGraph CLI index/explore path was exercised.
-- Generator source-pack long-term freshness on other machines: **NOT VERIFIED** beyond the local symlink and manifest/check observed here.
-- Git remote/push: **NOT VERIFIED / NONE** (no remote configured; no push performed).
+- Generator source-pack long-term freshness on other machines: **NOT VERIFIED** beyond the local symlink, manifest/check, and hosted pack CI observed here.
 - UI, browser E2E, Allure, screenshots, video, GIF: **NOT APPLICABLE** (Level A gate only).
 - Live model / evaluator judges / calibration: **NOT APPLICABLE** (deterministic target).
 - Article card OCR: **NOT VERIFIED** (OCR tooling absent).

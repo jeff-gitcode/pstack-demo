@@ -6,3 +6,4 @@ Read `AGENTS.md` first. This repository is a deterministic, local-only POC for p
 - Commit small evidence only under `results/sample/`; keep generated outputs and code-intelligence indexes ignored.
 - Use CodeGraph for call-path refresh; record GitNexus CLI attempts and `NOT VERIFIED` status honestly.
 - Re-run tests, probe, gate, regression compares, and Markdown validation after any change and update evidence with observed results only.
+- Hosted CI run `52958587572` on `326aa14` is verified; check the latest run after pushing documentation-only commits.
