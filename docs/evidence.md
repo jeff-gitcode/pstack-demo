@@ -1,6 +1,6 @@
 # Evidence — Observed Local Results
 
-All results below were observed on 2026-12-31 in `/mnt/d/dev/pstack-demo` on WSL2 Linux with Python 3.14.4, uv 0.11.7, and pytest 9.2.0. Generated `results/` files are local-only and gitignored.
+All results below were observed on 2026-12-31 in `/mnt/d/dev/pstack-demo` on WSL2 Linux with Python 3.14.4, uv 0.11.7, and pytest 9.2.0. Generated `results/` files are local-only and gitignored. The tables first record the implementation-complete snapshot; the section **Clean-tree rerun at commit 8779f54** records the subsequent rerun after documentation was committed. Counts and exits matched; durations vary by run.
 
 ## Environment and dependency setup
 
@@ -61,6 +61,23 @@ The 152 tests include config, catalog integrity/tampering, all 22 routes, planne
 | Article card text | Six cards are images; `tesseract` and Python OCR packages were not installed, so card OCR was not executed. **NOT VERIFIED.** |
 | Upstream catalog | clone at `dc8edf6e5e0dcff3bfd5ab6e4390916df0ad0c44`; `find`/`wc` observed 24 `principle-*` dirs, 22 playbook files, 60 skill dirs, 2 agent files. |
 | Catalog derivation | `data/pstack_catalog.json` contains 24 principles, 22 playbooks, 60 skills, 2 subagents and cites article + upstream commit. |
+
+## Clean-tree rerun at commit 8779f54
+
+Executed after committing the documentation and Markdown validator, with `git status --short` empty before and after:
+
+| Check | Command | Observed result | Exit |
+|---|---|---|---|
+| Frozen sync | `uv sync --frozen` | `Checked 6 packages in 53ms` | `0` |
+| Offline tests | `uv run pytest -q` | `152 passed in 2.72s` | `0` |
+| Target probe | `uv run python scripts/probe_target.py` | `target probe: 32/32 checks passed` | `0` |
+| One-command gate | `RESULTS_DIR=results/final bash scripts/run_evals.sh` | `152 passed in 4.00s`; probe `32/32`; suite `11/11`; Markdown `37 files passed`; final line `== all demo gates passed ==`; wall time `17.274 s` | `0` |
+| CLI catalog/plan/pass | `python -m pstack_poc catalog` / `plan` / `verify verified_completion.json` | Decisions `CATALOG`, `PLAN`, `PASS` | `0` each |
+| CLI blocked verify | `python -m pstack_poc verify --request data/examples/unverified_completion.json` | `BLOCK` | `3` |
+| Regression exports | `uv run python scripts/prepare_regression_demo.py` | baseline `11/11`, faulted `0/11`, reverted `11/11` | `0` |
+| Faulted compare | `uv run python scripts/compare_runs.py results/regression-demo/baseline.json results/regression-demo/faulted.json` | `REGRESSION: 11 scenario(s) regressed (tolerance=0.05)` | `1` |
+| Reverted compare | `uv run python scripts/compare_runs.py results/regression-demo/baseline.json results/regression-demo/reverted.json` | `OK: no regression (tolerance=0.05)` | `0` |
+| Repository cleanliness | `git status --short`; `git rev-parse --short HEAD`; `git remote` | 0 status lines; HEAD `8779f54`; 0 remotes | n/a |
 
 ## Not verified / not applicable
 

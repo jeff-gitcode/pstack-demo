@@ -30,4 +30,6 @@ Final observed line:
 == all demo gates passed ==
 ```
 
-Detailed command output and artifact sizes are recorded in [`docs/evidence.md`](evidence.md). Layer-by-layer scope is in [`docs/verification.md`](verification.md).
+Clean-tree rerun at commit `8779f54` observed the same decisions and exits: `152 passed in 4.00s`, probe `32/32`, suite `11/11`, Markdown `37 files passed`, gate exit `0`, exact final marker, faulted compare exit `1`, reverted compare exit `0`.
+
+Detailed command output, durations, and artifact sizes are recorded in [`docs/evidence.md`](evidence.md). Layer-by-layer scope is in [`docs/verification.md`](verification.md).
