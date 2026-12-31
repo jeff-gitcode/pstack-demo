@@ -115,8 +115,10 @@ Executed after committing the documentation and Markdown validator, with `git st
 | Check | Command | Observed result |
 |---|---|---|
 | `pstack-demo` remote | `git remote -v`; `git push`; `gh repo view` | `origin https://github.com/jeff-gitcode/pstack-demo.git`; `main` pushed at code-bearing commit `326aa142934978664d3805dc681d4b77cf06d8a1` |
-| `pstack-demo` hosted CI | `gh run list --repo jeff-gitcode/pstack-demo`; `gh run view 52958587572` | Run [`52958587572`](https://github.com/jeff-gitcode/pstack-demo/actions/runs/52958587572): `completed` / `success`; all 11 steps successful (`Offline tests`, `Target probe`, `Catalog check`, `One-command gate`, `Regression exports`, faulted compare must exit 1, reverted compare must exit 0, plus setup/checkout steps) |
-| `codeflow-demo` hosted CI | `gh run view 52958559825 --repo jeff-gitcode/codeflow-demo` | Run [`52958559825`](https://github.com/jeff-gitcode/codeflow-demo/actions/runs/52958559825) on `3528d5f`: `completed` / `success`; `offline` job passed (including `Validate bundled pack sync`), `deterministic-gate` passed, `live-smoke` skipped because it is manual-dispatch only |
+| `pstack-demo` hosted CI (push) | `gh run view 52958587572 --repo jeff-gitcode/pstack-demo` | Run [`52958587572`](https://github.com/jeff-gitcode/pstack-demo/actions/runs/52958587572) on `326aa14`: `completed` / `success`; all 11 steps successful (`Offline tests`, `Target probe`, `Catalog check`, `One-command gate`, `Regression exports`, faulted compare must exit 1, reverted compare must exit 0, plus setup/checkout steps) |
+| `pstack-demo` hosted CI (manual dispatch) | `gh workflow run ci.yml --repo jeff-gitcode/pstack-demo --ref main`; `gh run view 52959788758` | Run [`52959788758`](https://github.com/jeff-gitcode/pstack-demo/actions/runs/52959788758) on `a336a4f`: `completed` / `success`, event `workflow_dispatch`; all 11 steps successful |
+| `codeflow-demo` hosted CI (bundle/CI) | `gh run view 52958559825 --repo jeff-gitcode/codeflow-demo` | Run [`52958559825`](https://github.com/jeff-gitcode/codeflow-demo/actions/runs/52958559825) on `3528d5f`: `completed` / `success`; `offline` job passed (including `Validate bundled pack sync`), `deterministic-gate` passed, `live-smoke` skipped because it is manual-dispatch only |
+| `codeflow-demo` hosted CI (validation record) | `gh run view 52961175086 --repo jeff-gitcode/codeflow-demo` | Run [`52961175086`](https://github.com/jeff-gitcode/codeflow-demo/actions/runs/52961175086) on `efd9266`: `completed` / `success`; `offline` and `deterministic-gate` passed, `live-smoke` skipped |
 | Plugin validation | `claude plugin validate .claude-plugin/marketplace.json`; `claude plugin validate plugins/jeff-codeflow-poc-template` | Both validation commands exited `0` (`Validation passed`) |
 | Source pack sync | `uv run python scripts/sync_plugin_template.py --check` | `bundled assets are in sync (45 template files + 6 prompts; digest f716dd202cd8)`; exit `0` |
 
@@ -124,7 +126,7 @@ Documentation-only commits are excluded by the workflow path filters; code-beari
 
 ## Not verified / not applicable
 
-- Documentation-only CI: path filters intentionally exclude docs-only pushes; `workflow_dispatch` can verify a docs commit manually. The verified automatic hosted result above is for code-bearing commit `326aa14`.
+- Documentation-only CI: path filters intentionally exclude docs-only pushes; `workflow_dispatch` verified docs commit `a336a4f` in run `52959788758`. The verified automatic hosted result above is for code-bearing commit `326aa14`; later docs-only commits require manual dispatch if a hosted run is needed.
 - GitNexus analysis/impact/detect-changes/wiki/MCP: **NOT VERIFIED** (`gitnexus analyze` timed out twice without producing an index; `gitnexus status` reports `Repository not indexed`).
 - CodeGraph MCP integration: **NOT VERIFIED**; only the CodeGraph CLI index/explore path was exercised.
 - Generator source-pack long-term freshness on other machines: **NOT VERIFIED** beyond the local symlink, manifest/check, and hosted pack CI observed here.

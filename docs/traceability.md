@@ -1,6 +1,6 @@
 # Requirements Traceability
 
-Final verification status: all in-scope requirements are **VERIFIED**, including remote publication and hosted CI run `52958587572`; GitNexus analysis, CodeGraph MCP, and article card OCR are **NOT VERIFIED**; UI/E2E/video/live-model layers are **NOT APPLICABLE**.
+Final verification status: all in-scope requirements are **VERIFIED**, including remote publication and hosted CI runs `52958587572` (push) and `52959788758` (manual dispatch); GitNexus analysis, CodeGraph MCP, and article card OCR are **NOT VERIFIED**; UI/E2E/video/live-model layers are **NOT APPLICABLE**.
 
 | Requirement | Scenario(s) | Tests / probe / gate | Observed evidence |
 |---|---|---|---|
@@ -24,10 +24,10 @@ Final verification status: all in-scope requirements are **VERIFIED**, including
 | NFR-05 Honest evidence | Final rerun; `NOT VERIFIED` labels for GitNexus/CodeGraph MCP/OCR | `docs/verification.md`, `docs/evidence.md` |
 | NFR-06 Documentation quality | `scripts/validate_markdown.py`, gate step | `38 files passed`; exit `0` |
 | NFR-07 Evidence retention | `git ls-files results/sample`, `.gitignore`, `docs/evidence.md` | 7 files, 54,665 bytes committed; generated outputs ignored |
-| NFR-08 CI step parity | `.github/workflows/ci.yml`; hosted run `52958587572` | Explicit tests, probe, catalog, gate, regression exports, faulted/reverted compares all passed on `326aa14`; **VERIFIED** |
+| NFR-08 CI step parity | `.github/workflows/ci.yml`; hosted runs `52958587572`, `52959788758` | Explicit tests, probe, catalog, gate, regression exports, faulted/reverted compares all passed on `326aa14` and `a336a4f`; **VERIFIED** |
 | NFR-09 Code intelligence | `codegraph init/status/sync/explore`; `gitnexus analyze` bounded attempts | CodeGraph 37/381/955 verified; GitNexus analyze timed out, no index (**NOT VERIFIED**) |
 | Regression contract | baseline/faulted/reverted exports; compare exits `1`/`0` | `docs/gate-report.md` |
-| CI offline + probe + gate + regression workflow | `.github/workflows/ci.yml`; hosted run `52958587572` on `326aa14` | `docs/verification.md` — **VERIFIED** |
+| CI offline + probe + gate + regression workflow | `.github/workflows/ci.yml`; hosted runs `52958587572` on `326aa14`, `52959788758` on `a336a4f` | `docs/verification.md` — **VERIFIED** |
 
 ## User journeys
 

@@ -11,7 +11,7 @@ A deterministic, local-only Python POC that turns the linked pstack article into
 
 ## Status and verification
 
-Observed from the final local tree on WSL2 with Python 3.14.4 and uv 0.11.7. Hosted CI is **VERIFIED** for code-bearing commit `326aa14` in [run 52958587572](https://github.com/jeff-gitcode/pstack-demo/actions/runs/52958587572).
+Observed from the final local tree on WSL2 with Python 3.14.4 and uv 0.11.7. Hosted CI is **VERIFIED** for code-bearing commit `326aa14` in [run 52958587572](https://github.com/jeff-gitcode/pstack-demo/actions/runs/52958587572) and manually dispatched for docs commit `a336a4f` in [run 52959788758](https://github.com/jeff-gitcode/pstack-demo/actions/runs/52959788758).
 
 | Check | Command | Observed result | Status |
 |---|---|---|---|
@@ -24,10 +24,11 @@ Observed from the final local tree on WSL2 with Python 3.14.4 and uv 0.11.7. Hos
 | Faulted regression compare | `uv run python scripts/compare_runs.py results/regression-demo/baseline.json results/regression-demo/faulted.json` | `REGRESSION: 11 scenario(s) regressed`; exit `1` | VERIFIED |
 | Reverted regression compare | `uv run python scripts/compare_runs.py results/regression-demo/baseline.json results/regression-demo/reverted.json` | `OK: no regression (tolerance=0.05)`; exit `0` | VERIFIED |
 | CLI verification pass/block | `verify --request data/examples/verified_completion.json` / `unverified_completion.json` | `PASS` exit `0` / `BLOCK` exit `3` | VERIFIED |
-| Hosted CI | `gh run view 52958587572` | `success` on code-bearing commit `326aa14`; all 11 workflow steps passed | VERIFIED |
+| Hosted CI (push) | `gh run view 52958587572` | `success` on code-bearing commit `326aa14`; all 11 workflow steps passed | VERIFIED |
+| Hosted CI (manual dispatch) | `gh run view 52959788758` | `success` on docs commit `a336a4f`; all 11 workflow steps passed | VERIFIED |
 | UI/E2E/Allure/video/GIF/live model | Not selected (Level A gate only) | Not implemented | NOT APPLICABLE |
 
-Generator provenance: source pack commit `3528d5f` (bundle assets from `3c84260`), bundled manifest digest `f716dd202cd8537f29a3a17fdcefebc2b212cc0a82c1b1b7680f62506c9dcb77`; the installed skill is symlinked to the canonical pack (53 files, six prompts). Exact commands, durations, and artifact paths are in [`docs/evidence.md`](docs/evidence.md).
+Generator provenance: source pack commit `efd9266` (bundle assets from `3c84260`; validation baseline `3528d5f`; source-pack hosted runs `52958559825` and `52961175086`), bundled manifest digest `f716dd202cd8537f29a3a17fdcefebc2b212cc0a82c1b1b7680f62506c9dcb77`; the installed skill is symlinked to the canonical pack (53 files, six prompts). Exact commands, durations, and artifact paths are in [`docs/evidence.md`](docs/evidence.md).
 
 ## Prerequisites
 

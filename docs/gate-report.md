@@ -19,8 +19,9 @@ Observed on 2026-12-31 from the local tree after implementation.
 | CLI blocked verification | Exit `3`; names gap | `BLOCK`, `missing_evidence`; exit `3` | PASS |
 | Fault-specific negative controls | Runner catches `drop_human_gate` (S4/S9/S10) and `accept_unverified` (S7/S8/S9) | Asserted and passing in `tests/test_runner.py` | PASS |
 | Config guards | Unsupported mode, missing catalog, malformed/missing request fail clearly | Tests pass; CLI returns exit `1` | PASS |
-| Hosted CI — pstack | Run workflow and observe result | Run `52958587572` on code-bearing commit `326aa14`: `success` | PASS |
-| Hosted CI — source pack | Run workflow and observe result | Run `52958559825` on `3528d5f`: `success`; `offline` + `deterministic-gate` passed; `live-smoke` skipped (manual-dispatch only) | PASS |
+| Hosted CI — pstack push | Run workflow and observe result | Run `52958587572` on code-bearing commit `326aa14`: `success` | PASS |
+| Hosted CI — pstack docs dispatch | Run workflow on demand and observe result | Run `52959788758` on `a336a4f`: `success`; all 11 steps passed | PASS |
+| Hosted CI — source pack | Run workflow and observe result | Runs `52958559825` on `3528d5f` and `52961175086` on `efd9266`: both `success`; `offline` + `deterministic-gate` passed; `live-smoke` skipped (manual-dispatch only) | PASS |
 | Optional UI/E2E/report/video/live layers | Only if in scope | Level A gate only; omitted with rationale in `docs/build-contract.md` | NOT APPLICABLE |
 
 ## Exact gate command
@@ -39,4 +40,4 @@ Clean-tree rerun at commit `8779f54` observed the same decisions and exits: `152
 
 Contract backfill snapshot (source pack commit `3c84260`): `uv run pytest -q` → `152 passed in 1.46s`; probe `32/32`; gate `152 passed in 1.38s`, suite `11/11`, Markdown `38 files passed`, exit `0`, exact marker, wall time `5.771 s`; faulted compare exit `1` (11 regressions), reverted exit `0`. CodeGraph and sample-evidence outcomes are in `docs/evidence.md`.
 
-Hosted CI run `52958587572` succeeded on `326aa14`; detailed run output, remote state, plugin validation, and local command evidence are recorded in [`docs/evidence.md`](evidence.md). Layer-by-layer scope is in [`docs/verification.md`](verification.md).
+Hosted push run `52958587572` succeeded on `326aa14`; manual-dispatch run `52959788758` succeeded on `a336a4f`. Detailed run output, remote state, plugin validation, and local command evidence are recorded in [`docs/evidence.md`](evidence.md). Layer-by-layer scope is in [`docs/verification.md`](verification.md).

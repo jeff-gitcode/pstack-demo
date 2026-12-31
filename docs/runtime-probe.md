@@ -29,8 +29,9 @@ Observed on 2026-12-31 in the local environment.
 | GitNexus status | `gitnexus status` | `Repository not indexed` | `0` |
 | GitNexus analyze | `gitnexus analyze .`; bounded retry `--index-only --skip-skills --no-stats --workers 2` | No index created; attempts exceeded 120s / 140s (`exit 124`) | timeout |
 | Starter pack sync check | `uv run python scripts/sync_plugin_template.py --check` (in `codeflow-demo`) | 45 template files + 6 prompts; digest `f716dd202cd8` | `0` |
-| Hosted CI — pstack | `gh run view 52958587572 --repo jeff-gitcode/pstack-demo` | `success` on `326aa14`; all 11 steps passed | `0` |
-| Hosted CI — source pack | `gh run view 52958559825 --repo jeff-gitcode/codeflow-demo` | `success` on `3528d5f`; `offline` + `deterministic-gate` passed; `live-smoke` skipped | `0` |
+| Hosted CI — pstack push | `gh run view 52958587572 --repo jeff-gitcode/pstack-demo` | `success` on `326aa14`; all 11 steps passed | `0` |
+| Hosted CI — pstack docs dispatch | `gh run view 52959788758 --repo jeff-gitcode/pstack-demo` | `success` on `a336a4f`; all 11 steps passed | `0` |
+| Hosted CI — source pack | `gh run view 52958559825 --repo jeff-gitcode/codeflow-demo`; `gh run view 52961175086 --repo jeff-gitcode/codeflow-demo` | `success` on `3528d5f` and `efd9266`; `offline` + `deterministic-gate` passed; `live-smoke` skipped | `0` |
 
 The target is deterministic standard-library Python: no model runtime, evaluator/judge calibration, GPU/CPU residency concern, network service, or rejected model candidate applies. Failure modes observed are `CLARIFY` for incomplete/ambiguous requests, `BLOCK` for incomplete/failing evidence or missing approval, and exit `1` for unreadable/invalid config/catalog/request files.
 

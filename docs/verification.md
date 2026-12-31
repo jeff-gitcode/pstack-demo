@@ -21,9 +21,9 @@
 | UI/browser E2E/Allure | No | Level A gate only | Omitted per build contract | NOT APPLICABLE |
 | Video/GIF | No | Level A gate only | Omitted per build contract | NOT APPLICABLE |
 | Live model layer | No | Local deterministic only | Omitted per build contract | NOT APPLICABLE |
-| Hosted CI | Yes | `.github/workflows/ci.yml` | Run `52958587572` on `326aa14`: `success`; all 11 steps passed | VERIFIED |
+| Hosted CI | Yes | `.github/workflows/ci.yml` | Push run `52958587572` on `326aa14` and manual-dispatch run `52959788758` on `a336a4f`: both `success`; all 11 steps passed each | VERIFIED |
 | Remote push | Yes | `origin https://github.com/jeff-gitcode/pstack-demo.git` | `main` pushed at `326aa14`; docs-only commits push separately and are excluded by CI path filters | VERIFIED |
-| Source pack hosted CI | Yes | `.github/workflows/ci.yml` in `codeflow-demo` | Run `52958559825` on `3528d5f`: `success`; `offline` + `deterministic-gate` passed; `live-smoke` skipped | VERIFIED |
+| Source pack hosted CI | Yes | `.github/workflows/ci.yml` in `codeflow-demo` | Runs `52958559825` on `3528d5f` and `52961175086` on `efd9266`: both `success`; `offline` + `deterministic-gate` passed; `live-smoke` skipped | VERIFIED |
 | Plugin validation | Yes | `claude plugin validate` | Marketplace and plugin manifests both `Validation passed` | VERIFIED |
 | Installed skill sync | Yes | symlink + `diff -qr` + manifest | Canonical 53-file pack, 6 prompts, digest `f716dd202cd8`; diff empty | VERIFIED |
 | Article six-card OCR | Not executed | No OCR tooling installed | Card text not extracted | NOT VERIFIED |
@@ -39,4 +39,4 @@
 
 ## Summary
 
-All in-scope Level A layers are **VERIFIED**, including committed sample evidence, CodeGraph CLI evidence, remote publication, and hosted CI run `52958587572`. GitNexus analysis, CodeGraph MCP, and article card OCR are **NOT VERIFIED**. UI/E2E/video/live-model layers are **NOT APPLICABLE** to the selected scope.
+All in-scope Level A layers are **VERIFIED**, including committed sample evidence, CodeGraph CLI evidence, remote publication, and hosted CI runs `52958587572` and `52959788758`. GitNexus analysis, CodeGraph MCP, and article card OCR are **NOT VERIFIED**. UI/E2E/video/live-model layers are **NOT APPLICABLE** to the selected scope.

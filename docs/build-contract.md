@@ -6,7 +6,7 @@
 - **Evidence scope:** Level A gate only.
 - **Stack decision:** Python `>=3.12` (`3.14` verified locally), standard library runtime, `uv` + `uv.lock`, `pytest` for offline tests.
 - **Policy:** Local-only, deterministic, zero runtime dependencies, synthetic fixtures, no secrets or real PII.
-- **Generator pack provenance:** `codeflow-demo` source pack head `3528d5f` (bundle assets from `3c84260`); pack hosted CI run `52958559825` succeeded; installed skill symlinked to the canonical pack; bundled manifest `bundle_digest` `f716dd202cd8537f29a3a17fdcefebc2b212cc0a82c1b1b7680f62506c9dcb77` (45 template files + 6 prompts).
+- **Generator pack provenance:** `codeflow-demo` source pack head `efd9266` (bundle assets from `3c84260`; validation baseline `3528d5f`); source-pack hosted CI runs `52958559825` (`3528d5f`) and `52961175086` (`efd9266`) succeeded; installed skill symlinked to the canonical pack; bundled manifest `bundle_digest` `f716dd202cd8537f29a3a17fdcefebc2b212cc0a82c1b1b7680f62506c9dcb77` (45 template files + 6 prompts).
 
 ## Decision record
 
@@ -23,7 +23,7 @@
 | UI/E2E/report | Out of scope | Level A gate only; no UI requested |
 | Video/GIF | Out of scope | Level A gate only; not requested |
 | Live model/evaluators | Out of scope | Deterministic POC; not applicable |
-| CI | `.github/workflows/ci.yml` with explicit offline tests, target probe, catalog check, one-command gate, regression exports, faulted/reverted compares | Hosted run `52958587572` on code-bearing commit `326aa14` succeeded; all 11 steps passed |
+| CI | `.github/workflows/ci.yml` with explicit offline tests, target probe, catalog check, one-command gate, regression exports, faulted/reverted compares | Hosted push run `52958587572` on code-bearing commit `326aa14` and manual-dispatch run `52959788758` on docs commit `a336a4f` both succeeded; all 11 steps passed each |
 | Evidence retention | Commit 7 small files under `results/sample/` (54,665 bytes); generated `results/final/` and `results/regression-demo/` remain ignored | Keeps repository inspectable and small without committing regenerated outputs |
 | Code intelligence | CodeGraph CLI `1.6.4` index/explore; GitNexus CLI `1.6.12` analyze attempted | CodeGraph verified (37 files, 381 nodes, 955 edges); GitNexus analyze timed out with no index, marked `NOT VERIFIED` |
 | Reusable prompts | Adopt 3 Level A prompts: `adopt-this-poc.md`, `generate-docs.md`, `generate-system-architecture.md` | Bundled skill ships 6 prompts; optional E2E/video prompts are not copied because those layers are out of scope |
@@ -99,7 +99,7 @@ Default tolerance is `0.05`, matching the template reference. Scenario scores ar
 - **UI, browser E2E, Allure, screenshots:** not selected by Level A scope.
 - **Walkthrough video/GIF:** not selected.
 - **Live model runtime:** not selected; no local/cloud model is invoked.
-- **Hosted CI:** verified by run `52958587572` on code-bearing commit `326aa14`; documentation-only commits are excluded by workflow path filters, while code-bearing pushes trigger CI and `workflow_dispatch` can run it on demand. GitNexus analysis, CodeGraph MCP, and card OCR remain `NOT VERIFIED`.
+- **Hosted CI:** verified by push run `52958587572` on code-bearing commit `326aa14` and manual-dispatch run `52959788758` on docs commit `a336a4f`; documentation-only commits are excluded by workflow path filters, while code-bearing pushes trigger CI and `workflow_dispatch` can run it on demand. GitNexus analysis, CodeGraph MCP, and card OCR remain `NOT VERIFIED`.
 
 ## Evidence retention policy
 

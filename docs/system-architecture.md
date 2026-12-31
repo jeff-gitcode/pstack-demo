@@ -15,8 +15,8 @@
 | Linked article | VERIFIED (text metadata + headings) | Default fetch hit WeChat environment verification; mobile WeChat UA returned HTTP 200 with title, author, summary metadata, and the six-card list. Cards are images and OCR was not run. |
 | Upstream catalog | VERIFIED | Shallow clone at `dc8edf6e5e0dcff3bfd5ab6e4390916df0ad0c44`; counts 24/22/60/2 observed with `find`/`wc`. |
 | Repository source | VERIFIED | Direct reads and line-numbered excerpts of `src/`, `evals/`, `scripts/`, `tests/`. |
-| Git history | VERIFIED | Commits from baseline through `326aa14`; `origin/main` pushed; hosted CI run `52958587572` succeeded on `326aa14`; no PR metadata. |
-| Generator pack | VERIFIED | `codeflow-demo` source-pack head `3528d5f` (bundle assets from `3c84260`); pack hosted CI run `52958559825` succeeded; `sync_plugin_template.py --check` → 45 template files + 6 prompts, digest `f716dd202cd8`; installed skill symlink resolves to the canonical 53-file pack. |
+| Git history | VERIFIED | Commits from baseline through the docs evidence series; `origin/main` pushed; push run `52958587572` succeeded on `326aa14` and manual-dispatch run `52959788758` succeeded on `a336a4f`; no PR metadata. |
+| Generator pack | VERIFIED | `codeflow-demo` source-pack head `efd9266` (bundle assets from `3c84260`; validation baseline `3528d5f`); pack hosted CI runs `52958559825` and `52961175086` succeeded; `sync_plugin_template.py --check` → 45 template files + 6 prompts, digest `f716dd202cd8`; installed skill symlink resolves to the canonical 53-file pack. |
 | Runtime evidence | VERIFIED | Offline tests, probe, one-command gate, CLI, and regression compare observed locally on 2026-12-31. |
 | Code intelligence | PARTIAL | CodeGraph CLI 1.6.4 index and explore verified (37 files, 381 nodes, 955 edges). GitNexus 1.6.12 `analyze` timed out twice with no index; GitNexus claims remain **NOT VERIFIED**. |
 | Article card body text | NOT VERIFIED | Six detail cards are images; OCR tools were absent. Headline counts and concepts were corroborated through upstream source. |
@@ -190,7 +190,7 @@ Failure taxonomy: `CatalogError` (missing/malformed/invalid catalog), `RequestEr
 | CodeGraph CLI | 37 files, 381 nodes, 955 edges; explore flow returned call path and blast radius | `results/sample/codegraph-status.txt`, `docs/evidence.md` |
 | GitNexus CLI | `analyze` timed out (`exit 124`); `Repository not indexed` | `results/sample/gitnexus-status.txt` (**NOT VERIFIED**) |
 | Sample evidence retention | 7 files, 54,665 bytes committed under `results/sample/` | `docs/evidence.md`, `docs/verification.md` |
-| Hosted CI | `success`; all 11 workflow steps passed | [Run 52958587572](https://github.com/jeff-gitcode/pstack-demo/actions/runs/52958587572) on `326aa14` |
+| Hosted CI | `success`; all 11 workflow steps passed | [Run 52958587572](https://github.com/jeff-gitcode/pstack-demo/actions/runs/52958587572) on `326aa14` (push) and [run 52959788758](https://github.com/jeff-gitcode/pstack-demo/actions/runs/52959788758) on `a336a4f` (`workflow_dispatch`) |
 
 ## Git history context
 
@@ -198,7 +198,7 @@ Failure taxonomy: `CatalogError` (missing/malformed/invalid catalog), `RequestEr
 - `d8fe8d4` — `AGENTS.md` and `CLAUDE.md`.
 - `5732a3f` — Step 0 requirements, build contract, plan/specs.
 - `16f86d5` — catalog, implementation, scenarios, tests, probe, gate, regression, CI skeleton.
-- `origin` is `https://github.com/jeff-gitcode/pstack-demo.git`; `main` was pushed at code-bearing commit `326aa14`. Hosted CI run `52958587572` succeeded with all 11 steps. Documentation-only commits are excluded by workflow path filters; use `workflow_dispatch` for a docs-only run. No PRs exist.
+- `origin` is `https://github.com/jeff-gitcode/pstack-demo.git`; `main` was pushed at code-bearing commit `326aa14` and subsequent docs evidence commits. Hosted CI run `52958587572` succeeded on `326aa14`; manual-dispatch run `52959788758` succeeded on docs commit `a336a4f`. Documentation-only commits are excluded by workflow path filters; use `workflow_dispatch` for a docs-only run. No PRs exist.
 
 ## Technical debt, risks, unknowns, and NOT VERIFIED items
 
@@ -210,7 +210,7 @@ Failure taxonomy: `CatalogError` (missing/malformed/invalid catalog), `RequestEr
 | Condensed catalog, not full skills | Provenance derivation field; no upstream skill text copied | POC demonstrates orchestration contracts; full skill prose is upstream's responsibility. |
 | Article cards not OCRed | Access record above | Headline facts corroborated by upstream; detailed card wording **NOT VERIFIED**. |
 | GitNexus analysis unavailable | `gitnexus analyze` timed out twice (`exit 124`); status `Repository not indexed` | GitNexus impact/detect-changes/wiki claims are **NOT VERIFIED**; CodeGraph covers verified call-chain/impact evidence. |
-| Hosted CI on docs-only commits | Hosted run `52958587572` verified on code-bearing `326aa14` | Docs-only pushes are excluded by path filters; use `workflow_dispatch` if CI must run on a docs commit. |
+| Hosted CI on docs-only commits | Push run `52958587572` verified on `326aa14`; manual-dispatch run `52959788758` verified on `a336a4f` | Docs-only pushes are excluded by path filters; use `workflow_dispatch` if CI must run on a docs commit. |
 | UI/E2E/video/live layer | Out of Level A scope | **NOT APPLICABLE** for this build. |
 
 ## Required-evidence checklist
@@ -414,14 +414,14 @@ Evidence-based friction found during implementation: trigger routing is sensitiv
 | Scenario export | Yes | VERIFIED | `uv run python scripts/run_suite.py --export PATH` | 11 deterministic run rows |
 | Regression prepare/compare | Yes | VERIFIED | `scripts/prepare_regression_demo.py`, `scripts/compare_runs.py` | Faulted exit 1, reverted exit 0 |
 | CLI demos | Yes | VERIFIED | `python -m pstack_poc ...` | JSON decisions and exit codes |
-| CI workflow | Yes | VERIFIED | `.github/workflows/ci.yml` | Offline tests, probe, catalog, gate, regression exports, faulted/reverted compares; hosted run `52958587572` passed all 11 steps |
+| CI workflow | Yes | VERIFIED | `.github/workflows/ci.yml` | Offline tests, probe, catalog, gate, regression exports, faulted/reverted compares; push run `52958587572` and manual-dispatch run `52959788758` passed all 11 steps each |
 | CodeGraph CLI | Yes | VERIFIED | `codegraph status .` / `codegraph explore "<query>" -p .` | Local call graph, call paths, blast radius |
 | GitNexus CLI | Attempted | NOT VERIFIED | `gitnexus analyze .` / `gitnexus impact run_target --direction upstream` | No index produced; analyze timed out |
 | UI/browser E2E/Allure | No | NOT APPLICABLE | n/a | Level A scope |
 | Video/GIF | No | NOT APPLICABLE | n/a | Level A scope |
 | Model/judge evaluation | No | NOT APPLICABLE | n/a | Deterministic target |
 
-Installed tool availability observed: Python 3.14.4, uv 0.11.7, pytest 9.2.0, Git, CodeGraph 1.6.4, GitNexus 1.6.12. CodeGraph produced a current local index and explore result; GitNexus did not complete analysis. OCR tooling was not installed. Hosted CI run `52958587572` on `326aa14` succeeded; no model runtime was invoked.
+Installed tool availability observed: Python 3.14.4, uv 0.11.7, pytest 9.2.0, Git, CodeGraph 1.6.4, GitNexus 1.6.12. CodeGraph produced a current local index and explore result; GitNexus did not complete analysis. OCR tooling was not installed. Hosted CI runs `52958587572` on `326aa14` and `52959788758` on `a336a4f` succeeded; no model runtime was invoked.
 
 ## Journey-to-tooling matrix
 
