@@ -29,7 +29,7 @@ Observed from the integrated Level B + optional-layer working tree on 2026-12-31
 | CodeGraph | `codegraph status .`; `codegraph explore ...` | 60 files, 674 nodes, 1,561 edges; index current | PASS |
 | GitNexus | `gitnexus status`; `gitnexus impact run_target --direction upstream` | 133 covered files, 1,136 nodes, 1,834 edges; impact LOW/3 | PASS |
 | GitNexus wiki | `gitnexus wiki ... --provider openai --model qwen2.5:7b --base-url http://127.0.0.1:11434/v1` | `10 Markdown pages + HTML viewer generated (200.4s)` | `VERIFIED` |
-| Hosted CI — integrated tree | `.github/workflows/ci.yml` (`offline` + `e2e-allure`) | `verification pending publication` | `PENDING PUBLICATION` |
+| Hosted CI — integrated tree | `.github/workflows/ci.yml` (`offline` + `e2e-allure`) | `run 52971062758 on code-bearing `cc89e12`: success (offline + e2e-allure)` | `VERIFIED` |
 
 ## Exact default gate command
 

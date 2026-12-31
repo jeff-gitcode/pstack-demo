@@ -32,7 +32,7 @@ Observed locally on 2026-12-31 with Python 3.14.4, Node 24.22.3, Java 21, ffmpeg
 | CodeGraph | `codegraph index .`; `codegraph status .` | 60 files, 674 nodes, 1,561 edges; MCP configured | VERIFIED |
 | GitNexus | `gitnexus analyze . --index-only`; `status`; `impact` | 133 covered files, 1,136 nodes, 1,834 edges; impact run verified | VERIFIED |
 | GitNexus wiki | `gitnexus wiki` via local Ollama | `10 Markdown pages + HTML viewer generated (200.4s)` | `VERIFIED` |
-| Hosted CI | `.github/workflows/ci.yml` (`offline` + `e2e-allure`) | `verification pending publication` | `PENDING PUBLICATION` |
+| Hosted CI | `.github/workflows/ci.yml` (`offline` + `e2e-allure`) | `run 52971062758 on code-bearing `cc89e12`: success (offline + e2e-allure)` | `VERIFIED` |
 | Hosted live/media/live-model/Promptfoo/wiki | Local-only layers | Not run on GitHub Actions | NOT VERIFIED |
 | Article six-card OCR | No OCR tooling | Card text not extracted | NOT VERIFIED |
 

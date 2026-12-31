@@ -196,8 +196,8 @@ Documentation-only commits are excluded by the workflow path filters; code-beari
 
 | Check | Observed result |
 |---|---|
-| Remote push | `verification pending publication` |
-| Hosted CI — integrated change set | `verification pending publication` |
+| Remote push | `run 52971062758 on code-bearing `cc89e12`: success (offline + e2e-allure)` |
+| Hosted CI — integrated change set | `run 52971062758 on code-bearing `cc89e12`: success (offline + e2e-allure)` |
 
 ## Remaining NOT VERIFIED / boundaries
 

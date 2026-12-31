@@ -35,4 +35,4 @@ gitnexus status
 
 Observed: E2E `4 passed`; Allure reports + Trace Viewer verified; video `16/16` + post-only pass; live probe `7/7`, workflow pass, live tests `2 passed`; Promptfoo `5/5`; MCP `10/10`; CodeGraph `60/674/1561`; GitNexus `133/1136/1834`; wiki status `10 Markdown pages + HTML viewer generated (200.4s)`.
 
-Hosted CI for the integrated change set: `verification pending publication`. The default gate never runs browser, model, Promptfoo, or media layers.
+Hosted CI for the integrated change set: `run 52971062758 on code-bearing `cc89e12`: success (offline + e2e-allure)`. The default gate never runs browser, model, Promptfoo, or media layers.

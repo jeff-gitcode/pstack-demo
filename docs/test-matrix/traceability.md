@@ -63,4 +63,4 @@
 | CodeGraph | `codegraph index/status/explore` | `results/sample/codegraph-status.txt`; 60/674/1561 | VERIFIED |
 | GitNexus | `analyze --index-only`, `impact` | `results/sample/gitnexus-status.txt`, `gitnexus-impact.json`; 133/1136/1834 | VERIFIED |
 | GitNexus wiki | `gitnexus wiki` with local Ollama | `docs/wiki/`, `10 Markdown pages + HTML viewer generated (200.4s)` | `VERIFIED` |
-| Hosted CI | `ci.yml` offline + e2e-allure | `verification pending publication` | `PENDING PUBLICATION` |
+| Hosted CI | `ci.yml` offline + e2e-allure | `run 52971062758 on code-bearing `cc89e12`: success (offline + e2e-allure)` | `VERIFIED` |
