@@ -15,7 +15,7 @@
 | Linked article | VERIFIED (text metadata + headings) | Default fetch hit WeChat environment verification; mobile WeChat UA returned HTTP 200 with title, author, summary metadata, and the six-card list. Cards are images and OCR was not run. |
 | Upstream catalog | VERIFIED | Shallow clone at `dc8edf6e5e0dcff3bfd5ab6e4390916df0ad0c44`; counts 24/22/60/2 observed with `find`/`wc`. |
 | Repository source | VERIFIED | Direct reads and line-numbered excerpts of `src/`, `evals/`, `scripts/`, `tests/`. |
-| Git history | VERIFIED | Commits from baseline through the Level B/optional change set; `origin/main` pushed; prior hosted runs verified; current integrated hosted run: `run 52971062758 on code-bearing `cc89e12`: success (offline + e2e-allure)`; no PR metadata. |
+| Git history | VERIFIED | Commits from baseline through the Level B/optional change set; `origin/main` pushed; prior hosted runs verified; current integrated hosted run: `run 52971062758 on code-bearing cc89e12: success (offline + e2e-allure)`; no PR metadata. |
 | Generator pack | VERIFIED | `codeflow-demo` source-pack head `efd9266` (bundle assets from `3c84260`; validation baseline `3528d5f`); pack hosted CI runs `52958559825` and `52961175086` succeeded; `sync_plugin_template.py --check` → 45 template files + 6 prompts, digest `f716dd202cd8`; installed skill symlink resolves to the canonical 53-file pack. |
 | Runtime evidence | VERIFIED | Offline tests (171 passed, 2 deselected), probe 32/32, gate, regression, E2E 4/4, Allure verification, video 16/16, live workflow, Promptfoo 5/5, MCP 10/10, CodeGraph/GitNexus indexes observed. |
 | Code intelligence | VERIFIED | CodeGraph 1.6.4: 60 files, 674 nodes, 1,561 edges. GitNexus 1.6.12: 133 covered files, 1,136 nodes, 1,834 edges, 33 clusters, 46 flows; impact LOW/3; wiki status `10 Markdown pages + HTML viewer generated (200.4s)`. |
@@ -197,7 +197,7 @@ Failure taxonomy: `CatalogError` (missing/malformed/invalid catalog), `RequestEr
 | Promptfoo | 5/5 passed; 0 failed/errors; local provider | `docs/promptfoo-eval.md` |
 | MCP server | probe 10/10; unit tests 5 passed | `docs/local-agent-and-mcp.md` |
 | Sample evidence retention | 7 files, 54,665 bytes committed under `results/sample/` | `docs/evidence.md`, `docs/verification.md` |
-| Hosted CI | Prior offline-only runs succeeded; integrated `offline` + `e2e-allure` run: `run 52971062758 on code-bearing `cc89e12`: success (offline + e2e-allure)` | `pending publication` |
+| Hosted CI | Prior offline-only runs succeeded; integrated `offline` + `e2e-allure` run on `cc89e12` succeeded | [run 52971062758](https://github.com/jeff-gitcode/pstack-demo/actions/runs/52971062758) |
 
 ## Git history context
 
@@ -531,7 +531,7 @@ flowchart LR
 - **Video/GIF:** 90.84s MP4, 12 captions, 16/16 checks, GIF 3.8 MB, `--post-only` verified.
 - **Live/Promptfoo/MCP:** live probe 7/7; workflow pass 15.47s; live tests 2 passed; Promptfoo 5/5 with 354 tokens; MCP probe 10/10 + 5 unit tests.
 - **Graph/wiki:** CodeGraph 60/674/1561; GitNexus 133/1136/1834; wiki `10 Markdown pages + HTML viewer generated (200.4s)`.
-- **Hosted CI:** `run 52971062758 on code-bearing `cc89e12`: success (offline + e2e-allure)`.
+- **Hosted CI:** `run 52971062758 on code-bearing cc89e12: success (offline + e2e-allure)`.
 
 ## Extended risks and limits
 

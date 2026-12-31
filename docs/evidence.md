@@ -196,8 +196,8 @@ Documentation-only commits are excluded by the workflow path filters; code-beari
 
 | Check | Observed result |
 |---|---|
-| Remote push | `run 52971062758 on code-bearing `cc89e12`: success (offline + e2e-allure)` |
-| Hosted CI — integrated change set | `run 52971062758 on code-bearing `cc89e12`: success (offline + e2e-allure)` |
+| Remote push | `main` pushed to `origin` through `cc89e12`; hosted run `52971062758` succeeded |
+| Hosted CI — integrated change set | `run 52971062758 on code-bearing cc89e12: success (offline + e2e-allure)` |
 
 ## Remaining NOT VERIFIED / boundaries
 

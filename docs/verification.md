@@ -20,8 +20,8 @@
 | GitNexus wiki | Yes | `gitnexus wiki` using local Ollama | `10 Markdown pages + HTML viewer generated (200.4s)` | `VERIFIED` |
 | Source pack | Yes | `codeflow-demo` sync + hosted CI | `52958559825`, `52961175086` success; digest `f716dd202cd8` | VERIFIED |
 | Evidence retention | Yes | `results/sample/`, `assets/user-journey.gif` | small sample evidence + 3.8 MB GIF retained; generated outputs ignored | VERIFIED |
-| Hosted CI — current integrated change set | Yes | `.github/workflows/ci.yml` (`offline` + `e2e-allure`) | `run 52971062758 on code-bearing `cc89e12`: success (offline + e2e-allure)` | `VERIFIED` |
-| Remote push | Yes | `origin https://github.com/jeff-gitcode/pstack-demo.git` | `run 52971062758 on code-bearing `cc89e12`: success (offline + e2e-allure)` | `run 52971062758 on code-bearing `cc89e12`: success (offline + e2e-allure)_VALUE` |
+| Hosted CI — current integrated change set | Yes | `.github/workflows/ci.yml` (`offline` + `e2e-allure`) | `run 52971062758 on code-bearing cc89e12: success (offline + e2e-allure)` | `VERIFIED` |
+| Remote push | Yes | `origin https://github.com/jeff-gitcode/pstack-demo.git` | `main` pushed through `cc89e12` | VERIFIED |
 | Evaluator/judge calibration (semantic) | No | Local Promptfoo structural assertions only | Not a model-quality calibration study | NOT APPLICABLE |
 | Hosted live/media/live-model execution | No | Local-only optional layers | Not run on GitHub Actions | NOT VERIFIED |
 | Article six-card OCR | Not executed | No OCR tooling installed | Card text not extracted | NOT VERIFIED |
